@@ -8,6 +8,8 @@ import { BrowseSection } from "@/components/word-tools/browse-section";
 import { CompetitorComparison } from "@/components/word-tools/competitor-comparison";
 import { SeoContentSection } from "@/components/word-tools/seo-content";
 import { AdSlot } from "@/components/word-tools/ad-slot";
+import { EmailCapture } from "@/components/word-tools/email-capture";
+import { WordOfDay } from "@/components/word-tools/word-of-day";
 import {
   Zap,
   Trophy,
@@ -147,6 +149,7 @@ export default function HomePage() {
         <HowItWorks />
         <CompetitorComparison />
         <SeoContentSection />
+        <WordOfDay />
         <BrowseWordsSection />
         <BlogTeaser />
         <FaqSection />
@@ -498,7 +501,12 @@ function SiteFooter() {
   return (
     <footer className="border-t border-border mt-auto">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+        {/* Email capture — builds owned audience */}
+        <div className="mb-10 max-w-md">
+          <EmailCapture compact />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-6 mb-8">
           <div className="col-span-2 sm:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-3">
               <div className="h-7 w-7 rounded-md bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-sm">
@@ -526,12 +534,19 @@ function SiteFooter() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Browse</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/words-starting-with/a" className="hover:text-foreground">Words Starting with A–Z</a></li>
+              <li><a href="/words" className="hover:text-foreground">Dictionary (11K words)</a></li>
+              <li><a href="/words-starting-with/a" className="hover:text-foreground">Words by Letter</a></li>
               <li><a href="/letter-words/5/a" className="hover:text-foreground">5-Letter Words</a></li>
-              <li><a href="/words-ending-with/ing" className="hover:text-foreground">Words Ending with -ing</a></li>
+              <li><a href="/words-ending-with/ing" className="hover:text-foreground">Words by Suffix</a></li>
               <li><a href="/unscramble/listen" className="hover:text-foreground">Unscramble LISTEN</a></li>
-              <li><a href="/unscramble/triangle" className="hover:text-foreground">Unscramble TRIANGLE</a></li>
               <li><a href="/#browse" className="hover:text-foreground">Browse Dictionary</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Shop</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/best-scrabble-sets" className="hover:text-foreground">Best Scrabble Sets</a></li>
+              <li><a href="/best-scrabble-sets" className="hover:text-foreground">Word Game Gear</a></li>
             </ul>
           </div>
           <div>
@@ -539,16 +554,17 @@ function SiteFooter() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-foreground">About Us</a></li>
               <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
+              <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
               <li><a href="/privacy" className="hover:text-foreground">Privacy Policy</a></li>
               <li><a href="/terms" className="hover:text-foreground">Terms of Service</a></li>
+              <li><a href="/affiliate-disclosure" className="hover:text-foreground">Affiliate Disclosure</a></li>
               <li><a href="/dmca" className="hover:text-foreground">DMCA</a></li>
-              <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
             </ul>
           </div>
         </div>
         <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} WordForge. All rights reserved.
+            © {new Date().getFullYear()} WordForge. All rights reserved. As an Amazon Associate we earn from qualifying purchases.
           </p>
           <p className="text-xs text-muted-foreground">
             Dictionary: 359,039 English words · Public domain

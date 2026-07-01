@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ServiceWorkerRegister } from "@/components/word-tools/sw-register";
+import { StickyAdBar } from "@/components/word-tools/sticky-ad-bar";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -232,6 +233,7 @@ export default function RootLayout({
         ))}
         {children}
         <ServiceWorkerRegister />
+        <StickyAdBar />
         <Toaster />
       </body>
     </html>

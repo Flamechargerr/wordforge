@@ -118,6 +118,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", priority: 0.3 },
     { path: "/dmca", priority: 0.3 },
     { path: "/words", priority: 0.8 }, // Dictionary index
+    { path: "/best-scrabble-sets", priority: 0.7 }, // Affiliate revenue page
+    { path: "/affiliate-disclosure", priority: 0.3 }, // FTC required
   ];
   for (const { path, priority } of legalPages) {
     entries.push({
