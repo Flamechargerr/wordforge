@@ -1,0 +1,17 @@
+name = "wordforge"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "out"
+
+# Cloudflare Pages configuration
+# This file is used by `wrangler pages deploy` to know where your static
+# build output lives and what the project is called.
+#
+# After running `npx wrangler login` once, you can deploy with:
+#   npm run deploy
+#
+# That command will:
+#   1. Run `next build` (generates static HTML in ./out)
+#   2. Run `wrangler pages deploy out --project-name wordforge`
+#
+# Your site goes live at https://wordforge.pages.dev instantly (free).
+# Connect your custom domain (wordforge.in) in the Cloudflare dashboard.

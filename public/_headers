@@ -1,0 +1,26 @@
+# Cloudflare Pages headers configuration
+# Used to prevent duplicate content indexing on the *.pages.dev staging URL
+# (the production .com domain is fully indexed).
+
+# Disable indexing of the pages.dev staging domain
+# Deploy this file to /public on Cloudflare Pages
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Allow indexing on the production domain
+https://wordforge.in/*
+  X-Robots-Tag: index, follow
+
+# Cache static assets aggressively
+/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Security headers for all routes
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

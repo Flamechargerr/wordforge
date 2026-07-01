@@ -1,0 +1,196 @@
+import type { Metadata } from "next";
+import { SiteHeader } from "@/components/word-tools/site-header";
+import { getContentFooter } from "@/components/word-tools/content-footer";
+import { AdSlot } from "@/components/word-tools/ad-slot";
+import Link from "next/link";
+
+interface ToolPageLayoutProps {
+  /** Page H1 */
+  title: string;
+  /** Eyebrow text above H1 */
+  eyebrow: string;
+  /** Short description shown under H1 */
+  description: string;
+  /** The interactive tool component */
+  children: React.ReactNode;
+  /** Long-form SEO content (rendered below the tool) */
+  seoContent: React.ReactNode;
+  /** Tool-specific FAQs */
+  faqs: { q: string; a: string }[];
+  /** Canonical path, e.g. "/unscramble" */
+  canonical: string;
+}
+
+/**
+ * Shared layout for dedicated tool pages (MPA routes).
+ *
+ * Each tool gets its own indexable URL with:
+ * - Unique H1 and meta description
+ * - The interactive tool
+ * - 600+ words of SEO content
+ * - Tool-specific FAQ with JSON-LD FAQPage schema
+ * - Internal links to other tools
+ */
+export function ToolPageLayout({
+  title,
+  eyebrow,
+  description,
+  children,
+  seoContent,
+  faqs,
+  canonical,
+}: ToolPageLayoutProps) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://wordforge.in/" },
+      { "@type": "ListItem", position: 2, name: title, item: `https://wordforge.in${canonical}` },
+    ],
+  };
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+
+        {/* Hero */}
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
+          <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-foreground">Home</Link>
+            <span className="mx-1.5">/</span>
+            <span className="text-foreground">{title}</span>
+          </nav>
+          <div className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
+            {eyebrow}
+          </div>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+            {title}
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            {description}
+          </p>
+        </section>
+
+        {/* Tool */}
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="rounded-2xl border border-border bg-card/60 p-4 sm:p-6 shadow-sm">
+            {children}
+          </div>
+        </section>
+
+        <AdSlot slot={`${canonical.slice(1)}-after-tool`} format="horizontal" />
+
+        {/* SEO Content */}
+        <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
+          <article className="prose prose-slate dark:prose-invert max-w-none">
+            {seoContent}
+          </article>
+        </section>
+
+        {/* FAQ */}
+        {faqs.length > 0 && (
+          <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8 pb-16">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-3">
+              {faqs.map((f) => (
+                <details
+                  key={f.q}
+                  className="group rounded-xl border border-border bg-card px-5 py-4 [&_summary]:list-none"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold">
+                    {f.q}
+                    <svg
+                      className="h-4 w-4 text-muted-foreground group-open:rotate-90 transition-transform flex-shrink-0"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Cross-links to other tools */}
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16">
+          <h2 className="text-xl font-bold tracking-tight mb-4">Other WordForge Tools</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <ToolLink href="/unscramble" label="Word Unscrambler" desc="Find words from letters" />
+            <ToolLink href="/word-finder" label="Word Finder" desc="Search by pattern" />
+            <ToolLink href="/anagram-solver" label="Anagram Solver" desc="Perfect anagrams" />
+            <ToolLink href="/wordle-helper" label="Wordle Helper" desc="5-letter hints" />
+            <ToolLink href="/scrabble-score" label="Scrabble Score" desc="Tile calculator" />
+            <ToolLink href="/word-counter" label="Word Counter" desc="Count & analyze" />
+            <ToolLink href="/jumble-solver" label="Jumble Solver" desc="Unjumble letters" />
+          </div>
+        </section>
+      </main>
+      {getContentFooter()}
+    </>
+  );
+}
+
+function ToolLink({ href, label, desc }: { href: string; label: string; desc: string }) {
+  return (
+    <Link
+      href={href}
+      className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition-all"
+    >
+      <div className="font-semibold text-sm">{label}</div>
+      <div className="text-xs text-muted-foreground mt-0.5">{desc}</div>
+    </Link>
+  );
+}
+
+/** Helper to build per-page Metadata objects quickly */
+export function toolPageMetadata(opts: {
+  title: string;
+  description: string;
+  canonical: string;
+  keywords?: string[];
+}): Metadata {
+  return {
+    title: opts.title,
+    description: opts.description,
+    keywords: opts.keywords,
+    alternates: { canonical: opts.canonical },
+    robots: { index: true, follow: true },
+    openGraph: {
+      title: `${opts.title} | WordForge`,
+      description: opts.description,
+      url: `https://wordforge.in${opts.canonical}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${opts.title} | WordForge`,
+      description: opts.description,
+    },
+  };
+}
