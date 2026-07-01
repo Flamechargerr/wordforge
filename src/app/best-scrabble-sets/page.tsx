@@ -21,7 +21,7 @@ const PRODUCTS = [
     price: "$54.99",
     rating: 4.7,
     badge: "Top Pick",
-    affiliateUrl: "https://www.amazon.com/s?k=scrabble+deluxe+rotating+board&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=scrabble+deluxe+rotating+board&tag=wordforge-21",
   },
   {
     name: "Scrabble Classic Edition",
@@ -30,7 +30,7 @@ const PRODUCTS = [
     price: "$19.99",
     rating: 4.6,
     badge: "Best Value",
-    affiliateUrl: "https://www.amazon.com/s?k=scrabble+classic+edition&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=scrabble+classic+edition&tag=wordforge-21",
   },
   {
     name: "Scrabble Travel Edition (Folio)",
@@ -39,7 +39,7 @@ const PRODUCTS = [
     price: "$24.99",
     rating: 4.5,
     badge: "Best for Travel",
-    affiliateUrl: "https://www.amazon.com/s?k=scrabble+travel+folio&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=scrabble+travel+folio&tag=wordforge-21",
   },
   {
     name: "The Official Scrabble Players Dictionary (7th Edition)",
@@ -48,7 +48,7 @@ const PRODUCTS = [
     price: "$8.99",
     rating: 4.8,
     badge: "Essential",
-    affiliateUrl: "https://www.amazon.com/s?k=official+scrabble+players+dictionary+7th+edition&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=official+scrabble+players+dictionary+7th+edition&tag=wordforge-21",
   },
   {
     name: "Words With Friends Board Game",
@@ -56,7 +56,7 @@ const PRODUCTS = [
       "The official board game version of the popular app. Includes the WWF tile values (different from Scrabble!) and bonus square layout. Great for couples and families who already love the app.",
     price: "$19.99",
     rating: 4.4,
-    affiliateUrl: "https://www.amazon.com/s?k=words+with+friends+board+game&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=words+with+friends+board+game&tag=wordforge-21",
   },
   {
     name: "Bananagrams Word Game",
@@ -65,7 +65,7 @@ const PRODUCTS = [
     price: "$14.99",
     rating: 4.8,
     badge: "Great Gift",
-    affiliateUrl: "https://www.amazon.com/s?k=bananagrams+word+game&tag=wordforge-20",
+    affiliateUrl: "https://www.amazon.in/s?k=bananagrams+word+game&tag=wordforge-21",
   },
 ];
 

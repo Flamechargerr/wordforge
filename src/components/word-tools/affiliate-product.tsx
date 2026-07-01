@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink, Star } from "lucide-react";
 
@@ -21,29 +20,6 @@ export function ProductCard({
   affiliateUrl,
   badge,
 }: ProductCardProps) {
-  const [isIndia, setIsIndia] = useState(false);
-
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (tz && (tz.includes("Kolkata") || tz.includes("India") || tz.includes("Calcutta"))) {
-        setIsIndia(true);
-      }
-    } catch (e) {
-      if (navigator.language && navigator.language.includes("in")) {
-        setIsIndia(true);
-      }
-    }
-  }, []);
-
-  // Dynamically rewrite URL for Indian visitors
-  let displayUrl = affiliateUrl;
-  if (isIndia) {
-    displayUrl = displayUrl
-      .replace("amazon.com", "amazon.in")
-      .replace("tag=wordforge-20", "tag=wordforge-21");
-  }
-
   return (
     <div className="rounded-2xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-sm transition-all flex flex-col">
       {badge && (
@@ -74,7 +50,7 @@ export function ProductCard({
       <div className="flex items-center justify-between gap-3 mt-auto">
         <span className="font-bold text-lg text-foreground">{price}</span>
         <Link
-          href={displayUrl}
+          href={affiliateUrl}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
