@@ -79,6 +79,28 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
     }
   }, [autoFocus, loading, dictionary]);
 
+  // Keyboard shortcut: press "/" to focus the input, "Escape" to clear
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't interfere with typing in inputs
+      const target = e.target as HTMLElement;
+      if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") {
+        if (e.key === "Escape" && inputRef.current === target) {
+          setInput("");
+          setResult(null);
+        }
+        return;
+      }
+      // "/" focuses the search input (like GitHub, YouTube)
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const handleShuffle = useCallback(() => {
     const letters = input.split("");
     if (letters.length < 2) return;
@@ -156,6 +178,11 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
             <Shuffle className="h-4 w-4" />
           </Button>
         </div>
+        {!input && (
+          <kbd className="absolute right-14 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center justify-center h-5 px-1.5 rounded border border-border bg-muted text-[10px] font-mono text-muted-foreground pointer-events-none">
+            /
+          </kbd>
+        )}
       </div>
 
       {/* Loading bar */}

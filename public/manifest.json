@@ -1,0 +1,39 @@
+{
+  "name": "WordForge — Word Unscrambler & Anagram Solver",
+  "short_name": "WordForge",
+  "description": "Free word unscrambler, anagram solver, Wordle helper, and Scrabble score checker. 370,000+ words, instant results, no signup.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "categories": ["games", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Word Unscrambler",
+      "short_name": "Unscramble",
+      "url": "/unscramble",
+      "description": "Unscramble letters into words"
+    },
+    {
+      "name": "Wordle Helper",
+      "short_name": "Wordle",
+      "url": "/wordle-helper",
+      "description": "Get Wordle hints"
+    },
+    {
+      "name": "Crossword Solver",
+      "short_name": "Crossword",
+      "url": "/crossword-solver",
+      "description": "Solve crossword patterns"
+    }
+  ]
+}

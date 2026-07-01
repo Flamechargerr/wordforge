@@ -1,55 +1,142 @@
 import type { MetadataRoute } from "next";
+import {
+  loadBuildDictionary,
+  POPULAR_UNSCRAMBLE_WORDS,
+} from "@/lib/wordforge/build-dictionary";
+import { getWordDefinitionList } from "@/lib/wordforge/definitions";
+
+const SITE_URL = "https://wordforge.in";
 
 // Required for `output: "export"` (static hosting on Cloudflare Pages)
 export const dynamic = "force-static";
 
-const SITE_URL = "https://wordforge.in";
+const LENGTHS = [2, 3, 4, 5, 6, 7, 8];
+const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+const SUFFIXES = [
+  "ing", "ed", "ly", "er", "est", "tion", "sion", "ness", "ment", "able",
+  "ible", "ous", "ious", "al", "ial", "ic", "ive", "ful", "less", "y",
+  "ize", "ise", "ify", "ate", "ity", "ist", "ism", "ant", "ent", "ure",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const entries: MetadataRoute.Sitemap = [];
 
-  // Static tool pages (highest priority)
-  const toolPages = [
-    { path: "/unscramble", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/word-finder", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/anagram-solver", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/wordle-helper", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/scrabble-score", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/word-counter", priority: 0.9, changeFreq: "weekly" as const },
-    { path: "/jumble-solver", priority: 0.9, changeFreq: "weekly" as const },
-  ];
-
-  // Blog articles
-  const blogPages = [
-    { path: "/blog", priority: 0.8, changeFreq: "weekly" as const },
-    { path: "/blog/how-to-unscramble-words", priority: 0.7, changeFreq: "monthly" as const },
-    { path: "/blog/highest-scoring-scrabble-words", priority: 0.7, changeFreq: "monthly" as const },
-    { path: "/blog/wordle-strategy", priority: 0.7, changeFreq: "monthly" as const },
-    { path: "/blog/two-letter-scrabble-words", priority: 0.7, changeFreq: "monthly" as const },
-    { path: "/blog/words-with-friends-tips", priority: 0.7, changeFreq: "monthly" as const },
-    { path: "/blog/scrabble-strategy-guide", priority: 0.7, changeFreq: "monthly" as const },
-  ];
-
-  // Legal/info pages (lower priority but still indexable for AdSense compliance)
-  const legalPages = [
-    { path: "/about", priority: 0.6, changeFreq: "monthly" as const },
-    { path: "/contact", priority: 0.6, changeFreq: "monthly" as const },
-    { path: "/privacy", priority: 0.3, changeFreq: "yearly" as const },
-    { path: "/terms", priority: 0.3, changeFreq: "yearly" as const },
-    { path: "/dmca", priority: 0.3, changeFreq: "yearly" as const },
-  ];
-
-  const allPages = [
-    { path: "/", priority: 1.0, changeFreq: "weekly" as const },
-    ...toolPages,
-    ...blogPages,
-    ...legalPages,
-  ];
-
-  return allPages.map((p) => ({
-    url: `${SITE_URL}${p.path}`,
+  // Homepage
+  entries.push({
+    url: `${SITE_URL}/`,
     lastModified: now,
-    changeFrequency: p.changeFreq,
-    priority: p.priority,
-  }));
+    changeFrequency: "weekly",
+    priority: 1.0,
+  });
+
+  // Tool pages
+  const toolPages = [
+    "/unscramble", "/word-finder", "/anagram-solver", "/wordle-helper",
+    "/scrabble-score", "/word-counter", "/jumble-solver", "/crossword-solver",
+  ];
+  for (const path of toolPages) {
+    entries.push({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    });
+  }
+
+  // Blog
+  entries.push({
+    url: `${SITE_URL}/blog`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  });
+  const blogPosts = [
+    "/blog/how-to-unscramble-words",
+    "/blog/highest-scoring-scrabble-words",
+    "/blog/wordle-strategy",
+    "/blog/two-letter-scrabble-words",
+    "/blog/words-with-friends-tips",
+    "/blog/scrabble-strategy-guide",
+  ];
+  for (const path of blogPosts) {
+    entries.push({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  // pSEO: /unscramble/[word] — top popular unscramble queries
+  for (const word of POPULAR_UNSCRAMBLE_WORDS) {
+    entries.push({
+      url: `${SITE_URL}/unscramble/${word}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  // pSEO: /words-starting-with/[letter] — 26 pages
+  for (const letter of LETTERS) {
+    entries.push({
+      url: `${SITE_URL}/words-starting-with/${letter}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
+  // pSEO: /letter-words/[n]/[letter] — 7 × 26 = 182 pages
+  for (const n of LENGTHS) {
+    for (const letter of LETTERS) {
+      entries.push({
+        url: `${SITE_URL}/letter-words/${n}/${letter}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  // pSEO: /words-ending-with/[suffix] — 30 pages
+  for (const suffix of SUFFIXES) {
+    entries.push({
+      url: `${SITE_URL}/words-ending-with/${suffix}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
+  // Legal pages
+  const legalPages = [
+    { path: "/about", priority: 0.5 },
+    { path: "/contact", priority: 0.5 },
+    { path: "/privacy", priority: 0.3 },
+    { path: "/terms", priority: 0.3 },
+    { path: "/dmca", priority: 0.3 },
+    { path: "/words", priority: 0.8 }, // Dictionary index
+  ];
+  for (const { path, priority } of legalPages) {
+    entries.push({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority,
+    });
+  }
+
+  // pSEO: /words/[word] — 11,000 word definition pages
+  for (const word of getWordDefinitionList()) {
+    entries.push({
+      url: `${SITE_URL}/words/${word}`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    });
+  }
+
+  return entries;
 }

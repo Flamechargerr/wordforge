@@ -21,7 +21,13 @@ fi
 # Check 2: Output directory exists
 if [ -d "out" ] && [ -f "out/index.html" ]; then
   SIZE=$(du -sh out/ | cut -f1)
-  echo "   ✅ Static output generated ($SIZE)"
+  FILE_COUNT=$(find out/ -type f | wc -l)
+  HTML_COUNT=$(find out/ -name "*.html" | wc -l)
+  echo "   ✅ Static output generated ($SIZE, $FILE_COUNT files, $HTML_COUNT pages)"
+  if [ "$FILE_COUNT" -gt 20000 ]; then
+    echo "   ⚠️  WARNING: $FILE_COUNT files exceeds Cloudflare's 20K limit!"
+    echo "      Run 'npm run clean-artifacts' to remove prefetch files."
+  fi
 else
   echo "   ❌ No output directory found. Run 'npm run build'."
   exit 1

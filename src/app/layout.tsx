@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { ServiceWorkerRegister } from "@/components/word-tools/sw-register";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -102,6 +103,12 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
     apple: "/favicon.svg",
+  },
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "WordForge",
+    statusBarStyle: "default",
   },
   // Verification meta tags — replace placeholder values with the codes
   // provided by Google Search Console and Bing Webmaster Tools.
@@ -224,6 +231,7 @@ export default function RootLayout({
           />
         ))}
         {children}
+        <ServiceWorkerRegister />
         <Toaster />
       </body>
     </html>

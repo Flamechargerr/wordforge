@@ -25,6 +25,9 @@ const TOOLS = [
   { id: "anagram", label: "Anagrams", desc: "Perfect anagram matches only" },
   { id: "wordle", label: "Wordle Helper", desc: "Live 5-letter word filtering" },
   { id: "scrabble", label: "Scrabble Score", desc: "Tile scores for Scrabble & WWF" },
+  { id: "crossword", label: "Crossword Solver", desc: "Find words from letter patterns" },
+  { id: "word-counter", label: "Word Counter", desc: "Count words, characters, reading time" },
+  { id: "jumble", label: "Jumble Solver", desc: "Unjumble newspaper puzzles" },
 ];
 
 // Expanded FAQ — covers People Also Ask questions for long-tail SEO.
@@ -515,8 +518,20 @@ function SiteFooter() {
               <li><a href="/anagram-solver" className="hover:text-foreground">Anagram Solver</a></li>
               <li><a href="/wordle-helper" className="hover:text-foreground">Wordle Helper</a></li>
               <li><a href="/scrabble-score" className="hover:text-foreground">Scrabble Score</a></li>
+              <li><a href="/crossword-solver" className="hover:text-foreground">Crossword Solver</a></li>
               <li><a href="/word-counter" className="hover:text-foreground">Word Counter</a></li>
               <li><a href="/jumble-solver" className="hover:text-foreground">Jumble Solver</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-3">Browse</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/words-starting-with/a" className="hover:text-foreground">Words Starting with A–Z</a></li>
+              <li><a href="/letter-words/5/a" className="hover:text-foreground">5-Letter Words</a></li>
+              <li><a href="/words-ending-with/ing" className="hover:text-foreground">Words Ending with -ing</a></li>
+              <li><a href="/unscramble/listen" className="hover:text-foreground">Unscramble LISTEN</a></li>
+              <li><a href="/unscramble/triangle" className="hover:text-foreground">Unscramble TRIANGLE</a></li>
+              <li><a href="/#browse" className="hover:text-foreground">Browse Dictionary</a></li>
             </ul>
           </div>
           <div>
@@ -527,15 +542,7 @@ function SiteFooter() {
               <li><a href="/privacy" className="hover:text-foreground">Privacy Policy</a></li>
               <li><a href="/terms" className="hover:text-foreground">Terms of Service</a></li>
               <li><a href="/dmca" className="hover:text-foreground">DMCA</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-sm mb-3">Resources</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
-              <li><a href="/#browse" className="hover:text-foreground">Browse Dictionary</a></li>
-              <li><a href="/#compare" className="hover:text-foreground">vs Competitors</a></li>
-              <li><a href="/#faq" className="hover:text-foreground">FAQ</a></li>
             </ul>
           </div>
         </div>
