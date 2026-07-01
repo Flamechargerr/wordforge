@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ExternalLink, Star } from "lucide-react";
 
@@ -11,22 +12,6 @@ interface ProductCardProps {
   badge?: string;
 }
 
-/**
- * Amazon Associates affiliate product card.
- *
- * HOW AFFILIATE REVENUE WORKS:
- * - Sign up at https://affiliate-program.amazon.com (free)
- * - Get your associate tag (e.g., "wordforge-20")
- * - Replace the affiliateUrl below with your Amazon affiliate link
- * - When users click and buy ANYTHING within 24 hours, you earn 1-10% commission
- * - Commission rates: electronics 3%, games 4%, books 4.5%, PC 2.5%
- * - Cookie lasts 24 hours — even if they buy a $1,000 TV later that day
- *
- * LEGAL REQUIREMENT (FTC):
- * - You MUST disclose affiliate links (see /affiliate-disclosure page)
- * - The disclosure must be "clear and conspicuous" — not buried in footer
- * - Amazon requires: "As an Amazon Associate, I earn from qualifying purchases."
- */
 export function ProductCard({
   name,
   description,
@@ -36,6 +21,29 @@ export function ProductCard({
   affiliateUrl,
   badge,
 }: ProductCardProps) {
+  const [isIndia, setIsIndia] = useState(false);
+
+  useEffect(() => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && (tz.includes("Kolkata") || tz.includes("India") || tz.includes("Calcutta"))) {
+        setIsIndia(true);
+      }
+    } catch (e) {
+      if (navigator.language && navigator.language.includes("in")) {
+        setIsIndia(true);
+      }
+    }
+  }, []);
+
+  // Dynamically rewrite URL for Indian visitors
+  let displayUrl = affiliateUrl;
+  if (isIndia) {
+    displayUrl = displayUrl
+      .replace("amazon.com", "amazon.in")
+      .replace("tag=wordforge-20", "tag=wordforge-21");
+  }
+
   return (
     <div className="rounded-2xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-sm transition-all flex flex-col">
       {badge && (
@@ -66,7 +74,7 @@ export function ProductCard({
       <div className="flex items-center justify-between gap-3 mt-auto">
         <span className="font-bold text-lg text-foreground">{price}</span>
         <Link
-          href={affiliateUrl}
+          href={displayUrl}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
