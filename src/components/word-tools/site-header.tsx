@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
-  { href: "#unscrambler", label: "Unscrambler" },
-  { href: "#word-finder", label: "Word Finder" },
-  { href: "#anagram", label: "Anagrams" },
-  { href: "#wordle", label: "Wordle" },
-  { href: "#scrabble", label: "Scrabble" },
-  { href: "#browse", label: "Browse" },
-  { href: "#compare", label: "Compare" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#unscrambler", label: "Unscrambler" },
+  { href: "/#word-finder", label: "Word Finder" },
+  { href: "/#anagram", label: "Anagrams" },
+  { href: "/#wordle", label: "Wordle" },
+  { href: "/#scrabble", label: "Scrabble" },
+  { href: "/#browse", label: "Browse" },
+  { href: "/practice/", label: "Practice" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {
