@@ -5,10 +5,10 @@ import { AnagramSolver } from "@/components/word-tools/anagram-solver";
 import { WordleHelper } from "@/components/word-tools/wordle-helper";
 import { ScrabbleChecker } from "@/components/word-tools/scrabble-checker";
 import { BrowseSection } from "@/components/word-tools/browse-section";
-import { CompetitorComparison } from "@/components/word-tools/competitor-comparison";
+
 import { SeoContentSection } from "@/components/word-tools/seo-content";
 import { AdSlot } from "@/components/word-tools/ad-slot";
-import { EmailCapture } from "@/components/word-tools/email-capture";
+
 import { WordOfDay } from "@/components/word-tools/word-of-day";
 import {
   Zap,
@@ -143,11 +143,17 @@ export default function HomePage() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
+        <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl px-4 py-4">
+          <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
+            <span><strong className="block text-xl">The anagram challenge</strong>Five racks, five clues. Can you crack them all?</span>
+            <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
+          </a>
+        </nav>
         <ToolSections />
         <AdSlot slot="after-tools" format="horizontal" />
         <FeaturesSection />
         <HowItWorks />
-        <CompetitorComparison />
+
         <SeoContentSection />
         <WordOfDay />
         <BrowseWordsSection />
@@ -501,11 +507,6 @@ function SiteFooter() {
   return (
     <footer className="border-t border-border mt-auto">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        {/* Email capture — builds owned audience */}
-        <div className="mb-10 max-w-md">
-          <EmailCapture compact />
-        </div>
-
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-6 mb-8">
           <div className="col-span-2 sm:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-3">
