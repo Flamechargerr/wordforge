@@ -28,7 +28,15 @@ export default function PracticePage() {
           <p className="my-3">{clue}</p>
           <details><summary className="cursor-pointer font-semibold text-primary">Reveal answer</summary><p className="mt-2">{answer}</p></details>
         </section>)}</div>
-      {checkout?.startsWith("https://") && <a className="mt-6 block rounded-xl bg-primary p-4 text-center font-bold text-primary-foreground" href={checkout}>Get 30 printable anagrams with answer keys · ₹299</a>}
+      {checkout?.startsWith("https://") ? <a className="mt-6 block rounded-xl bg-primary p-4 text-center font-bold text-primary-foreground" href={checkout}>Get 30 printable anagrams with answer keys · ₹299</a> : <section className="mt-8 rounded-2xl border bg-card p-6">
+        <h2 className="text-2xl font-bold">Printable anagram pack · ₹299</h2>
+        <p className="my-3">30 puzzles with an answer key. Delivery is by email after manual payment confirmation.</p>
+        <img src="/wordforge-upi.svg" width="220" height="220" alt="Scan to pay ₹299 to anamay2005@okicici" />
+        <p className="my-3">Pay ₹299 to <strong>anamay2005@okicici</strong>. Check the recipient in your UPI app before paying.</p>
+        <a className="inline-block rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground" href="upi://pay?pa=anamay2005%40okicici&amp;pn=Anamay%20Tripathy&amp;am=299.00&amp;cu=INR&amp;tn=WordForge%20Anagram%20Pack">Open UPI app</a>
+        <p className="mt-4">After paying, email your transaction reference from the address where you want the PDF.</p>
+        <a className="underline" href="mailto:tripathy.anamay23@gmail.com?subject=WordForge%20pack%20order&amp;body=My%20UPI%20transaction%20reference%20is%3A%20">Email order reference</a>
+      </section>}
     </main>
   </>;
 }
