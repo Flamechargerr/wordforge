@@ -101,11 +101,11 @@ export function ScrabbleChecker() {
                 <div className="text-sm text-muted-foreground mt-2">Loading…</div>
               ) : valid ? (
                 <Badge variant="default" className="mt-2 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
-                  ✓ Valid word
+                  In English dictionary
                 </Badge>
               ) : (
                 <Badge variant="outline" className="mt-2 text-amber-600 border-amber-600/30 bg-amber-500/5">
-                  Not in TWL list
+                  Outside English dictionary
                 </Badge>
               )}
             </div>

@@ -43,3 +43,7 @@ export function getWordDefinition(word: string): WordDefinition | null {
   const defs = loadWordDefinitions();
   return defs.get(word.toLowerCase()) ?? null;
 }
+
+export function getPublishedDefinitionWords() {
+  return getWordDefinitionList().slice(0, 7500);
+}

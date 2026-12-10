@@ -7,7 +7,7 @@ import { WordTile } from "@/components/word-tools/word-tile";
 import { AdSlot } from "@/components/word-tools/ad-slot";
 import {
   getWordDefinition,
-  getWordDefinitionList,
+  getPublishedDefinitionWords,
 } from "@/lib/wordforge/definitions";
 import {
   solveBuild,
@@ -20,7 +20,7 @@ import { POPULAR_UNSCRAMBLE_WORDS } from "@/lib/wordforge/build-dictionary";
 export function generateStaticParams() {
   // Cloudflare Pages limits total deployment files to 20,000.
   // NextJS exports 2 files per page, so we pre-render 7,500 words to stay safely under the limit.
-  return getWordDefinitionList().slice(0, 7500).map((word) => ({ word }));
+  return getPublishedDefinitionWords().map((word) => ({ word }));
 }
 
 export function generateMetadata({

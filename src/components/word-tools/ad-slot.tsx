@@ -39,23 +39,7 @@ export function AdSlot({
   }[format];
 
   if (!isActive) {
-    // Reserved space — prevents layout shift when ads turn on later
-    return (
-      <div
-        className={cn(
-          "my-6 flex items-center justify-center rounded-xl border border-dashed border-border/60 bg-muted/30",
-          className
-        )}
-        style={{ minHeight }}
-        aria-hidden="true"
-        data-ad-slot={slot}
-        data-ad-format={format}
-      >
-        <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60">
-          {label} — reserved
-        </span>
-      </div>
-    );
+    return null;
   }
 
   return (

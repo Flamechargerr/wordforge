@@ -2,8 +2,6 @@ User-agent: *
 Allow: /
 
 # Block staging URLs and API/data endpoints from indexing
-Disallow: /data/
-Disallow: /_next/
 Disallow: /api/
 
 Sitemap: https://wordforge.in/sitemap.xml

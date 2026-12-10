@@ -3,7 +3,7 @@ import {
   loadBuildDictionary,
   POPULAR_UNSCRAMBLE_WORDS,
 } from "@/lib/wordforge/build-dictionary";
-import { getWordDefinitionList } from "@/lib/wordforge/definitions";
+import { getPublishedDefinitionWords } from "@/lib/wordforge/definitions";
 
 const SITE_URL = "https://wordforge.in";
 
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Tool pages
   const toolPages = [
     "/unscramble", "/word-finder", "/anagram-solver", "/wordle-helper",
-    "/scrabble-score", "/word-counter", "/jumble-solver", "/crossword-solver",
+    "/scrabble-score", "/practice", "/word-counter", "/jumble-solver", "/crossword-solver",
   ];
   for (const path of toolPages) {
     entries.push({
@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPosts = [
     "/blog/how-to-unscramble-words",
     "/blog/highest-scoring-scrabble-words",
-    "/blog/wordle-strategy",
+    "/blog/wordle-strategy", "/blog/q-words-without-u",
     "/blog/two-letter-scrabble-words",
     "/blog/words-with-friends-tips",
     "/blog/scrabble-strategy-guide",
@@ -131,7 +131,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // pSEO: /words/[word] — 11,000 word definition pages
-  for (const word of getWordDefinitionList()) {
+  for (const word of getPublishedDefinitionWords()) {
     entries.push({
       url: `${SITE_URL}/words/${word}`,
       lastModified: now,
