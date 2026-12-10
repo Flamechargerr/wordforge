@@ -233,7 +233,7 @@ export default function RootLayout({
         ))}
         {children}
         <ServiceWorkerRegister />
-        <StickyAdBar />
+        {ADSENSE_CLIENT !== "ca-pub-0000000000000000" && <StickyAdBar />}
         <Toaster />
       </body>
     </html>
