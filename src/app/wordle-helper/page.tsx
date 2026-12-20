@@ -12,15 +12,15 @@ export const metadata: Metadata = toolPageMetadata({
 const FAQS = [
   {
     q: "How does the Wordle Helper work?",
-    a: "Enter your Wordle guess into the 5 letter boxes, then click each letter to cycle its color: Gray (not in the word), Yellow (in the word but wrong position), Green (correct position). WordForge instantly filters all 5-letter English words to show only those matching your constraints. The \"Best Next Guesses\" section ranks words by how many letters they would eliminate.",
+    a: "Enter a guess and tap each letter to cycle through green, yellow, gray and unset. Complete all five colors to narrow the list.",
   },
   {
     q: "What are the best Wordle starting words?",
-    a: "The best starting words maximize letter elimination by including common letters (E, A, R, I, O, T, N, S, L) without repeating letters. Popular data-backed choices include CRANE, SLATE, ADIEU, RAISE, TRACE, AUDIO, and STARE. CRANE is often cited as optimal because it covers the 5 most common letters.",
+    a: "Try SLATE or CRANE to test two vowels and three consonants. Both use five distinct letters.",
   },
   {
     q: "How does the Best Next Guess ranking work?",
-    a: "After each guess, WordForge computes letter frequency across all remaining candidate words. The \"best\" next guess is the word that, if used, would eliminate the most candidates — even if it's not the answer. This is based on information theory: each guess should maximize entropy (uncertainty reduction).",
+    a: "The helper ranks candidates by letter frequency in the remaining list. It does not simulate every feedback pattern.",
   },
   {
     q: "Can I use the Wordle Helper to cheat?",
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "Why are there so many possible answers?",
-    a: "English has roughly 12,000 5-letter words. After your first guess with 2-3 greens or yellows, the candidate list typically drops to 50-500. After your second guess, it's usually 5-20. The Helper shows all candidates so you can pick the most likely one based on common English usage patterns.",
+    a: "The initial shortlist contains 3,101 practice words. Switch to all 8,636 five-letter ENABLE entries for broader coverage. Neither list is official.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function WordleHelperPage() {
     <ToolPageLayout
       title="Wordle Helper"
       eyebrow="5-Letter Word Solver"
-      description="Enter your Wordle guesses with their colors and instantly see every possible 5-letter answer. Includes ranked best-next-guess suggestions for maximum elimination."
+      description="Enter your five-letter guesses and colors to narrow a practice list and see suggestions ranked by letter frequency."
       canonical="/wordle-helper"
       faqs={FAQS}
       seoContent={
@@ -67,16 +67,15 @@ export default function WordleHelperPage() {
             </li>
             <li>
               <strong>Mark the colors.</strong> Click each colored tile above the
-              inputs to cycle through: Gray (letter not in word), Green (correct
-              letter, correct position), Yellow (correct letter, wrong position).
+              inputs to cycle through green, yellow, gray and unset.
             </li>
             <li>
               <strong>Browse candidates.</strong> The Possible Answers section shows
-              every 5-letter word that still matches your constraints.
+              a selection of matching words from the chosen list.
             </li>
             <li>
               <strong>Check best next guesses.</strong> The Best Next Guesses section
-              ranks words by elimination power — try one of these for your next guess.
+              ranks candidates using letter frequency.
             </li>
             <li>
               <strong>Add more guesses.</strong> After each Wordle guess, click
@@ -94,24 +93,19 @@ export default function WordleHelperPage() {
           <ul>
             <li><strong>Green</strong> — confirms a letter and its position (most information)</li>
             <li><strong>Yellow</strong> — confirms a letter is in the word but not at that position</li>
-            <li><strong>Gray</strong> — eliminates a letter entirely</li>
+            <li><strong>Gray</strong> — this copy is unused. A second copy can still be green or yellow.</li>
           </ul>
           <p>
-            Information-theoretically, the best starting word is the one that, on
-            average across all possible answers, splits the candidate set most evenly.
-            Words like CRANE, SLATE, and ADIEU are popular because they contain the
-            most common English letters (E, A, R, I, O, T, N, S, L) without repeats.
+            Suppose the first two Es in EERIE are gray, but the last E is green. Keep the final E and look for words with no extra Es, such as SLATE.
           </p>
-
-          <h3>Best Wordle Starting Words (Ranked)</h3>
-          <p>Based on letter frequency in the Wordle answer list:</p>
+          <h3>Opening words to compare</h3>
           <ol>
             <li><strong>CRANE</strong> — covers C, R, A, N, E (all common)</li>
             <li><strong>SLATE</strong> — covers S, L, A, T, E</li>
             <li><strong>ADIEU</strong> — covers 4 vowels (A, I, E, U)</li>
             <li><strong>RAISE</strong> — covers R, A, I, S, E</li>
             <li><strong>TRACE</strong> — covers T, R, A, C, E</li>
-            <li><strong>AUDIO</strong> — covers all 5 vowels including the rare U and O</li>
+            <li><strong>AUDIO</strong> — covers four vowels and leaves E untested</li>
             <li><strong>STARE</strong> — covers S, T, A, R, E</li>
             <li><strong>IRATE</strong> — covers I, R, A, T, E</li>
           </ol>

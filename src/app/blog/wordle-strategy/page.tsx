@@ -73,7 +73,7 @@ export default function WordleStrategyPost() {
               <li><strong>ADIEU</strong> — covers 4 vowels (A, I, E, U). The vowel-heavy approach lets you quickly identify which vowels are in the answer.</li>
               <li><strong>RAISE</strong> — covers R, A, I, S, E. Five of the most common letters in Wordle answers.</li>
               <li><strong>TRACE</strong> — covers T, R, A, C, E. A balanced approach with common consonants and vowels.</li>
-              <li><strong>AUDIO</strong> — covers all 5 vowels (A, U, D, I, O). The extreme vowel approach — great for narrowing down vowels fast.</li>
+              <li><strong>AUDIO</strong> — tests four vowels (A, U, I, O) and the consonant D. The extreme vowel approach — great for narrowing down vowels fast.</li>
               <li><strong>STARE</strong> — covers S, T, A, R, E. Similar to SLATE but with R instead of L.</li>
               <li><strong>IRATE</strong> — covers I, R, A, T, E. Strong coverage of common letters.</li>
               <li><strong>AROSE</strong> — covers A, R, O, S, E. Good vowel coverage with R and S.</li>
@@ -175,7 +175,7 @@ export default function WordleStrategyPost() {
               <li>
                 <strong>Not using the Wordle Helper.</strong> When stuck, our{" "}
                 <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a>{" "}
-                shows all valid candidates and ranks them by elimination power.
+                shows matching candidates and ranks them by letter frequency.
                 It&apos;s not cheating — it&apos;s strategy.
               </li>
             </ul>

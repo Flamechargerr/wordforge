@@ -17,11 +17,11 @@ const FAQS = [
   },
   {
     q: "What is the maximum number of letters I can unscramble?",
-    a: "You can enter up to 15 letters. For inputs longer than 12, the solver truncates to 12 for performance (clearly indicated in the results). Most Scrabble racks have 7 tiles, and Words With Friends racks have 7, so 12 is more than enough for typical use.",
+    a: "Enter 2 to 12 letters, counting each blank as one tile. For an exact rearrangement of a longer word, use the Anagram Solver.",
   },
   {
     q: "Can I use wildcards or blank tiles?",
-    a: "Yes. Type ? or * in the input to represent a blank tile. Wildcards match any letter. For example, \"listen?\" finds all words from L, I, S, T, E, N plus one extra letter. Multiple wildcards are supported (up to 15 total characters).",
+    a: "Yes. Type ? or * in the input to represent a blank tile. Wildcards match any letter. For example, \"listen?\" finds all words from L, I, S, T, E, N plus one extra letter. Multiple wildcards are supported (up to 12 total characters).",
   },
   {
     q: "Does the unscrambler show Scrabble and Words With Friends scores?",

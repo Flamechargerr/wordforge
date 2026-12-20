@@ -215,7 +215,7 @@ export default function ScrabbleStrategyPost() {
             </p>
             <p>
               Start by memorizing the{" "}
-              <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">107 two-letter words</a>{" "}
+              <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">two-letter practice words</a>{" "}
               and reading our{" "}
               <a href="/blog/how-to-unscramble-words" className="text-primary hover:underline">How to Unscramble Words</a>{" "}
               guide. Then practice daily with real games, and use our tools to review

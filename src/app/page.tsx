@@ -58,7 +58,7 @@ const FAQS = [
   },
   {
     q: "How do wildcards work in the unscrambler?",
-    a: "Type ? or * in the input to represent a blank tile (wildcard). Wildcards can match any letter. For example, \"listen?\" will find all words that can be made from L, I, S, T, E, N plus one extra letter. You can use multiple wildcards (up to 15 total input characters). Wildcards are especially useful in Scrabble and Words With Friends when you have blank tiles in your rack.",
+    a: "Type ? or * in the input to represent a blank tile (wildcard). Wildcards can match any letter. For example, \"listen?\" will find all words that can be made from L, I, S, T, E, N plus one extra letter. You can use multiple wildcards (up to 12 total input characters). Wildcards are especially useful in Scrabble and Words With Friends when you have blank tiles in your rack.",
   },
   {
     q: "How many words does the WordForge dictionary contain?",
@@ -70,7 +70,7 @@ const FAQS = [
   },
   {
     q: "What are the best Wordle starting words?",
-    a: "The best Wordle starting words maximize letter elimination by including common letters (E, A, R, I, O, T, N, S, L) without repeating letters. Popular choices include CRANE, SLATE, ADIEU, RAISE, TRACE, and AUDIO. WordForge's Wordle Helper ranks words by letter frequency in the remaining candidate set, so it always suggests the optimal next guess based on your current constraints.",
+    a: "Try CRANE or SLATE to test five different letters. AUDIO checks four vowels but leaves E untested.",
   },
   {
     q: "What is an anagram?",
@@ -118,7 +118,7 @@ const FAQS = [
   },
   {
     q: "How do I find 5-letter words for Wordle?",
-    a: "Use the Word Finder tool with the length set to 5 (and optionally set a starting letter or contains filter). WordForge returns all 5-letter words in our dictionary — useful for brainstorming Wordle guesses. For active Wordle games with color feedback, use the Wordle Helper tool instead: type your guess, click each letter to mark it green/yellow/gray, and WordForge filters down to only the remaining candidates, ranked by elimination power.",
+    a: "Use the Word Finder tool with the length set to 5 (and optionally set a starting letter or contains filter). WordForge returns all 5-letter words in our dictionary — useful for brainstorming Wordle guesses. For active Wordle games with color feedback, use the Wordle Helper tool instead: type your guess, click each letter to mark it green/yellow/gray, and WordForge filters down to only the remaining candidates, ranked by letter frequency.",
   },
   {
     q: "What is a bingo in Scrabble?",

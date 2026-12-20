@@ -184,10 +184,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Children&apos;s Privacy</h2>
           <p>
-            WordForge is not directed at children under 13, and we do not knowingly
-            collect personal information from children. If you believe a child has
-            provided us with personal information, please contact us and we will
-            delete it.
+            The Lost Jungle at /adventures/ offers family puzzles for ages 7–12. That page loads no advertising or analytics scripts. Quiz choices stay in the browser. Cloudflare still processes requests to deliver the site and files. Other pages, including the shop, can load Google advertising technology. Adults should handle purchases and correspondence. Please do not send children’s names or other personal details. If a child has sent personal information, contact us to request deletion.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Changes To This Policy</h2>
