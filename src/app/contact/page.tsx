@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
           Contact Us
         </h1>
@@ -23,6 +23,7 @@ export default function ContactPage() {
         </p>
 
         <div className="prose prose-slate dark:prose-invert max-w-none">
+          <p>For a solver bug, include the tool, letters, filters and expected result. For pack delivery, use the order email and transaction reference. Never send a PIN, OTP or bank statement.</p>
           <h2 className="text-xl font-semibold mt-8 mb-3">Get In Touch</h2>
           <p>
             Have a question about WordForge? Found a bug, want to request a feature,
@@ -31,10 +32,10 @@ export default function ContactPage() {
           <p>
             Send an email to{" "}
             <a
-              href="mailto:hello@wordforge.in"
+              href="mailto:tripathy.anamay23@gmail.com"
               className="text-primary hover:underline"
             >
-              hello@wordforge.in
+              tripathy.anamay23@gmail.com
             </a>{" "}
             and we&apos;ll respond within 2–3 business days.
           </p>

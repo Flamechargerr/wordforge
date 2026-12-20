@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
-import Link from "next/link";
 
 interface ToolPageLayoutProps {
   /** Page H1 */
@@ -62,7 +61,7 @@ export function ToolPageLayout({
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -75,7 +74,7 @@ export function ToolPageLayout({
         {/* Hero */}
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">{title}</span>
           </nav>
@@ -158,13 +157,13 @@ export function ToolPageLayout({
 
 function ToolLink({ href, label, desc }: { href: string; label: string; desc: string }) {
   return (
-    <Link
+    <a
       href={href}
       className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition-all"
     >
       <div className="font-semibold text-sm">{label}</div>
       <div className="text-xs text-muted-foreground mt-0.5">{desc}</div>
-    </Link>
+    </a>
   );
 }
 

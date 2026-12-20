@@ -5,7 +5,7 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Anagram Solver — Find Anagrams of Any Word",
   description:
-    "Free anagram solver. Type any word and instantly find every perfect anagram. Ideal for crossword clues, word games, cryptic puzzles, and wordplay. 370,000+ word dictionary. No signup.",
+    "Free anagram solver. Type any word and instantly find every perfect anagram. Ideal for crossword clues, word games, cryptic puzzles, and wordplay. 359,000+ word dictionary. No signup.",
   canonical: "/anagram-solver",
   keywords: [
     "anagram solver",
@@ -61,7 +61,7 @@ export default function AnagramSolverPage() {
           </p>
           <p>
             To use the Anagram Solver, simply type a word into the search bar above.
-            The solver instantly returns every perfect anagram from our 370,000+ word
+            The solver instantly returns every perfect anagram from our 359,000+ word
             dictionary. For multi-word inputs like &quot;debit card&quot;, the solver
             treats it as &quot;DEBITCARD&quot; and finds anagrams like &quot;bad
             credit&quot;. Each result shows the word and its Scrabble tile score.

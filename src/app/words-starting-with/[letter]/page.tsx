@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { WordTile } from "@/components/word-tools/word-tile";
@@ -21,13 +20,13 @@ export function generateMetadata({ params }: { params: Promise<{ letter: string 
     const dict = loadBuildDictionary();
     const count = dict.wordList.filter((w) => w.startsWith(l)).length;
     return {
-      title: `Words Starting with ${l.toUpperCase()} — ${count.toLocaleString()} Words | WordForge`,
-      description: `Browse all English words starting with the letter ${l.toUpperCase()}. ${count.toLocaleString()} words listed alphabetically with Scrabble scores. Free word list for Scrabble, WWF, and crossword puzzles.`,
+      title: `Words Starting with ${l.toUpperCase()} — ${count.toLocaleString()} Words`,
+      description: `Browse English words starting with the letter ${l.toUpperCase()}. ${count.toLocaleString()} matches. Preview up to 200 with tile scores. Free word list for Scrabble, WWF, and crossword puzzles.`,
       alternates: { canonical: `/words-starting-with/${l}` },
       robots: { index: true, follow: true },
       openGraph: {
         title: `Words Starting with ${l.toUpperCase()} — ${count.toLocaleString()} Words`,
-        description: `Browse all English words starting with ${l.toUpperCase()}. ${count.toLocaleString()} words with Scrabble scores.`,
+        description: `Browse English words starting with ${l.toUpperCase()}. ${count.toLocaleString()} words with Scrabble scores.`,
         url: `https://wordforge.in/words-starting-with/${l}`,
         type: "website",
       },
@@ -71,12 +70,12 @@ export default async function WordsStartingWithPage({
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Words Starting with {letter.toUpperCase()}</span>
           </nav>
@@ -96,7 +95,7 @@ export default async function WordsStartingWithPage({
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-6">
           <div className="flex flex-wrap gap-1.5">
             {"abcdefghijklmnopqrstuvwxyz".split("").map((l) => (
-              <Link
+              <a
                 key={l}
                 href={`/words-starting-with/${l}`}
                 className={`h-9 w-9 rounded-md border font-bold text-sm uppercase flex items-center justify-center transition-colors ${
@@ -106,7 +105,7 @@ export default async function WordsStartingWithPage({
                 }`}
               >
                 {l}
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -164,7 +163,7 @@ export default async function WordsStartingWithPage({
             </ul>
             <p>
               Want to find words starting with a different pattern? Use our{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link> tool
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a> tool
               to search by prefix, suffix, contained letters, and length.
             </p>
           </article>

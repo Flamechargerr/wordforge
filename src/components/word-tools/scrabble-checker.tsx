@@ -60,6 +60,7 @@ export function ScrabbleChecker() {
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          aria-label="Word to score"
           placeholder="Type a word to score..."
           autoComplete="off"
           spellCheck={false}
@@ -67,6 +68,7 @@ export function ScrabbleChecker() {
         />
       </div>
 
+      <p className="text-sm text-muted-foreground">Base tile values only. Check your game edition for word eligibility. Blanks score zero and board bonuses are separate.</p>
       {clean && (
         <>
           {/* Visual tiles */}
@@ -101,11 +103,11 @@ export function ScrabbleChecker() {
                 <div className="text-sm text-muted-foreground mt-2">Loading…</div>
               ) : valid ? (
                 <Badge variant="default" className="mt-2 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
-                  In English dictionary
+                  In WordForge list
                 </Badge>
               ) : (
                 <Badge variant="outline" className="mt-2 text-amber-600 border-amber-600/30 bg-amber-500/5">
-                  Outside English dictionary
+                  Outside WordForge list
                 </Badge>
               )}
             </div>

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | WordForge",
   },
   description:
-    "Free word unscrambler & Scrabble word finder. Instantly unscramble letters into valid words, solve anagrams, find Words With Friends words, get Wordle hints, and browse 370,000+ English words. Fast, ad-light, no signup.",
+    "Free word unscrambler & Scrabble word finder. Instantly unscramble letters into valid words, solve anagrams, find Words With Friends words, get Wordle hints, and browse 359,000+ English words. Fast, ad-light, no signup.",
   keywords: [
     "word unscrambler",
     "unscramble words",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title:
       "WordForge — Word Unscrambler, Anagram Solver & Scrabble Word Finder",
     description:
-      "Free, lightning-fast word unscrambler. Instantly unscramble letters, solve anagrams, get Wordle hints, and browse 370,000+ English words. No signup, no paywall.",
+      "Free, lightning-fast word unscrambler. Instantly unscramble letters, solve anagrams, get Wordle hints, and browse 359,000+ English words. No signup needed for the tools.",
     url: SITE_URL,
     siteName: "WordForge",
     type: "website",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WordForge — Word Unscrambler & Anagram Solver",
     description:
-      "Free, lightning-fast word unscrambler. Instantly unscramble letters, solve anagrams, get Wordle hints. No ads, no signup.",
+      "Free, lightning-fast word unscrambler. Instantly unscramble letters, solve anagrams, get Wordle hints. No signup required.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -107,16 +107,6 @@ export const metadata: Metadata = {
     title: "WordForge",
     statusBarStyle: "default",
   },
-  // Verification meta tags — replace placeholder values with the codes
-  // provided by Google Search Console and Bing Webmaster Tools.
-  // Leave as-is until you have real codes; they don't affect rendering.
-  verification: {
-    google: "GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
-    other: {
-      "msvalidate.01": "BING_WEBMASTER_VERIFICATION_CODE",
-      "yandex-verification": "YANDEX_VERIFICATION_CODE",
-    },
-  },
   other: {
     "google-adsense-account": ADSENSE_CLIENT,
   },
@@ -135,7 +125,7 @@ export const viewport = {
 // Reads localStorage, falls back to system preference, applies `dark` class.
 const noFlashThemeScript = `(function(){try{var s=localStorage.getItem('wf-theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s?s==='dark':m;document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
-// JSON-LD: WebApplication + WebSite (with SearchAction) + Organization
+// JSON-LD: WebApplication + WebSite + Organization
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -145,7 +135,7 @@ const jsonLd = [
     applicationCategory: "Game",
     operatingSystem: "Web",
     description:
-      "Free, lightning-fast word unscrambler and Scrabble word finder. Instantly unscramble letters, solve anagrams, get Wordle hints, and browse 370,000+ English words.",
+      "Free, lightning-fast word unscrambler and Scrabble word finder. Instantly unscramble letters, solve anagrams, get Wordle hints, and browse 359,000+ English words.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     featureList: [
       "Word unscrambler with wildcard support",
@@ -156,22 +146,12 @@ const jsonLd = [
       "Words With Friends tile score calculator",
       "Dictionary browser by letter and length",
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: "8421",
-    },
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "WordForge",
     url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/#unscrambler?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   },
   {
     "@context": "https://schema.org",
@@ -215,6 +195,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${mono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
+        <a className="sr-only focus:not-sr-only focus:p-3" href="#main-content">Skip to content</a>
         {jsonLd.map((schema, i) => (
           <script
             key={i}

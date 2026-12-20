@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
           Privacy Policy
         </h1>
@@ -38,21 +38,9 @@ export default function PrivacyPage() {
             in your browser and are never transmitted to our servers.
           </p>
           <p>
-            <strong>Information collected automatically:</strong> Like most websites, we
-            collect basic, non-identifying information about visits to our site,
-            including:
+            <strong>Page requests.</strong> Hosting and advertising providers may receive your IP address, requested URL, referring page, browser and device information. Opening a dictionary page reveals the word in its URL.
           </p>
-          <ul className="list-disc pl-6 space-y-1">
-            <li>Pages visited and time spent on each page</li>
-            <li>Approximate geographic region (country-level, derived from IP address)</li>
-            <li>Browser type, device type, and operating system</li>
-            <li>Referring website (how you arrived at WordForge)</li>
-            <li>Aggregate usage statistics (total searches, popular words)</li>
-          </ul>
-          <p>
-            We use this information in aggregate form only — we do not build individual
-            user profiles or track your activity across other websites.
-          </p>
+          <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use order references to match a payment and deliver the PDF. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">
             Cookies and Local Storage
@@ -68,14 +56,13 @@ export default function PrivacyPage() {
               or dark mode.
             </li>
             <li>
-              <strong>Dictionary cache</strong> — The 370,000-word dictionary is cached
-              in your browser&apos;s memory after first load to make subsequent searches
-              instant.
+              <strong>Dictionary cache</strong> — The 359,039-word dictionary is cached
+              in memory and may remain in browser Cache Storage alongside pages, styles and scripts for offline use. Clear site data to remove these files.
             </li>
           </ul>
           <p>
             Third-party services (described below) may set their own cookies. You can
-            clear cookies and local storage at any time through your browser settings.
+            use privacy settings to reject or clear cookies and local storage at any time through your browser settings.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">
@@ -171,8 +158,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Data Retention</h2>
           <p>
-            We do not store your search inputs. Server access logs (containing IP addresses) are retained for
-            up to 30 days for security purposes.
+            We use support messages and payment references to answer requests, fulfil orders and maintain required transaction records. Contact us to request deletion, subject to applicable recordkeeping requirements. Service providers apply their own retention policies.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Your Rights</h2>
@@ -188,12 +174,10 @@ export default function PrivacyPage() {
             <li>Lodge a complaint with a supervisory authority</li>
           </ul>
           <p>
-            Since we do not collect personal information tied to individuals, most of
-            these rights are exercised through your browser settings (clearing cookies,
-            local storage, and using ad opt-out tools). For any specific request,
+            You can clear local browser data through your browser settings. For requests about email or order information,
             contact us at{" "}
-            <a href="mailto:privacy@wordforge.in" className="text-primary hover:underline">
-              privacy@wordforge.in
+            <a href="mailto:tripathy.anamay23@gmail.com" className="text-primary hover:underline">
+              tripathy.anamay23@gmail.com
             </a>
             .
           </p>
@@ -217,8 +201,8 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold mt-8 mb-3">Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact us at{" "}
-            <a href="mailto:privacy@wordforge.in" className="text-primary hover:underline">
-              privacy@wordforge.in
+            <a href="mailto:tripathy.anamay23@gmail.com" className="text-primary hover:underline">
+              tripathy.anamay23@gmail.com
             </a>
             .
           </p>

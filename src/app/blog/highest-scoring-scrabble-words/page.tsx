@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -24,12 +23,12 @@ export default function HighestScoringPost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Highest-Scoring Scrabble Words</span>
           </nav>
@@ -184,7 +183,7 @@ export default function HighestScoringPost() {
             <h2>Practice with the Word Unscrambler</h2>
             <p>
               The best way to learn these words is to practice spotting them. Use our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
               with example racks like &quot;MUZJKIS&quot; or &quot;CAZIQUE&quot; and
               see how many high-value words you can identify before checking the
               results. With practice, you&apos;ll start recognizing these patterns
@@ -192,9 +191,9 @@ export default function HighestScoringPost() {
             </p>
             <p>
               Also check out our{" "}
-              <Link href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</Link>{" "}
+              <a href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</a>{" "}
               to verify scores for any word, and our{" "}
-              <Link href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">Two-Letter Scrabble Words</Link>{" "}
+              <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">Two-Letter Scrabble Words</a>{" "}
               guide for the essential short-word list.
             </p>
           </div>
@@ -204,22 +203,22 @@ export default function HighestScoringPost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
-                <div className="font-semibold text-sm">Two-Letter Scrabble Words: The Complete List</div>
+              <a href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+                <div className="font-semibold text-sm">Two-Letter Scrabble Words and Parallel Plays</div>
                 <div className="text-xs text-muted-foreground mt-1">5 min read</div>
-              </Link>
-              <Link href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">How to Unscramble Words: A Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">8 min read</div>
-              </Link>
-              <Link href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The Complete Scrabble Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">12 min read</div>
-              </Link>
-              <Link href="/blog/wordle-strategy" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/wordle-strategy" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">Wordle Strategy: The Best Starting Words</div>
                 <div className="text-xs text-muted-foreground mt-1">7 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

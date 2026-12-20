@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -23,12 +22,12 @@ export default function WWFTipsPost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Words With Friends Tips</span>
           </nav>
@@ -74,7 +73,7 @@ export default function WWFTipsPost() {
             </ul>
             <p>
               Use our{" "}
-              <Link href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</Link>{" "}
+              <a href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</a>{" "}
               (which has a WWF mode) to verify scores before you play.
             </p>
 
@@ -131,8 +130,8 @@ export default function WWFTipsPost() {
             <h2>Tip 8: Use the Word Unscrambler</h2>
             <p>
               Our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
-              finds every valid word from your 7 tiles in under 100 milliseconds. Use
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
+              finds every valid word from your 7 tiles in your browser. Use
               it to:
             </p>
             <ul>
@@ -151,7 +150,7 @@ export default function WWFTipsPost() {
               WWF uses the same 107 valid 2-letter words as Scrabble TWL (with a few
               exceptions like DA and DI which are valid in WWF but not Scrabble). Check
               our{" "}
-              <Link href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">complete 2-letter word list</Link>{" "}
+              <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">complete 2-letter word list</a>{" "}
               and memorize them. 2-letter words enable parallel plays that can double
               your score.
             </p>
@@ -172,7 +171,7 @@ export default function WWFTipsPost() {
               <li><strong>Hoarding blanks.</strong> Blanks are worth 0 points but enable bingos. Use them strategically.</li>
               <li><strong>Playing too defensively.</strong> Don&apos;t sacrifice 30 points to block a 20-point play.</li>
               <li><strong>Not using the Word Finder.</strong> When stuck, use our{" "}
-                <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>{" "}
+                <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
                 to brainstorm valid plays.
               </li>
             </ul>
@@ -186,7 +185,7 @@ export default function WWFTipsPost() {
             </p>
             <p>
               Ready to practice? Open our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
               with WWF mode enabled and start spotting the optimal plays.
             </p>
           </div>
@@ -196,14 +195,14 @@ export default function WWFTipsPost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              <a href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The Complete Scrabble Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">12 min read</div>
-              </Link>
-              <Link href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">Two-Letter Scrabble Words: Complete List</div>
                 <div className="text-xs text-muted-foreground mt-1">5 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

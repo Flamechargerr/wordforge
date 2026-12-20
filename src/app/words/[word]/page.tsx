@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { WordTile } from "@/components/word-tools/word-tile";
@@ -16,6 +15,24 @@ import {
 } from "@/lib/wordforge/build-dictionary";
 import { calculateScrabbleScore, calculateWWFScore } from "@/lib/wordforge/scrabble";
 import { POPULAR_UNSCRAMBLE_WORDS } from "@/lib/wordforge/build-dictionary";
+
+const published = new Set(getPublishedDefinitionWords());
+// Index one-letter substitutions once per build worker.
+const patterns = new Map<string, string[]>();
+const mask = (word: string, i: number) => word.slice(0, i) + "_" + word.slice(i + 1);
+for (const word of published) {
+  for (let i = 0; i < word.length; i++) {
+    const key = mask(word, i);
+    const group = patterns.get(key) ?? [];
+    group.push(word);
+    patterns.set(key, group);
+  }
+}
+
+const racks = new Set(POPULAR_UNSCRAMBLE_WORDS);
+function solveUrl(word: string) {
+  return racks.has(word) ? `/unscramble/${word}/` : `/unscramble/#letters=${word}`;
+}
 
 export function generateStaticParams() {
   // Cloudflare Pages limits total deployment files to 20,000.
@@ -36,7 +53,7 @@ export function generateMetadata({
     const firstMeaning = def?.m?.[0];
 
     return {
-      title: `${w.toUpperCase()} — Definition, Scrabble Score & Anagrams | WordForge`,
+      title: `${w.toUpperCase()} — Definition, Scrabble Score & Anagrams`,
       description: firstMeaning
         ? `${w.toUpperCase()}: ${firstMeaning[0]} — ${firstMeaning[1].slice(0, 140)}. Scrabble score: ${scrabbleScore} pts. WWF: ${wwfScore} pts. Find anagrams and words from these letters.`
         : `${w.toUpperCase()} definition, Scrabble score (${scrabbleScore} pts), Words With Friends score (${wwfScore} pts), anagrams, and more. Free word reference.`,
@@ -71,13 +88,21 @@ export default async function WordDefinitionPage({
   const anagrams = getAnagramsBuild(word);
   // Compute solver ONCE and reuse — critical for 11K page build performance
   const allWords = solveBuild(word, 2);
-  const subAnagrams = allWords.filter((w) => w.word !== word).slice(0, 20);
-  const totalWordCount = allWords.length;
-  const maxScore = allWords.length > 0 ? Math.max(...allWords.map((w) => w.score)) : scrabbleScore;
+  const shorter = allWords.filter(entry => entry.word.length < word.length);
+  const subAnagrams = shorter.slice(0, 20);
+  const best = shorter.reduce<typeof shorter[number] | undefined>((top, entry) =>
+    !top || entry.score > top.score ? entry : top, undefined);
+  const hooks = [..."abcdefghijklmnopqrstuvwxyz"].flatMap(letter => [letter + word, word + letter])
+    .filter(isValidWordBuild);
+
   const isValid = isValidWordBuild(word);
 
+  const neighbors = [...word].flatMap((_, i) =>
+    (patterns.get(mask(word, i)) ?? []).filter(other => other !== word && isValidWordBuild(other))
+  ).slice(0, 5);
+
   // Related words (share letters)
-  const relatedWords = POPULAR_UNSCRAMBLE_WORDS
+  const relatedWords = [...racks]
     .filter((w) => w !== word && w.length >= 3 && w.length <= 8)
     .filter((w) => [...new Set(w)].filter((c) => word.includes(c)).length >= 3)
     .slice(0, 8);
@@ -94,31 +119,25 @@ export default async function WordDefinitionPage({
 
   const defJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "DefinedWord",
+    "@type": "DefinedTerm",
     name: word,
-    url: `https://wordforge.in/words/${word}`,
+    url: `https://wordforge.in/words/${word}/`,
+    description: def.m.map(([part, meaning]) => `${part} — ${meaning}`).join(". "),
   };
-  if (def.m.length > 0) {
-    defJsonLd.definition = def.m.map((m) => ({
-      "@type": "Definition",
-      partOfSpeech: m[0],
-      text: m[1],
-    }));
-  }
 
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(defJsonLd) }} />
 
         {/* Hero */}
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/#browse" className="hover:text-foreground">Dictionary</Link>
+            <a href="/words/" className="hover:text-foreground">Dictionary</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground uppercase">{word}</span>
           </nav>
@@ -142,11 +161,11 @@ export default async function WordDefinitionPage({
             </span>
             {isValid ? (
               <span className="text-xs font-medium text-emerald-600 bg-emerald-500/10 rounded-full px-2 py-0.5">
-                ✓ Valid word
+                In the WordForge list
               </span>
             ) : (
               <span className="text-xs font-medium text-amber-600 bg-amber-500/10 rounded-full px-2 py-0.5">
-                Not in TWL
+                Outside the solver list
               </span>
             )}
           </div>
@@ -216,13 +235,13 @@ export default async function WordDefinitionPage({
             </p>
             <div className="flex flex-wrap gap-2">
               {anagrams.map((a, i) => (
-                <Link
+                <a
                   key={a}
-                  href={`/words/${a}`}
+                  href={published.has(a) ? `/words/${a}/` : solveUrl(a)}
                   className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium uppercase hover:border-primary hover:bg-accent transition-colors"
                 >
                   {a}
-                </Link>
+                </a>
               ))}
             </div>
           </section>
@@ -235,10 +254,10 @@ export default async function WordDefinitionPage({
               Words You Can Make from <span className="uppercase">{word}</span>
             </h2>
             <p className="text-sm text-muted-foreground mb-3">
-              {subAnagrams.length}+ shorter words from these letters.{" "}
-              <Link href={`/unscramble/${word}`} className="text-primary hover:underline">
+              Showing {subAnagrams.length} of {shorter.length} shorter words from these letters.{" "}
+              <a href={solveUrl(word)} className="text-primary hover:underline">
                 See all →
-              </Link>
+              </a>
             </p>
             <div className="flex flex-wrap gap-2">
               {subAnagrams.map((entry, i) => (
@@ -248,80 +267,48 @@ export default async function WordDefinitionPage({
           </section>
         )}
 
-        {/* SEO content */}
-        <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8">
-          <article className="prose prose-slate dark:prose-invert max-w-none">
-            <h2>About the Word <span className="uppercase">{word}</span></h2>
-            <p>
-              <strong className="uppercase">{word}</strong> is a {word.length}-letter English
-              word{def.m[0] && (<> that functions as a <strong>{def.m[0][0].toLowerCase()}</strong></>)}.{" "}
-              {def.m[0] && (<>It means: {def.m[0][1]} </>)}
-              In Scrabble, {word.toUpperCase()} is worth{" "}
-              <strong>{scrabbleScore} points</strong> using standard TWL tile values.
-              In Words With Friends, it&apos;s worth <strong>{wwfScore} points</strong>.
-            </p>
-            <p>
-              The letters in {word.toUpperCase()} can be rearranged to form{" "}
-              <Link href={`/unscramble/${word}`} className="text-primary hover:underline">
-                {totalWordCount} total words
-              </Link>
-              {anagrams.length > 0 && (
-                <>, including {anagrams.length} perfect anagram{anagrams.length !== 1 ? "s" : ""}:{" "}
-                {anagrams.map((a) => (
-                  <Link key={a} href={`/words/${a}`} className="text-primary hover:underline uppercase">
-                    {a}
-                  </Link>
-                )).reduce<React.ReactNode[]>((acc, el, i) => i === 0 ? [el] : [...acc, ", ", el], [])}</>
-              )}.
-              The highest-scoring word from these letters is worth{" "}
-              <strong>{maxScore} points</strong> in Scrabble.
-            </p>
-            <h3>Word Facts</h3>
-            <ul>
-              <li><strong>Length:</strong> {word.length} letters</li>
-              <li><strong>Scrabble score:</strong> {scrabbleScore} points (TWL)</li>
-              <li><strong>Words With Friends score:</strong> {wwfScore} points</li>
-              <li><strong>Vowels:</strong> {(word.match(/[aeiou]/g) || []).length}</li>
-              <li><strong>Consonants:</strong> {(word.match(/[bcdfghjklmnpqrstvwxyz]/g) || []).length}</li>
-              {def.s.length > 0 && <li><strong>Synonyms:</strong> {def.s.slice(0, 5).join(", ")}</li>}
-              {def.a.length > 0 && <li><strong>Antonyms:</strong> {def.a.slice(0, 3).join(", ")}</li>}
-            </ul>
-            <h3>How to Use {word.toUpperCase()} in Word Games</h3>
-            <ul>
-              <li>
-                <strong>Scrabble:</strong> {word.toUpperCase()} scores {scrabbleScore} points. Look for
-                bonus squares (Triple Letter, Triple Word) to multiply the score.
-              </li>
-              <li>
-                <strong>Words With Friends:</strong> {word.toUpperCase()} scores {wwfScore} points —
-                {" "}{wwfScore > scrabbleScore ? "more" : "less"} than in Scrabble due to different tile values.
-              </li>
-              <li>
-                <strong>Wordle:</strong> If {word.toUpperCase()} has {word.length} letters, it could be a valid
-                {" "}Wordle {word.length === 5 ? "answer" : "guess"}.
-              </li>
-              <li>
-                <strong>Anagrams:</strong> Use our{" "}
-                <Link href="/anagram-solver" className="text-primary hover:underline">Anagram Solver</Link>{" "}
-                to find all anagrams of {word.toUpperCase()}.
-              </li>
-            </ul>
-          </article>
+        <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6 space-y-3">
+          <h2 className="text-xl font-bold">Play with {word.toUpperCase()}</h2>
+          <p>Sorted rack <strong className="font-mono tracking-widest">{[...word].sort().join("").toUpperCase()}</strong>.
+            {" "}Count each repeated letter before spending a blank.</p>
+          {best && <details className="rounded-xl border p-4">
+            <summary className="cursor-pointer font-medium">Can you score {best.score} points using fewer letters?</summary>
+            <p className="mt-3">One best play by tile value is <strong>{best.word.toUpperCase()}</strong>.
+              {" "}{[...best.word].map(l => calculateScrabbleScore(l)).join(" + ")} = {best.score}. Board bonuses and blanks change the score.</p>
+          </details>}
+          {hooks.length > 0 && <p>Extend with one tile at either end: <strong>{[...new Set(hooks)].join(", ").toUpperCase()}</strong>.</p>}
+          <p className="text-sm text-muted-foreground">These examples use the WordForge list. Check your game dictionary for eligible plays, especially names and abbreviations.</p>
+          <a className="text-primary underline" href="/blog/rack-workshop/">Practice tile placement and vocabulary</a>
         </section>
+
+        {neighbors.length > 0 && (
+          <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6 space-y-3">
+            <h2 className="text-xl font-bold">Change one letter in {word.toUpperCase()}</h2>
+            <p>Keep the other letters in place. Use each definition as a clue, then reveal the next word.</p>
+            {neighbors.map(other => (
+              <details key={other} className="border-b pb-3">
+                <summary className="cursor-pointer">{getWordDefinition(other)?.m[0][1]}</summary>
+                <a className="mt-2 inline-block font-bold text-primary underline" href={`/words/${other}/`}>
+                  {other.toUpperCase()} · {calculateScrabbleScore(other)} base points
+                </a>
+              </details>
+            ))}
+          </section>
+        )}
 
         {/* Related words */}
         {relatedWords.length > 0 && (
           <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 pb-16">
-            <h2 className="text-xl font-bold tracking-tight mb-4">Related Words</h2>
+            <h2 className="text-xl font-bold tracking-tight mb-4">Related racks</h2>
             <div className="flex flex-wrap gap-2">
               {relatedWords.map((w) => (
-                <Link
+                <a
                   key={w}
-                  href={`/words/${w}`}
+                  href={solveUrl(w)}
                   className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium hover:border-primary hover:bg-accent transition-colors"
                 >
                   {w}
-                </Link>
+                </a>
               ))}
             </div>
           </section>

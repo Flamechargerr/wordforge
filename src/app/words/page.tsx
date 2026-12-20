@@ -1,19 +1,19 @@
+import { DefinitionLookup } from "@/components/word-tools/definition-lookup";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
-import { getWordDefinitionList } from "@/lib/wordforge/definitions";
+import { getPublishedDefinitionWords } from "@/lib/wordforge/definitions";
 
 export const metadata: Metadata = {
-  title: "Word Dictionary — Browse 11,000+ English Words | WordForge",
+  title: "Word Dictionary — Browse 7,500 English Words",
   description:
-    "Browse our dictionary of 11,000+ English words with definitions, Scrabble scores, anagrams, synonyms, and antonyms. Searchable by letter and length.",
+    "Browse our dictionary of 7,500 English words with definitions, Scrabble scores, anagrams, synonyms, and antonyms. Browse by initial letter.",
   alternates: { canonical: "/words" },
   robots: { index: true, follow: true },
 };
 
 export default function WordsIndexPage() {
-  const words = getWordDefinitionList();
+  const words = getPublishedDefinitionWords();
 
   // Group by first letter
   const byLetter = new Map<string, string[]>();
@@ -28,10 +28,10 @@ export default function WordsIndexPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Dictionary</span>
           </nav>
@@ -39,9 +39,10 @@ export default function WordsIndexPage() {
             Word Dictionary
           </h1>
           <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            Browse {words.length.toLocaleString()} English words with definitions, Scrabble
+            Browse {words.length.toLocaleString()} entries from A to NAVEL with definitions, Scrabble
             scores, anagrams, synonyms, and antonyms. Click any word for full details.
           </p>
+          <DefinitionLookup />
         </section>
 
         {/* Letter navigation */}
@@ -72,16 +73,8 @@ export default function WordsIndexPage() {
                     ({byLetter.get(letter)!.length.toLocaleString()} words)
                   </span>
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
-                  {byLetter.get(letter)!.map((w) => (
-                    <Link
-                      key={w}
-                      href={`/words/${w}`}
-                      className="rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-primary hover:bg-accent transition-colors uppercase"
-                    >
-                      {w}
-                    </Link>
-                  ))}
+                <div className="word-directory">
+                  {byLetter.get(letter)!.map(w => <a key={w} href={`/words/${w}/`}>{w}</a>)}
                 </div>
               </div>
             ))}

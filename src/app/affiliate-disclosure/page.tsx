@@ -14,7 +14,7 @@ export default function AffiliateDisclosurePage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
           Affiliate Disclosure
         </h1>
@@ -26,7 +26,7 @@ export default function AffiliateDisclosurePage() {
           <p>
             <strong>WordForge participates in the Amazon Associates Program,</strong> an
             affiliate advertising program designed to provide a means for sites to earn
-            advertising fees by advertising and linking to Amazon.com.
+            advertising fees by advertising and linking to Amazon.in.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">What This Means</h2>
@@ -62,12 +62,12 @@ export default function AffiliateDisclosurePage() {
             Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.
             WordForge is a participant in the Amazon Services LLC Associates Program, an
             affiliate advertising program designed to provide a means for sites to earn
-            advertising fees by advertising and linking to Amazon.com.
+            advertising fees by advertising and linking to Amazon.in.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Other Advertising</h2>
           <p>
-            WordForge also displays ads through Google AdSense. Google may use cookies to
+            WordForge may display ads through Google AdSense. Google may use cookies to
             serve ads based on your prior visits to our website or other websites. You can
             opt out of personalized advertising by visiting{" "}
             <a

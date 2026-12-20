@@ -37,8 +37,8 @@ export function WordleHelper() {
 
   // Compute candidates and best guesses from current state.
   // Using useMemo avoids setState-in-effect and recomputes whenever inputs change.
-  const { candidates, topGuesses } = useMemo(() => {
-    if (!dictionary) return { candidates: [] as string[], topGuesses: [] as string[] };
+  const { candidates, topGuesses, total } = useMemo(() => {
+    if (!dictionary) return { total: 0, candidates: [] as string[], topGuesses: [] as string[] };
     const valid = guesses.filter((g) => {
       const w = g.word.toLowerCase().replace(/[^a-z]/g, "");
       return w.length === WORDLE_LENGTH && g.states.some((s) => s !== "unknown");
@@ -51,7 +51,7 @@ export function WordleHelper() {
         .sort((a, b) => b.s - a.s)
         .slice(0, 30)
         .map((x) => x.w);
-      return { candidates: all5.slice(0, 100), topGuesses: sorted };
+      return { total: all5.length, candidates: all5.slice(0, 100), topGuesses: sorted };
     }
     const filter = buildWordleFilter(valid);
     const matches = filterWordle(dictionary, filter);
@@ -64,7 +64,7 @@ export function WordleHelper() {
         .slice(0, 20)
         .map((x) => x.w);
     }
-    return { candidates: matches.slice(0, 200), topGuesses: top };
+    return { total: matches.length, candidates: matches.slice(0, 200), topGuesses: top };
   }, [dictionary, guesses]);
 
   const updateGuess = useCallback((idx: number, word: string, states: WordleCharState[]) => {
@@ -92,7 +92,7 @@ export function WordleHelper() {
     <div className="space-y-5">
       <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
         <Lightbulb className="inline h-4 w-4 mr-1.5 text-primary" />
-        Enter your guesses and tap each letter to cycle through Gray → Yellow → Green. We&apos;ll filter all valid 5-letter words live.
+        Enter your guesses and tap each letter to cycle through Green → Yellow → Gray → Unset. We&apos;ll filter five-letter dictionary entries live.
       </div>
 
       <div className="space-y-3">
@@ -124,7 +124,7 @@ export function WordleHelper() {
               <Badge variant="secondary" className="text-xs">{topEntries.length}</Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              Words that eliminate the most candidates based on letter frequency.
+              Suggestions ranked by letter frequency in the matching list.
             </p>
             {topEntries.length === 0 ? (
               <p className="text-sm text-muted-foreground">No candidates left — check your inputs.</p>
@@ -144,7 +144,7 @@ export function WordleHelper() {
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
                   Possible Answers
                 </h3>
-                <Badge variant="secondary" className="text-xs">{candidates.length}</Badge>
+                <Badge variant="secondary" className="text-xs">{candidates.length} of {total}</Badge>
               </div>
               {candidates.length > 0 && (
                 <Button
@@ -155,7 +155,7 @@ export function WordleHelper() {
                     toast.success(`Copied ${candidates.length} words`);
                   }}
                 >
-                  <Copy className="h-3.5 w-3.5 mr-1.5" /> Copy all
+                  <Copy className="h-3.5 w-3.5 mr-1.5" /> Copy shown
                 </Button>
               )}
             </div>
@@ -211,8 +211,8 @@ function GuessRow({
 
   const colorFor = (state: WordleCharState) => {
     switch (state) {
-      case "correct": return "bg-emerald-500 text-white border-emerald-600 shadow-sm shadow-emerald-500/30";
-      case "present": return "bg-yellow-500 text-white border-yellow-600 shadow-sm shadow-yellow-500/30";
+      case "correct": return "bg-emerald-700 text-white border-emerald-600 shadow-sm shadow-emerald-500/30";
+      case "present": return "bg-yellow-400 text-zinc-950 border-yellow-600 shadow-sm shadow-yellow-500/30";
       case "absent": return "bg-zinc-500 dark:bg-zinc-700 text-white border-zinc-600 dark:border-zinc-800";
       default: return "bg-card text-foreground border-border hover:border-primary/40";
     }
@@ -229,7 +229,7 @@ function GuessRow({
               type="button"
               onClick={() => cycleState(i)}
               className={`h-11 w-11 sm:h-12 sm:w-12 rounded-md border-2 font-bold text-xl uppercase flex items-center justify-center transition-all active:scale-95 ${colorFor(guess.states[i])}`}
-              title={`Position ${i + 1}: click to cycle color (Gray → Green → Yellow → None)`}
+              title={`Position ${i + 1}: click to cycle color (Green → Yellow → Gray → Unset)`}
               aria-label={`Position ${i + 1} — ${guess.states[i]}`}
             >
               {guess.word[i] && guess.word[i] !== " " ? guess.word[i] : ""}
@@ -245,7 +245,7 @@ function GuessRow({
               value={guess.word[i] === " " ? "" : guess.word[i]}
               onChange={(e) => setChar(i, e.target.value.slice(-1).toLowerCase().replace(/[^a-z]/g, ""))}
               maxLength={1}
-              className="h-7 w-11 sm:h-7 sm:w-12 rounded border border-border bg-background text-center text-xs font-medium outline-none focus:border-primary focus:ring-1 focus:ring-primary uppercase"
+              className="h-10 w-11 sm:h-10 sm:w-12 rounded border border-border bg-background text-center text-xs font-medium outline-none focus:border-primary focus:ring-1 focus:ring-primary uppercase"
               aria-label={`Letter ${i + 1}`}
               placeholder="·"
             />

@@ -22,7 +22,7 @@ export function loadDictionary(): Promise<Dictionary> {
   if (dictPromise) return dictPromise;
 
   dictPromise = (async () => {
-    const res = await fetch('/data/word-index.json', { priority: 'high' });
+    const res = await fetch('/data/word-index.json?v=2', { priority: 'high' });
     if (!res.ok) throw new Error(`Failed to load dictionary: ${res.status}`);
     const data = (await res.json()) as RawIndex;
 
@@ -50,7 +50,10 @@ export function loadDictionary(): Promise<Dictionary> {
       totalWords: wordSet.size,
       maxWordLength: maxLen,
     };
-  })();
+  })().catch(error => {
+    dictPromise = null;
+    throw error;
+  });
 
   return dictPromise;
 }

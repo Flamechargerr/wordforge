@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "How is the Jumble Solver different from the Word Unscrambler?",
-    a: "Functionally, they're the same tool. The Jumble Solver is pre-configured for typical jumble puzzle inputs (4-7 letters, uppercase display, sorted by length). Both use the same sorted-key algorithm against the same 370,000+ word dictionary. Use whichever you prefer.",
+    a: "Functionally, they're the same tool. The Jumble Solver is pre-configured for typical jumble puzzle inputs (4-7 letters, uppercase display, sorted by length). Both use the same sorted-key algorithm against the same 359,000+ word dictionary. Use whichever you prefer.",
   },
   {
     q: "How do I solve the final jumble phrase?",

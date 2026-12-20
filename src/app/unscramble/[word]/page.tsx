@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { WordTile } from "@/components/word-tools/word-tile";
@@ -25,7 +24,7 @@ export function generateMetadata({ params }: { params: Promise<{ word: string }>
     const scrabbleScore = calculateScrabbleScore(decoded);
     const count = results.length;
     return {
-      title: `Unscramble ${decoded.toUpperCase()} — ${count} Words from ${decoded.toUpperCase()} | WordForge`,
+      title: `Unscramble ${decoded.toUpperCase()} — ${count} Words from ${decoded.toUpperCase()}`,
       description: `Unscramble ${decoded.toUpperCase()} into ${count} valid words. Find anagrams, Scrabble score (${scrabbleScore} pts), and the longest words from the letters ${decoded.toUpperCase()}. Free, instant, no signup.`,
       alternates: { canonical: `/unscramble/${decoded}` },
       robots: { index: true, follow: true },
@@ -64,7 +63,7 @@ export default async function UnscrambleWordPage({
   const longest = results[0];
   const highestScoring = [...results].sort((a, b) => b.score - a.score)[0];
 
-  const relatedWords = POPULAR_UNSCRAMBLE_WORDS
+  const relatedWords = [...new Set(POPULAR_UNSCRAMBLE_WORDS)]
     .filter((w) => w !== word && w.length >= 3 && w.length <= 8)
     .filter((w) => [...new Set(w)].filter((c) => word.includes(c)).length >= 3)
     .slice(0, 12);
@@ -90,14 +89,14 @@ export default async function UnscrambleWordPage({
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/unscramble" className="hover:text-foreground">Unscramble</Link>
+            <a href="/unscramble" className="hover:text-foreground">Unscramble</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground uppercase">{word}</span>
           </nav>
@@ -167,8 +166,8 @@ export default async function UnscrambleWordPage({
             <h3>How to Use These Results</h3>
             <ul>
               <li><strong>Scrabble &amp; WWF:</strong> Click any word to copy it to your clipboard for pasting into your game.</li>
-              <li><strong>Crossword clues:</strong> Use the <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link> to filter by position.</li>
-              <li><strong>Wordle:</strong> Use our <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link> with your color feedback.</li>
+              <li><strong>Crossword clues:</strong> Use the <a href="/word-finder" className="text-primary hover:underline">Word Finder</a> to filter by position.</li>
+              <li><strong>Wordle:</strong> Use our <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a> with your color feedback.</li>
               <li><strong>Anagram puzzles:</strong> The anagrams above are perfect for newspaper jumble puzzles.</li>
             </ul>
           </article>
@@ -179,7 +178,7 @@ export default async function UnscrambleWordPage({
             <h2 className="text-xl font-bold tracking-tight mb-4">Related Unscramble Searches</h2>
             <div className="flex flex-wrap gap-2">
               {relatedWords.map((w) => (
-                <Link key={w} href={`/unscramble/${w}`} className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium hover:border-primary hover:bg-accent transition-colors">Unscramble {w}</Link>
+                <a key={w} href={`/unscramble/${w}`} className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium hover:border-primary hover:bg-accent transition-colors">Unscramble {w}</a>
               ))}
             </div>
           </section>

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
 
 export const metadata: Metadata = {
-  title: "Two-Letter Scrabble Words: The Complete List",
+  title: "Two-Letter Scrabble Words and Parallel Plays",
   description:
-    "Every valid 2-letter word in Scrabble (TWL). The complete 107-word list with definitions, plus strategy tips for using short words in parallel plays.",
+    "Study two-letter Scrabble candidates with definitions, plus strategy tips for using short words in parallel plays.",
   alternates: { canonical: "/blog/two-letter-scrabble-words" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Two-Letter Scrabble Words: The Complete List",
-    description: "The complete 107-word list of valid 2-letter Scrabble words with definitions.",
+    title: "Two-Letter Scrabble Words and Parallel Plays",
+    description: "A practice list of 2-letter Scrabble words with definitions.",
     url: "https://wordforge.in/blog/two-letter-scrabble-words",
     type: "article",
     publishedTime: "2026-05-28",
@@ -133,12 +132,12 @@ export default function TwoLetterWordsPost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Two-Letter Scrabble Words</span>
           </nav>
@@ -150,10 +149,10 @@ export default function TwoLetterWordsPost() {
               <time className="text-xs text-muted-foreground" dateTime="2026-05-28">May 28, 2026</time>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
-              Two-Letter Scrabble Words: The Complete List
+              Two-Letter Scrabble Words and Parallel Plays
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Every valid 2-letter word in the Scrabble Tournament Word List (TWL),
+              A study list of short plays
               with definitions. These short words are essential for parallel plays and
               tight board positions.
             </p>
@@ -169,15 +168,12 @@ export default function TwoLetterWordsPost() {
               you&apos;ll miss countless scoring opportunities.
             </p>
             <p>
-              The official Scrabble Tournament Word List (TWL) contains{" "}
-              <strong>107 valid two-letter words</strong>. Most are familiar (IS, IT,
-              AT, TO, IN), but some are obscure (QI, ZA, XU, JO). Memorizing all 107
-              is the single highest-ROI study task for any Scrabble player.
+              Start with familiar pairs such as IS, IT, AT and TO. Then add a high-value pair like QI or ZA. Look for a spot where one new tile scores twice.
             </p>
 
-            <h2>The Complete 2-Letter Word List</h2>
+            <h2>Two-letter practice list</h2>
             <p>
-              Here are all 107 valid 2-letter Scrabble words with brief definitions:
+              Use these short definitions to quiz a partner. Check eligibility in your game edition.
             </p>
           </div>
 
@@ -219,29 +215,19 @@ export default function TwoLetterWordsPost() {
               The most famous Scrabble problem: you draw a Q but no U. Without
               knowing Q-without-U words, the Q becomes a dead tile. The 2-letter
               savior is <strong>QI</strong> (11 points). Memorize it. Other
-              Q-without-U words to learn: QAT, QADI, QAID, QOPH, FAQIR, BURQA,
+              Q-without-U words to learn: QAT, QADI, QAID, QOPH, FAQIR,
               MBAQANGA, SHEQEL, TRANQ.
             </p>
 
             <h2>Strategy: Using 2-Letter Words in Parallel Plays</h2>
             <p>
-              The real power of 2-letter words is in parallel plays. If the word
-              &quot;PLAN&quot; is on the board horizontally, you can play a word
-              vertically that crosses through one of its letters. Each 2-letter
-              cross-word you create scores too.
-            </p>
-            <p>
-              Example: &quot;PLAN&quot; is on the board. You play &quot;BOAT&quot;
-              vertically, with the B above the P, O above the L, A above the A, and T
-              above the N. You score BOAT plus the 2-letter cross-words BP, OL, AA, TN
-              (assuming these are valid — BP and OL aren&apos;t, but you get the idea).
-              This can double or triple your score for that turn.
+              Put AT across the board. If the two squares directly below are free, place NO underneath it. Read down to check AN and TO. With no other neighbours or premiums, NO, AN and TO each score two points. If a crossing fails, the entire play fails.
             </p>
 
             <h2>How to Memorize the 2-Letter Words</h2>
             <ul>
               <li>
-                <strong>Use flashcards.</strong> Create 107 cards with the word on one
+                <strong>Use flashcards.</strong> Create cards with the word on one
                 side and definition on the other. Review 10 per day.
               </li>
               <li>
@@ -251,7 +237,7 @@ export default function TwoLetterWordsPost() {
               </li>
               <li>
                 <strong>Practice with the Word Finder.</strong> Use our{" "}
-                <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>{" "}
+                <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
                 with length set to 2 to see all 2-letter words.
               </li>
               <li>
@@ -262,13 +248,13 @@ export default function TwoLetterWordsPost() {
 
             <h2>Conclusion</h2>
             <p>
-              The 107 valid 2-letter Scrabble words are the foundation of intermediate
+              Two-letter plays are the foundation of intermediate
               and advanced play. Memorize them, and your Scrabble scores will jump by
               50-100 points per game. Use this list as your reference, and practice
               with our{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>{" "}
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
               and{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>.
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>.
             </p>
           </div>
 
@@ -277,14 +263,14 @@ export default function TwoLetterWordsPost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              <a href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The 10 Highest-Scoring Scrabble Words</div>
                 <div className="text-xs text-muted-foreground mt-1">6 min read</div>
-              </Link>
-              <Link href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The Complete Scrabble Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">12 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

@@ -27,9 +27,9 @@ const TOOLS = [
   { id: "anagram", label: "Anagrams", desc: "Perfect anagram matches only" },
   { id: "wordle", label: "Wordle Helper", desc: "Live 5-letter word filtering" },
   { id: "scrabble", label: "Scrabble Score", desc: "Tile scores for Scrabble & WWF" },
-  { id: "crossword", label: "Crossword Solver", desc: "Find words from letter patterns" },
-  { id: "word-counter", label: "Word Counter", desc: "Count words, characters, reading time" },
-  { id: "jumble", label: "Jumble Solver", desc: "Unjumble newspaper puzzles" },
+  { id: "crossword", href: "/crossword-solver/", label: "Crossword Solver", desc: "Find words from letter patterns" },
+  { id: "word-counter", href: "/word-counter/", label: "Word Counter", desc: "Count words, characters, reading time" },
+  { id: "jumble", href: "/jumble-solver/", label: "Jumble Solver", desc: "Unjumble newspaper puzzles" },
 ];
 
 // Expanded FAQ — covers People Also Ask questions for long-tail SEO.
@@ -45,11 +45,11 @@ const FAQS = [
   },
   {
     q: "How does WordForge unscramble words so fast?",
-    a: "WordForge uses a sorted-key (signature) algorithm. Every word in our 370,000+ word dictionary is pre-indexed by its letters sorted alphabetically — so \"listen\", \"silent\", and \"tinsel\" all share the signature \"eilnst\". When you type letters, we generate every possible subset of your input (via bitmask iteration), look up each subset's signature in O(1) time, and return all matches. The whole thing runs in your browser in under 100 milliseconds, even for 12-letter inputs.",
+    a: "Words are grouped by sorted letters. LISTEN, SILENT and TINSEL share the key EILNST. Once the dictionary loads, your browser can look up these groups without sending each search to a server.",
   },
   {
     q: "Is WordForge free? Do I need to sign up?",
-    a: "WordForge is 100% free with no signup, no paywall, and no account required. The entire solver runs client-side in your browser — your inputs never leave your device. We may display ads to keep the site free, but we never use invasive pop-ups, autoplaying videos, or full-screen overlays that disrupt your experience.",
+    a: "The online tools and five practice puzzles are free without an account. The printable pack is an optional purchase.",
   },
   {
     q: "Can I use WordForge for Scrabble and Words With Friends?",
@@ -101,7 +101,7 @@ const FAQS = [
   },
   {
     q: "How many 2-letter words are valid in Scrabble?",
-    a: "The official Scrabble Tournament Word List (TWL) contains 107 valid two-letter words, including AA, AB, AD, AE, AG, AH, AI, AL, AM, AN, AR, AS, AT, AW, AX, AY, BA, BE, BI, BO, BY, DA, DE, DO, ED, EF, EH, EL, EM, EN, ER, ES, ET, EW, EX, FA, FE, GI, GO, HA, HE, HI, HM, HO, ID, IF, IN, IS, IT, JO, KA, KI, LA, LI, LO, MA, ME, MI, MM, MO, MU, MY, NA, NE, NO, NU, OD, OE, OF, OH, OI, OM, ON, OP, OR, OS, OW, OX, OY, PA, PE, PI, PO, QI, RE, SH, SI, SO, TA, TE, TI, TO, UG, UH, UM, UN, UP, US, UT, WE, WO, XI, XU, YA, YE, YO, ZA. These short words are essential for parallel plays and tight board positions.",
+    a: "Try short plays such as AX, OX, QI and ZA. Eligibility varies by edition and region. Use the word list agreed on before play.",
   },
   {
     q: "What are the highest-scoring Scrabble words?",
@@ -129,7 +129,7 @@ const FAQS = [
   },
   {
     q: "How accurate is the WordForge solver?",
-    a: "The solver itself is 100% accurate — it returns every word in the dictionary that can be formed from your input letters. However, the dictionary (359,039 words from the public-domain english-words list) is broader than official Scrabble word lists. This means some returned words may not be valid in tournament play, and rare tournament-valid words might be missing. For casual play and learning, accuracy is excellent. For tournament Scrabble, cross-reference against TWL or CSW.",
+    a: "Results depend on the WordForge list, the input limit and your filters. A tile score alone does not establish eligibility in a game.",
   },
   {
     q: "Does WordForge store my searches or track what I type?",
@@ -141,15 +141,15 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero />
+        <ToolSections />
         <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl px-4 py-4">
           <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
             <span><strong className="block text-xl">The anagram challenge</strong>Five racks, five clues. Can you crack them all?</span>
             <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
           </a>
         </nav>
-        <ToolSections />
         <AdSlot slot="after-tools" format="horizontal" />
         <FeaturesSection />
         <HowItWorks />
@@ -157,6 +157,7 @@ export default function HomePage() {
         <SeoContentSection />
         <WordOfDay />
         <BrowseWordsSection />
+        <a className="block mx-auto max-w-4xl p-6 text-primary underline font-semibold" href="/blog/rack-workshop/">Five hands-on drills for word game night →</a>
         <BlogTeaser />
         <FaqSection />
         <AdSlot slot="above-footer" format="horizontal" />
@@ -174,28 +175,26 @@ function Hero() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 h-72 w-[800px] bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 blur-3xl rounded-full" />
       </div>
 
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-8">
-        <div className="text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-6 fade-up">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-10 pb-4">
+        <div className="text-center mb-4 sm:mb-6">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-3 fade-up">
             <Sparkles className="h-3 w-3 text-primary" />
-            <span>370,000+ words · Sub-100ms solver · Free forever</span>
+            <span>359,039 entries · Free tools · No login</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight fade-up" style={{ animationDelay: "60ms" }}>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight fade-up" style={{ animationDelay: "60ms" }}>
             Word <span className="gradient-text">Unscrambler</span> &amp; Word Finder
           </h1>
-          <p className="mt-5 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed fade-up" style={{ animationDelay: "120ms" }}>
-            Unscramble letters into words, solve anagrams, find Words With Friends
-            words, get Wordle hints, and check Scrabble scores — all in one fast,
-            free tool.
+          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed fade-up" style={{ animationDelay: "120ms" }}>
+            Enter your rack below. Use ? for a blank or choose a tool for your puzzle.
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-6 fade-up" style={{ animationDelay: "180ms" }}>
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 mb-3 fade-up" style={{ animationDelay: "180ms" }}>
           {TOOLS.map((t) => (
             <a
               key={t.id}
-              href={`#${t.id}`}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium hover:border-primary hover:bg-accent transition-colors"
+              href={t.href ?? `#${t.id}`}
+              className="group inline-flex min-h-11 justify-center items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium hover:border-primary hover:bg-accent transition-colors"
             >
               {t.label}
               <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
@@ -212,11 +211,11 @@ function ToolSections() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 pb-8">
       <ToolSection
         id="unscrambler"
-        eyebrow="The Original Tool"
+        eyebrow="Rack solver"
         title="Word Unscrambler"
         description="Type your scrambled letters and instantly see every valid word you can make. Use ? or * for wildcards. Filter by prefix, suffix, contains, or length."
       >
-        <Solver />
+        <Solver autoFocus={false} />
       </ToolSection>
 
       <ToolSection
@@ -273,7 +272,7 @@ function ToolSection({
 }) {
   return (
     <section id={id} className="scroll-mt-20">
-      <div className="mb-6">
+      <div className={id === "unscrambler" ? "sr-only" : "mb-6"}>
         <div className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">{eyebrow}</div>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h2>
         <p className="mt-2 text-muted-foreground max-w-2xl leading-relaxed">{description}</p>
@@ -290,7 +289,7 @@ function FeaturesSection() {
     {
       icon: Zap,
       title: "Lightning Fast",
-      desc: "Sub-100ms response times. Words appear in real-time as you type — no search button, no server round-trip.",
+      desc: "Words appear in real-time as you type — no search button, no server round-trip.",
     },
     {
       icon: Trophy,
@@ -299,7 +298,7 @@ function FeaturesSection() {
     },
     {
       icon: BookOpen,
-      title: "370,000+ Words",
+      title: "359,000+ Words",
       desc: "A comprehensive dictionary covering Scrabble-valid words, common vocabulary, and proper nouns — all loaded once and cached.",
     },
     {
@@ -397,7 +396,7 @@ function BrowseWordsSection() {
       <div className="text-center mb-12">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Browse the Dictionary</h2>
         <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-          Explore 370,000+ English words by starting letter, ending suffix, or length. Useful for crossword clues, vocabulary building, and word games.
+          Explore 359,000+ English words by starting letter, ending suffix, or length. Useful for crossword clues, vocabulary building, and word games.
         </p>
       </div>
       <div className="rounded-2xl border border-border bg-card/60 p-4 sm:p-6">
@@ -429,8 +428,8 @@ function BlogTeaser() {
     },
     {
       slug: "two-letter-scrabble-words",
-      title: "Two-Letter Scrabble Words: The Complete List",
-      desc: "Every valid 2-letter word in Scrabble (TWL). These short words are essential for parallel plays and using tight board spaces.",
+      title: "Two-Letter Scrabble Words and Parallel Plays",
+      desc: "Practice short words and check your game edition. These short words are essential for parallel plays and using tight board spaces.",
       tag: "Reference",
     },
   ];
@@ -516,7 +515,7 @@ function SiteFooter() {
               <span className="font-extrabold text-sm">WordForge</span>
             </a>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              The fastest, cleanest word unscrambler on the internet. Built with privacy and speed in mind.
+              Free tools for word games and vocabulary practice. Built with privacy and speed in mind.
             </p>
           </div>
           <div>

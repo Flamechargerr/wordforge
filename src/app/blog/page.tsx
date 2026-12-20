@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -20,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 const POSTS = [
+  { slug: "q-words-without-u", title: "Playing Q without a U", excerpt: "Study QI, QAT and other short options before your next game. Check your edition for eligibility.", tag: "Scrabble", readTime: "4 min read", date: "2026-07-01" },
+  { slug: "rack-workshop", title: "Five drills for your next game night", excerpt: "Try cross-scoring, repeated letters, anagram traps, vocabulary recall and a crossword challenge.", tag: "Practice", readTime: "15 min practice", date: "2026-12-20" },
   {
     slug: "how-to-unscramble-words",
     title: "How to Unscramble Words: A Complete Strategy Guide",
@@ -49,9 +50,9 @@ const POSTS = [
   },
   {
     slug: "two-letter-scrabble-words",
-    title: "Two-Letter Scrabble Words: The Complete List",
+    title: "Two-Letter Scrabble Words and Parallel Plays",
     excerpt:
-      "Every valid 2-letter word in Scrabble (TWL). These short words are essential for parallel plays and using tight board spaces.",
+      "Practice short words and check your game edition. These short words are essential for parallel plays and using tight board spaces.",
     tag: "Reference",
     readTime: "5 min read",
     date: "2026-05-28",
@@ -90,10 +91,10 @@ export default function BlogIndex() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Blog</span>
           </nav>
@@ -122,9 +123,9 @@ export default function BlogIndex() {
                   <span className="text-xs text-muted-foreground">{post.readTime}</span>
                 </div>
                 <h2 className="font-bold text-base mb-2 leading-snug">
-                  <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
+                  <a href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">
                     {post.title}
-                  </Link>
+                  </a>
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4 flex-1">
                   {post.excerpt}
@@ -133,12 +134,12 @@ export default function BlogIndex() {
                   <time dateTime={post.date}>
                     {formatDate(post.date)}
                   </time>
-                  <Link
+                  <a
                     href={`/blog/${post.slug}`}
                     className="text-primary font-medium hover:underline"
                   >
                     Read →
-                  </Link>
+                  </a>
                 </div>
               </article>
             ))}

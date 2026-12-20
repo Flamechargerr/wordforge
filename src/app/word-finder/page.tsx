@@ -5,7 +5,7 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Word Finder — Search Words by Pattern, Prefix, Suffix",
   description:
-    "Free word finder tool. Search 370,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, Scrabble, and word puzzles. No signup.",
+    "Free word finder tool. Search 359,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, Scrabble, and word puzzles. No signup.",
   canonical: "/word-finder",
   keywords: [
     "word finder",
@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "Can I combine multiple filters?",
-    a: "Yes. You can combine \"Starts with\", \"Contains\", \"Ends with\", and length range. For example: starts with \"re\", contains \"ar\", ends with \"ing\", length 5-8 returns words like \"rearing\" and \"rehearing\". All filters are applied simultaneously.",
+    a: "Yes. You can combine \"Starts with\", \"Contains\", \"Ends with\", and length range. For example: starts with \"re\", contains \"ar\", ends with \"ing\", length 5-9 returns words like \"rearing\" and \"rehearing\". All filters are applied simultaneously.",
   },
   {
     q: "How many words can the Word Finder return?",
@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "Is the Word Finder good for crossword puzzles?",
-    a: "Yes — it's perfect for crosswords. If a clue is \"_A_I_\" (5 letters with A in position 2 and I in position 4), set Contains to \"a\" and \"i\" separately, set length to 5, and the finder returns every matching word. For longer patterns, combine Starts with and Ends with filters.",
+    a: "For fixed positions, use the Crossword Solver with _A_I_. Here, Contains searches for consecutive letters, so AI matches TRAIN but misses RADIO.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function WordFinderPage() {
     <ToolPageLayout
       title="Word Finder"
       eyebrow="Pattern Search Tool"
-      description="Search 370,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, vocabulary building, and word puzzles."
+      description="Search 359,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, vocabulary building, and word puzzles."
       canonical="/word-finder"
       faqs={FAQS}
       seoContent={
@@ -66,7 +66,7 @@ export default function WordFinderPage() {
             You can combine any number of filters: for example, set &quot;Starts
             with&quot; to &quot;re&quot;, &quot;Contains&quot; to &quot;ar&quot;,
             &quot;Ends with&quot; to &quot;ing&quot;, and length to 5–8 letters. The
-            finder instantly returns every matching word from our 370,000+ word
+            finder instantly returns every matching word from our 359,000+ word
             dictionary. Results are sorted alphabetically with their Scrabble scores
             shown for reference.
           </p>

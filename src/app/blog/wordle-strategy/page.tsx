@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -23,12 +22,12 @@ export default function WordleStrategyPost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Wordle Strategy</span>
           </nav>
@@ -116,7 +115,7 @@ export default function WordleStrategyPost() {
             <h3>If you got 1-2 greens</h3>
             <p>
               You&apos;ve locked in positions. Use our{" "}
-              <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link>{" "}
+              <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a>{" "}
               to see all candidates that fit, then pick the one that eliminates the
               most options.
             </p>
@@ -143,7 +142,7 @@ export default function WordleStrategyPost() {
               </li>
               <li>
                 <strong>Use the Word Finder.</strong> The{" "}
-                <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>{" "}
+                <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
                 tool is invaluable for Hard Mode — set the green positions and
                 required letters to brainstorm valid guesses.
               </li>
@@ -175,7 +174,7 @@ export default function WordleStrategyPost() {
               </li>
               <li>
                 <strong>Not using the Wordle Helper.</strong> When stuck, our{" "}
-                <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link>{" "}
+                <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a>{" "}
                 shows all valid candidates and ranks them by elimination power.
                 It&apos;s not cheating — it&apos;s strategy.
               </li>
@@ -191,7 +190,7 @@ export default function WordleStrategyPost() {
             </p>
             <p>
               Ready to practice? Try our{" "}
-              <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link>{" "}
+              <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a>{" "}
               with today&apos;s puzzle and see how the candidate list narrows with
               each guess.
             </p>
@@ -202,14 +201,14 @@ export default function WordleStrategyPost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              <a href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">How to Unscramble Words: A Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">8 min read</div>
-              </Link>
-              <Link href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The 10 Highest-Scoring Scrabble Words</div>
                 <div className="text-xs text-muted-foreground mt-1">6 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

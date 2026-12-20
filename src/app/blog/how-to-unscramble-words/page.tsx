@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -31,12 +30,12 @@ export default function HowToUnscramblePost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">How to Unscramble Words</span>
           </nav>
@@ -211,15 +210,15 @@ export default function HowToUnscramblePost() {
             </ul>
             <p>
               Practice these stems with our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>.
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>.
               Type in &quot;SATINE&quot; and see how many 7-letter words you can spot.
             </p>
 
             <h2>7. Use the Word Unscrambler Strategically</h2>
             <p>
               Our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">free Word Unscrambler</Link>{" "}
-              finds every valid word from your letters in under 100 milliseconds. But
+              <a href="/unscramble" className="text-primary hover:underline">free Word Unscrambler</a>{" "}
+              finds every valid word from your letters in your browser. But
               to get the most out of it:
             </p>
             <ul>
@@ -255,23 +254,23 @@ export default function HowToUnscramblePost() {
               <li>
                 <strong>Daily Jumble puzzle.</strong> Most newspapers publish a jumble
                 puzzle — solve it without tools first, then verify with our{" "}
-                <Link href="/jumble-solver" className="text-primary hover:underline">Jumble Solver</Link>.
+                <a href="/jumble-solver" className="text-primary hover:underline">Jumble Solver</a>.
               </li>
               <li>
                 <strong>Wordle.</strong> Daily 5-letter word puzzle. Try to solve in
                 3 guesses using our{" "}
-                <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link>{" "}
+                <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a>{" "}
                 for strategy tips.
               </li>
               <li>
                 <strong>Anagram practice.</strong> Pick a 6-7 letter word and try to
                 find all its anagrams manually. Check with our{" "}
-                <Link href="/anagram-solver" className="text-primary hover:underline">Anagram Solver</Link>.
+                <a href="/anagram-solver" className="text-primary hover:underline">Anagram Solver</a>.
               </li>
               <li>
                 <strong>Scrabble rack practice.</strong> Generate 7 random letters and
                 try to find the highest-scoring word. Use the{" "}
-                <Link href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</Link>{" "}
+                <a href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</a>{" "}
                 to verify.
               </li>
             </ul>
@@ -292,7 +291,7 @@ export default function HowToUnscramblePost() {
             </p>
             <p>
               Ready to practice? Try our{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
               with the example word &quot;listen&quot; — see if you can spot the
               6-letter anagrams (silent, enlist, inlets, tinsel) before checking the
               results.
@@ -304,22 +303,22 @@ export default function HowToUnscramblePost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              <a href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The 10 Highest-Scoring Scrabble Words</div>
                 <div className="text-xs text-muted-foreground mt-1">6 min read</div>
-              </Link>
-              <Link href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
-                <div className="font-semibold text-sm">Two-Letter Scrabble Words: The Complete List</div>
+              </a>
+              <a href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+                <div className="font-semibold text-sm">Two-Letter Scrabble Words and Parallel Plays</div>
                 <div className="text-xs text-muted-foreground mt-1">5 min read</div>
-              </Link>
-              <Link href="/blog/wordle-strategy" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/wordle-strategy" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">Wordle Strategy: The Best Starting Words</div>
                 <div className="text-xs text-muted-foreground mt-1">7 min read</div>
-              </Link>
-              <Link href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/scrabble-strategy-guide" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The Complete Scrabble Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">12 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

@@ -1,4 +1,6 @@
-import Link from "next/link";
+"use client";
+
+import { useSyncExternalStore } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { calculateScrabbleScore, calculateWWFScore } from "@/lib/wordforge/scrabble";
 
@@ -48,15 +50,19 @@ const WORDS_OF_THE_DAY = [
  * Deterministic: same word for all users on the same day.
  */
 export function getWordOfDay(date = new Date()): { word: string; note: string } {
-  const startOfYear = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - startOfYear.getTime();
-  const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const index = dayOfYear % WORDS_OF_THE_DAY.length;
-  return WORDS_OF_THE_DAY[index];
+  const day = Math.floor(date.getTime() / 86400000);
+  return WORDS_OF_THE_DAY[day % WORDS_OF_THE_DAY.length];
+}
+
+function watchDay(refresh: () => void) {
+  const timer = setInterval(refresh, 60_000);
+  return () => clearInterval(timer);
 }
 
 export function WordOfDay() {
-  const { word, note } = getWordOfDay();
+  const day = useSyncExternalStore(watchDay, () => Math.floor(Date.now() / 86400000), () => 0);
+  const date = new Date(day * 86400000);
+  const { word, note } = getWordOfDay(date);
   const scrabbleScore = calculateScrabbleScore(word);
   const wwfScore = calculateWWFScore(word);
 
@@ -66,10 +72,10 @@ export function WordOfDay() {
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="h-4 w-4 text-primary" />
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Word of the Day
+            {day ? "Word of the Day" : "Vocabulary practice"}
           </span>
           <span className="text-xs text-muted-foreground ml-auto">
-            {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+            {day > 0 && date.toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}
           </span>
         </div>
 
@@ -97,18 +103,18 @@ export function WordOfDay() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link
-            href={`/words/${word}`}
+          <a
+            href="/words/"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
           >
-            Full definition <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <Link
-            href={`/unscramble/${word}`}
+            Browse definitions <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={`/unscramble/#letters=${word}`}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             Unscramble {word.toUpperCase()} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>

@@ -74,8 +74,8 @@ export function buildWordleFilter(guesses: WordleGuess[]): WordleFilter {
     for (let i = 0; i < 5; i++) {
       const ch = word[i];
       if (states[i] === 'absent') {
-        const known = knownMinCounts.get(ch) ?? 0;
-        absent.set(ch, known);
+        const maximum = (greenLetters.get(ch) ?? 0) + (yellowLetters.get(ch) ?? 0);
+        absent.set(ch, Math.min(maximum, absent.get(ch) ?? Infinity));
         // Also: not at this position (defensive)
         if (!notAtPosition.has(i)) notAtPosition.set(i, new Set());
         notAtPosition.get(i)!.add(ch);

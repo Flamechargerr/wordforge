@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useCallback } from "react";
 import { Menu, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,8 @@ const NAV_LINKS = [
   { href: "/#scrabble", label: "Scrabble" },
   { href: "/#browse", label: "Browse" },
   { href: "/practice/", label: "Practice" },
+  { href: "/words/", label: "Dictionary" },
+  { href: "/blog/", label: "Guides" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -34,14 +35,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group" aria-label="WordForge home">
+        <a href="/" className="flex items-center gap-2 group" aria-label="WordForge home">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
             W
           </div>
           <span className="font-extrabold text-base tracking-tight">WordForge</span>
-        </Link>
+        </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Primary">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
@@ -61,11 +62,11 @@ export function SiteHeader() {
           </Button>
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72">
+            <SheetContent side="right" className="w-72 overflow-y-auto">
               <SheetTitle className="sr-only">Navigation menu</SheetTitle>
               <nav className="flex flex-col gap-1 pt-6" aria-label="Mobile">
                 {NAV_LINKS.map((l) => (

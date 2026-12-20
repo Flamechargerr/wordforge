@@ -16,7 +16,7 @@ import type { SortMode } from "@/lib/wordforge/types";
 const EXAMPLES = ["trubcle", "lepmna", "rathc", "kocen", "swaer", "phrogrma"];
 
 export function JumbleSolver() {
-  const { dictionary, loading, error, progress } = useDictionary();
+  const { dictionary, loading, error } = useDictionary();
   const [input, setInput] = useState("");
   const [result, setResult] = useState<SolverResult | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("length");
@@ -102,7 +102,7 @@ export function JumbleSolver() {
       {loading && (
         <div className="space-y-2">
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div className="h-full bg-primary transition-all duration-200" style={{ width: `${progress}%` }} />
+            <div className="h-full w-full animate-pulse bg-primary motion-reduce:animate-none" role="progressbar" aria-label="Loading dictionary" />
           </div>
           <p className="text-xs text-muted-foreground text-center">Loading dictionary…</p>
         </div>
@@ -143,9 +143,9 @@ export function JumbleSolver() {
         </div>
       )}
 
-      {!loading && dictionary && (
+      {!loading && result && (
         <ResultsPanel
-          words={result?.words ?? []}
+          words={result.words}
           sortMode={sortMode}
           gameMode="scrabble"
         />

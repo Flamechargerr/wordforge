@@ -20,7 +20,7 @@ export const metadata: Metadata = toolPageMetadata({
 const FAQS = [
   {
     q: "How does the crossword solver work?",
-    a: "Enter your pattern using letters for known positions and underscores (_) for unknown letters. For example, \"c___s\" finds all 5-letter words starting with C and ending with S. The solver instantly returns every matching English word from our 370,000+ word dictionary.",
+    a: "Enter your pattern using letters for known positions and underscores (_) for unknown letters. For example, \"c___s\" finds all 5-letter words starting with C and ending with S. The solver instantly returns every matching English word from our 359,000+ word dictionary.",
   },
   {
     q: "What do I type for blank squares in a crossword?",
@@ -55,7 +55,7 @@ export default function CrosswordSolverPage() {
             WordForge&apos;s Crossword Solver is a free online tool for solving crossword
             puzzles. Enter the letters you know in their correct positions, use underscores
             (_) for the blanks, and the solver instantly returns every English word that
-            matches your pattern. With 370,000+ words in our dictionary, you&apos;ll find
+            matches your pattern. With 359,000+ words in our dictionary, you&apos;ll find
             the answer to virtually any crossword clue — from American-style crosswords to
             British cryptics and everything in between.
           </p>

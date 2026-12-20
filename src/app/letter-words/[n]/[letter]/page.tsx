@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { WordTile } from "@/components/word-tools/word-tile";
@@ -35,8 +34,8 @@ export function generateMetadata({
     const dict = loadBuildDictionary();
     const count = dict.wordList.filter((w) => w.length === num && w[0] === l).length;
     return {
-      title: `${num}-Letter Words Starting with ${l.toUpperCase()} — ${count} Words | WordForge`,
-      description: `Find all ${num}-letter English words starting with ${l.toUpperCase()}. ${count} words listed with Scrabble scores. Perfect for Wordle, Scrabble, WWF, and crossword puzzles.`,
+      title: `${num}-Letter Words Starting with ${l.toUpperCase()} — ${count} Words`,
+      description: `Explore ${num}-letter English words starting with ${l.toUpperCase()}. ${count} matches. Preview up to 200 with tile scores. Perfect for Wordle, Scrabble, WWF, and crossword puzzles.`,
       alternates: { canonical: `/letter-words/${num}/${l}` },
       robots: { index: true, follow: true },
       openGraph: {
@@ -67,10 +66,10 @@ export default async function LetterWordsPage({
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">{n}-Letter Words Starting with {letter.toUpperCase()}</span>
           </nav>
@@ -82,7 +81,7 @@ export default async function LetterWordsPage({
             English words starting with <strong className="uppercase">{letter}</strong> in our dictionary.
             {n === 5 && (
               <> These are especially useful for <strong>Wordle</strong> — use our{" "}
-              <Link href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</Link> for live hints.</>
+              <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a> for live hints.</>
             )}
           </p>
         </section>
@@ -92,7 +91,7 @@ export default async function LetterWordsPage({
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">Length:</span>
             {LENGTHS.map((len) => (
-              <Link
+              <a
                 key={len}
                 href={`/letter-words/${len}/${letter}`}
                 className={`h-8 w-8 rounded-md border font-bold text-sm flex items-center justify-center transition-colors ${
@@ -100,12 +99,12 @@ export default async function LetterWordsPage({
                 }`}
               >
                 {len}
-              </Link>
+              </a>
             ))}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {LETTERS.map((l) => (
-              <Link
+              <a
                 key={l}
                 href={`/letter-words/${n}/${l}`}
                 className={`h-8 w-8 rounded-md border font-bold text-sm uppercase flex items-center justify-center transition-colors ${
@@ -113,7 +112,7 @@ export default async function LetterWordsPage({
                 }`}
               >
                 {l}
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -161,7 +160,7 @@ export default async function LetterWordsPage({
             <p>
               Each word above shows its Scrabble tile score. Click any word to copy it to your clipboard.
               For more advanced filtering (by suffix, contains, or length range), use our{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link> tool.
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a> tool.
             </p>
           </article>
         </section>

@@ -1,11 +1,8 @@
-import Link from "next/link";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 interface ProductCardProps {
   name: string;
   description: string;
-  price: string;
-  rating: number;
   image?: string;
   affiliateUrl: string;
   badge?: string;
@@ -14,8 +11,6 @@ interface ProductCardProps {
 export function ProductCard({
   name,
   description,
-  price,
-  rating,
   image,
   affiliateUrl,
   badge,
@@ -33,30 +28,16 @@ export function ProductCard({
         </div>
       )}
       <h3 className="font-bold text-base mb-1.5">{name}</h3>
-      <div className="flex items-center gap-1 mb-2">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Star
-            key={i}
-            className={`h-3.5 w-3.5 ${
-              i < Math.floor(rating)
-                ? "fill-amber-400 text-amber-400"
-                : "text-muted-foreground/30"
-            }`}
-          />
-        ))}
-        <span className="text-xs text-muted-foreground ml-1">{rating.toFixed(1)}</span>
-      </div>
       <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1">{description}</p>
       <div className="flex items-center justify-between gap-3 mt-auto">
-        <span className="font-bold text-lg text-foreground">{price}</span>
-        <Link
+        <a
           href={affiliateUrl}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
         >
           View on Amazon <ExternalLink className="h-3.5 w-3.5" />
-        </Link>
+        </a>
       </div>
     </div>
   );
@@ -73,9 +54,9 @@ export function AffiliateDisclosure() {
       and make a purchase, we may receive a small commission at no extra cost to you. This
       helps keep WordForge free. We only recommend products we genuinely believe are useful.
       {" "}
-      <Link href="/affiliate-disclosure" className="text-primary hover:underline">
+      <a href="/affiliate-disclosure" className="text-primary hover:underline">
         Learn more →
-      </Link>
+      </a>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { WordTile } from "@/components/word-tools/word-tile";
@@ -31,8 +30,8 @@ export function generateMetadata({
     const dict = loadBuildDictionary();
     const count = dict.wordList.filter((w) => w.endsWith(s) && w.length > s.length).length;
     return {
-      title: `Words Ending with -${s} — ${count.toLocaleString()} Words | WordForge`,
-      description: `Find all English words ending with -${s}. ${count.toLocaleString()} words listed with Scrabble scores. Perfect for crossword clues, vocabulary, and word games.`,
+      title: `Words Ending with -${s} — ${count.toLocaleString()} Words`,
+      description: `Explore English words ending with -${s}. ${count.toLocaleString()} matches. Preview up to 200 with tile scores. Perfect for crossword clues, vocabulary, and word games.`,
       alternates: { canonical: `/words-ending-with/${s}` },
       robots: { index: true, follow: true },
       openGraph: {
@@ -62,10 +61,10 @@ export default async function WordsEndingWithPage({
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Words Ending with -{suffix}</span>
           </nav>
@@ -83,7 +82,7 @@ export default async function WordsEndingWithPage({
         <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-6">
           <div className="flex flex-wrap gap-1.5">
             {SUFFIXES.map((s) => (
-              <Link
+              <a
                 key={s}
                 href={`/words-ending-with/${s}`}
                 className={`px-3 h-8 rounded-md border text-sm font-medium flex items-center transition-colors ${
@@ -93,7 +92,7 @@ export default async function WordsEndingWithPage({
                 }`}
               >
                 -{s}
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -129,7 +128,7 @@ export default async function WordsEndingWithPage({
             <p>
               Each word above shows its Scrabble tile score. Click any word to copy it to your
               clipboard. For more advanced filtering, use our{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link> tool.
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a> tool.
             </p>
           </article>
         </section>

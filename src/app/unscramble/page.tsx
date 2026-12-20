@@ -1,3 +1,4 @@
+import { POPULAR_UNSCRAMBLE_WORDS } from "@/lib/wordforge/build-dictionary";
 import type { Metadata } from "next";
 import { Solver } from "@/components/word-tools/solver";
 import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-page-layout";
@@ -5,7 +6,7 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Word Unscrambler — Unscramble Letters into Words Free",
   description:
-    "Free word unscrambler. Type scrambled letters and instantly find every valid English word for Scrabble, Words With Friends, and Wordle. Supports wildcards, filters, and 370,000+ words. No signup.",
+    "Free word unscrambler. Type scrambled letters and instantly find every valid English word for Scrabble, Words With Friends, and Wordle. Supports wildcards, filters, and 359,000+ words. No signup.",
   canonical: "/unscramble",
   keywords: [
     "word unscrambler",
@@ -37,7 +38,7 @@ const FAQS = [
   },
   {
     q: "How fast is the word unscrambler?",
-    a: "Sub-100 milliseconds for typical inputs. The solver runs entirely in your browser using a sorted-key algorithm — no server round-trips. The dictionary is loaded once (~2.3 MB gzipped) and cached for your session.",
+    a: "The solver runs entirely in your browser using a sorted-key algorithm — no server round-trips. The dictionary is loaded once (~2.3 MB gzipped) and cached for your session.",
   },
 ];
 
@@ -58,7 +59,7 @@ export default function UnscramblePage() {
             from them. Whether you&apos;re stuck on a Scrabble rack with seven awkward
             tiles, trying to find the perfect play in Words With Friends, or working
             through an anagram puzzle in a crossword, this solver returns instant
-            results from a dictionary of over 370,000 words — all without a page
+            results from a dictionary of over 359,000 words — all without a page
             reload, signup, or paywall.
           </p>
           <p>
@@ -76,19 +77,15 @@ export default function UnscramblePage() {
           <h3>How the Word Unscrambler Algorithm Works</h3>
           <p>
             WordForge uses a sorted-key (signature) algorithm. Every word in our
-            370,000+ word dictionary is pre-indexed by its letters sorted
+            359,000+ word dictionary is pre-indexed by its letters sorted
             alphabetically — so &quot;listen&quot;, &quot;silent&quot;, and
             &quot;tinsel&quot; all share the signature &quot;eilnst&quot;. When you
             type letters, we generate every possible subset of your input via bitmask
             iteration, look up each subset&apos;s signature in O(1) time, and return
-            all matches. The whole solver runs in your browser in under 100
-            milliseconds, even for 12-letter inputs.
+            all matches. The whole solver runs in your browser.
           </p>
           <p>
-            This is dramatically faster than the naive approach of iterating over
-            every word in the dictionary and checking if it can be formed from your
-            letters. With 370,000 words, that approach would take 500+ milliseconds
-            on a fast machine. Our sorted-key approach is essentially instant.
+            Sorting the letters groups anagrams together. A blank can stand for many different letters, so searches with blanks take more work.
           </p>
 
           <h3>Using the Unscrambler for Scrabble</h3>
@@ -156,6 +153,13 @@ export default function UnscramblePage() {
       }
     >
       <Solver />
+      <details className="mt-6 rounded-xl border p-4">
+        <summary className="font-semibold cursor-pointer">Browse practice racks by spelling</summary>
+        <div className="word-directory">
+          {[...new Set(POPULAR_UNSCRAMBLE_WORDS)].sort().map(rack =>
+            <a key={rack} href={`/unscramble/${rack}/`}>{rack}</a>)}
+        </div>
+      </details>
     </ToolPageLayout>
   );
 }

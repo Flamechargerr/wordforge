@@ -19,7 +19,7 @@ export function SeoContentSection() {
           English word from a set of scrambled letters. Whether you&apos;re stuck on a
           Scrabble rack, trying to find the perfect play in Words With Friends, solving
           a Wordle puzzle, or working through an anagram clue in a crossword, our tool
-          returns instant results from a dictionary of over 370,000 words — all without
+          returns instant results from a dictionary of over 359,000 words — all without
           a single page reload, signup, or paywall.
         </p>
         <p>
@@ -40,12 +40,8 @@ export function SeoContentSection() {
         <p>
           Unscrambling words means rearranging a set of jumbled letters to form valid
           dictionary words. For example, the letters <strong>L-I-S-T-E-N</strong> can
-          be unscrambled into 156 valid English words, ranging from short two-letter
-          words like <em>el</em> and <em>is</em> to the full six-letter anagrams{" "}
-          <em>silent</em>, <em>enlist</em>, <em>inlets</em>, <em>tinsel</em>, and{" "}
-          <em>slinte</em>. WordForge&apos;s algorithm generates every possible subset
-          of your letters and checks each one against our sorted-key dictionary index —
-          a process that takes under 100 milliseconds even for 12-letter inputs.
+          form short words like IS and full anagrams such as SILENT, ENLIST and TINSEL.
+          Check a candidate by crossing off one tile for each letter you use.
         </p>
         <p>
           The same algorithm powers our anagram solver, which finds words that use

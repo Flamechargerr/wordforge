@@ -2,7 +2,7 @@
 // The dictionary (2.3MB gzipped) is cached on first load, so the solver
 // works even without an internet connection.
 
-const CACHE_NAME = "wordforge-v1";
+const CACHE_NAME = "wordforge-v2";
 const CORE_ASSETS = [
   "/",
   "/favicon.svg",
@@ -23,7 +23,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("wordforge-") && key !== CACHE_NAME).map((key) => caches.delete(key))
       )
     )
   );
@@ -41,37 +41,30 @@ self.addEventListener("fetch", (event) => {
   // Skip cross-origin requests (analytics, ads, fonts)
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static assets (JS, CSS, fonts, dictionary data)
-  if (
-    url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/data/") ||
-    url.pathname.match(/\.(js|css|woff2?|svg|png|jpg|ico|json)$/)
-  ) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        });
-      })
-    );
-    return;
-  }
+  const hashed = url.pathname.startsWith("/_next/static/");
+  const page = request.mode === "navigate";
+  const dictionary = ["/data/word-index.json", "/data/word-definitions.json"].includes(url.pathname);
+  if (!page && !hashed && !dictionary) return;
+  if (request.headers.has("range") || (page && url.search)) return;
 
-  // Network-first for pages (so users get fresh content when online)
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME).catch(() => null);
+    if (hashed) {
+      const hit = await cache?.match(request);
+      if (hit) return hit;
+    }
+    let response;
+    try {
+      response = await fetch(request);
+    } catch {
+      return (await cache?.match(request)) ??
+        (page ? await cache?.match("/") : undefined) ?? Response.error();
+    }
+    // Never persist arbitrary browsing history or redirect responses.
+    if (cache && response.status === 200 && !response.redirected &&
+        (hashed || dictionary || url.pathname === "/")) {
+      await cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  })());
 });

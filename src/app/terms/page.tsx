@@ -14,7 +14,7 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
           Terms of Service
         </h1>
@@ -31,6 +31,8 @@ export default function TermsPage() {
             not access the Service.
           </p>
 
+          <h2 className="text-xl font-semibold mt-8 mb-3">Printable puzzle orders</h2>
+          <p>The optional ₹299 pack is a digital PDF for personal or classroom use. Delivery is by email after manual confirmation of your UPI transaction. There is no physical shipment or subscription. Contact us with your reference for missing delivery, duplicate payments or refund requests. Statutory consumer rights apply.</p>
           <h2 className="text-xl font-semibold mt-8 mb-3">1. Use of the Service</h2>
           <p>
             WordForge provides free, browser-based tools for unscrambling words, finding
@@ -144,8 +146,8 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold mt-8 mb-3">10. Contact</h2>
           <p>
             If you have any questions about these Terms, please contact us at{" "}
-            <a href="mailto:hello@wordforge.in" className="text-primary hover:underline">
-              hello@wordforge.in
+            <a href="mailto:tripathy.anamay23@gmail.com" className="text-primary hover:underline">
+              tripathy.anamay23@gmail.com
             </a>
             .
           </p>

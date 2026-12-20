@@ -21,7 +21,8 @@ export function WordFinder() {
   const [minLength, setMinLength] = useState(3);
   const [maxLength, setMaxLength] = useState(15);
   const [limit, setLimit] = useState(200);
-  const [results, setResults] = useState<WordEntry[]>([]);
+  const [matches, setResults] = useState<WordEntry[]>([]);
+  const results = useMemo(() => matches.slice(0, limit), [matches, limit]);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const run = useCallback(() => {
@@ -35,42 +36,21 @@ export function WordFinder() {
       return;
     }
 
-    // Use the sorted word list with binary search by prefix as the entry point
-    let candidates: string[] = [];
-    if (lowerPrefix) {
-      // Binary search
-      const list = dictionary.wordList;
-      let lo = 0, hi = list.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >>> 1;
-        if (list[mid] < lowerPrefix) lo = mid + 1;
-        else hi = mid;
-      }
-      while (lo < list.length && list[lo].startsWith(lowerPrefix)) {
-        candidates.push(list[lo]);
-        lo++;
-        if (candidates.length > 5000) break; // cap
-      }
-    } else {
-      // No prefix — scan with length constraints only if other filters exist
-      const min = Math.max(2, minLength);
-      const max = Math.min(15, maxLength);
-      for (const w of dictionary.wordList) {
-        if (w.length >= min && w.length <= max) {
-          candidates.push(w);
-          if (candidates.length > 5000) break;
-        }
-      }
+    // Narrow by prefix, then apply all filters before limiting results.
+    const list = dictionary.wordList;
+    let lo = 0, hi = list.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (list[mid] < lowerPrefix) lo = mid + 1;
+      else hi = mid;
     }
-
-    // Apply length & other filters
-    const min = Math.max(2, minLength);
-    const max = Math.min(15, maxLength);
-    const filtered = candidates
-      .filter((w) => w.length >= min && w.length <= max)
-      .filter((w) => !lowerContains || w.includes(lowerContains))
-      .filter((w) => !lowerSuffix || w.endsWith(lowerSuffix))
-      .slice(0, limit);
+    const filtered: string[] = [];
+    for (let i = lo; i < list.length && filtered.length <= limit; i++) {
+      const word = list[i];
+      if (!word.startsWith(lowerPrefix)) break;
+      if (word.length >= minLength && word.length <= maxLength &&
+          word.includes(lowerContains) && word.endsWith(lowerSuffix)) filtered.push(word);
+    }
 
     setResults(filtered.map(makeWordEntry));
   }, [dictionary, prefix, contains, suffix, minLength, maxLength, limit]);
@@ -83,12 +63,12 @@ export function WordFinder() {
     };
   }, [run]);
 
-  const hasFilters = prefix || contains || suffix;
+  const hasFilters = /[a-z]/i.test(prefix + contains + suffix);
   const copyAll = useCallback(() => {
     if (results.length === 0) return;
     const text = results.map((w) => w.word.toUpperCase()).join("\n");
     navigator.clipboard.writeText(text).then(() => {
-      toast.success(`Copied ${results.length} words`);
+      toast.success(`Copied ${matches.length > limit ? `First ${limit} matches` : `${results.length} matches`}`);
     });
   }, [results]);
 
@@ -100,7 +80,7 @@ export function WordFinder() {
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Starts with</Label>
           <Input
-            value={prefix}
+            aria-label="Starts with" value={prefix}
             onChange={(e) => setPrefix(e.target.value)}
             placeholder="re"
             maxLength={8}
@@ -110,7 +90,7 @@ export function WordFinder() {
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Contains</Label>
           <Input
-            value={contains}
+            aria-label="Contains" value={contains}
             onChange={(e) => setContains(e.target.value)}
             placeholder="ar"
             maxLength={8}
@@ -120,7 +100,7 @@ export function WordFinder() {
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Ends with</Label>
           <Input
-            value={suffix}
+            aria-label="Ends with" value={suffix}
             onChange={(e) => setSuffix(e.target.value)}
             placeholder="ing"
             maxLength={8}
@@ -137,7 +117,7 @@ export function WordFinder() {
               type="number"
               min={2}
               max={15}
-              value={minLength}
+              aria-label="Minimum length" value={minLength}
               onChange={(e) => setMinLength(Number(e.target.value) || 2)}
               className="h-10 w-16"
             />
@@ -146,7 +126,7 @@ export function WordFinder() {
               type="number"
               min={2}
               max={15}
-              value={maxLength}
+              aria-label="Maximum length" value={maxLength}
               onChange={(e) => setMaxLength(Number(e.target.value) || 15)}
               className="h-10 w-16"
             />
@@ -155,7 +135,7 @@ export function WordFinder() {
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Results</Label>
           <Select value={String(limit)} onValueChange={(v) => setLimit(Number(v))}>
-            <SelectTrigger className="h-10 w-32">
+            <SelectTrigger aria-label="Result limit" className="h-10 w-32">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -187,10 +167,10 @@ export function WordFinder() {
         <>
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border">
             <Badge variant="default" className="bg-primary/15 text-primary hover:bg-primary/20">
-              {results.length} words
+              {matches.length > limit ? `First ${limit} matches` : `${results.length} matches`}
             </Badge>
             {results.length > 0 && (
-              <Button variant="outline" size="sm" onClick={copyAll}>Copy all</Button>
+              <Button variant="outline" size="sm" onClick={copyAll}>Copy shown</Button>
             )}
           </div>
           {results.length === 0 ? (

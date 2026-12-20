@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { AdSlot } from "@/components/word-tools/ad-slot";
@@ -23,12 +22,12 @@ export default function ScrabbleStrategyPost() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <nav className="text-xs text-muted-foreground mb-6" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-foreground">Home</Link>
+            <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            <a href="/blog" className="hover:text-foreground">Blog</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground">Scrabble Strategy Guide</span>
           </nav>
@@ -91,7 +90,7 @@ export default function ScrabbleStrategyPost() {
               </li>
               <li>
                 <strong>Use the Word Unscrambler.</strong> Our{" "}
-                <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
+                <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
                 shows all 7-letter words from your rack instantly.
               </li>
               <li>
@@ -164,7 +163,7 @@ export default function ScrabbleStrategyPost() {
             </ul>
             <p>
               Use a tile tracking sheet (or our{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>{" "}
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
               to mentally check which words are still possible).
             </p>
 
@@ -179,7 +178,7 @@ export default function ScrabbleStrategyPost() {
               <li><strong>Play online</strong> at ISC (Internet Scrabble Club) or Woogles to face strong opponents.</li>
               <li><strong>Memorize the 2-letter words first</strong>, then 3-letter words, then high-probability 7-letter bingos.</li>
               <li><strong>Review your games</strong>. After each game, use our{" "}
-                <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>{" "}
+                <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>{" "}
                 to see what you missed.</li>
             </ul>
 
@@ -209,16 +208,16 @@ export default function ScrabbleStrategyPost() {
               Scrabble mastery takes years, but the fundamentals are simple: balance
               your rack, hunt for bingos, optimize bonus squares, play defense, and
               track tiles. With consistent practice and our suite of tools —{" "}
-              <Link href="/unscramble" className="text-primary hover:underline">Word Unscrambler</Link>,{" "}
-              <Link href="/word-finder" className="text-primary hover:underline">Word Finder</Link>,{" "}
-              <Link href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</Link>{" "}
+              <a href="/unscramble" className="text-primary hover:underline">Word Unscrambler</a>,{" "}
+              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>,{" "}
+              <a href="/scrabble-score" className="text-primary hover:underline">Scrabble Score Checker</a>{" "}
               — you&apos;ll see your scores climb steadily.
             </p>
             <p>
               Start by memorizing the{" "}
-              <Link href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">107 two-letter words</Link>{" "}
+              <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">107 two-letter words</a>{" "}
               and reading our{" "}
-              <Link href="/blog/how-to-unscramble-words" className="text-primary hover:underline">How to Unscramble Words</Link>{" "}
+              <a href="/blog/how-to-unscramble-words" className="text-primary hover:underline">How to Unscramble Words</a>{" "}
               guide. Then practice daily with real games, and use our tools to review
               your play. Within 3 months, you&apos;ll be winning 70%+ of your casual
               games and ready for tournament play.
@@ -230,22 +229,22 @@ export default function ScrabbleStrategyPost() {
           <footer className="mt-10 pt-6 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Link href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              <a href="/blog/two-letter-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">Two-Letter Scrabble Words: Complete List</div>
                 <div className="text-xs text-muted-foreground mt-1">5 min read</div>
-              </Link>
-              <Link href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/highest-scoring-scrabble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">The 10 Highest-Scoring Scrabble Words</div>
                 <div className="text-xs text-muted-foreground mt-1">6 min read</div>
-              </Link>
-              <Link href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/how-to-unscramble-words" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">How to Unscramble Words: A Strategy Guide</div>
                 <div className="text-xs text-muted-foreground mt-1">8 min read</div>
-              </Link>
-              <Link href="/blog/words-with-friends-tips" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
+              </a>
+              <a href="/blog/words-with-friends-tips" className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-all">
                 <div className="font-semibold text-sm">Words With Friends: 10 Tips to Win More Games</div>
                 <div className="text-xs text-muted-foreground mt-1">6 min read</div>
-              </Link>
+              </a>
             </div>
           </footer>
         </article>

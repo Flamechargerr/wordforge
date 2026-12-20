@@ -23,7 +23,7 @@ interface SolverProps {
 const EXAMPLES = ["listen", "triangle", "silent", "cinema", "aster", "dormitory"];
 
 export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
-  const { dictionary, loading, error, progress } = useDictionary();
+  const { dictionary, loading, error } = useDictionary();
   const [input, setInput] = useState(initialInput);
   const [result, setResult] = useState<SolverResult | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("length");
@@ -65,6 +65,19 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
     [dictionary, minLength, prefix, suffix, contains, gameMode]
   );
 
+  useEffect(() => {
+    const readRack = () => {
+      const rack = /^#letters=([a-z]{2,15})$/i.exec(window.location.hash)?.[1];
+      if (rack) setInput(rack);
+    };
+    window.addEventListener("hashchange", readRack);
+    const frame = requestAnimationFrame(readRack);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", readRack);
+    };
+  }, []);
+
   // Debounced solving on input change
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -75,8 +88,8 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
   }, [input, runSolve]);
 
   useEffect(() => {
-    if (autoFocus && !loading && dictionary) {
-      inputRef.current?.focus();
+    if (autoFocus && !loading && dictionary && !window.location.hash && window.matchMedia("(pointer: fine)").matches && document.activeElement === document.body) {
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [autoFocus, loading, dictionary]);
 
@@ -140,14 +153,14 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your letters (use ? or * for wildcards)..."
+          placeholder="Enter letters"
           aria-label="Letters to unscramble"
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
           maxLength={15}
-          className="h-14 pl-12 pr-32 text-base sm:text-lg font-medium rounded-xl border-2 bg-background focus-visible:ring-primary"
+          className="h-14 pl-12 pr-24 text-base sm:text-lg font-medium rounded-xl border-2 bg-background focus-visible:ring-primary"
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {input && (
@@ -158,7 +171,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
               onClick={() => {
                 setInput("");
                 setResult(null);
-                inputRef.current?.focus();
+                inputRef.current?.focus({ preventScroll: true });
               }}
               aria-label="Clear input"
               className="h-9 w-9"
@@ -191,12 +204,12 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
         <div className="space-y-2">
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full bg-primary transition-all duration-200 ease-out"
-              style={{ width: `${progress}%` }}
+              className="h-full w-full animate-pulse bg-primary motion-reduce:animate-none ease-out"
+              role="progressbar" aria-label="Loading dictionary"
             />
           </div>
           <p className="text-xs text-muted-foreground text-center">
-            Loading 370,000+ word dictionary…
+            Loading 359,000+ word dictionary…
           </p>
         </div>
       )}
@@ -212,7 +225,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 type="button"
                 onClick={() => {
                   setInput(ex);
-                  inputRef.current?.focus();
+                  inputRef.current?.focus({ preventScroll: true });
                 }}
                 className="rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground hover:border-primary hover:bg-accent transition-colors"
               >
@@ -366,9 +379,9 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
       )}
 
       {/* Results */}
-      {!loading && dictionary && (
+      {!loading && result && (
         <ResultsPanel
-          words={result?.words ?? []}
+          words={result.words}
           sortMode={sortMode}
           gameMode={gameMode}
         />

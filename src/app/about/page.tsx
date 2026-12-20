@@ -14,40 +14,31 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
           About WordForge
         </h1>
         <p className="text-muted-foreground mb-8">
-          The fastest, cleanest word unscrambler on the internet.
+          A practice desk for word games.
         </p>
 
         <div className="prose prose-slate dark:prose-invert max-w-none">
           <h2 className="text-xl font-semibold mt-8 mb-3">Our Mission</h2>
           <p>
-            WordForge was built with a single goal: to be the fastest, most beautiful
-            word unscrambler on the internet. We were tired of bloated word tool
-            websites cluttered with pop-ups, autoplaying videos, and sluggish server
-            requests. So we built something better — a tool that runs entirely in your
-            browser, returns results in under 100 milliseconds, and respects your
-            privacy.
+            WordForge helps players study a rack after a game, check tile values and learn unfamiliar words.
+            Its broad English list includes uncommon spellings and names. Tournament rules vary by region and edition.
           </p>
-          <p>
-            Whether you&apos;re playing Scrabble, Words With Friends, Wordle, or solving
-            an anagram puzzle in the Sunday newspaper, WordForge helps you find every
-            valid word from your letters instantly. No more slow page reloads, no more
-            awkward mobile interfaces, no more paywalls.
-          </p>
+          <p>To report a questionable entry, send the word, the game and the edition through our <a href="/contact/" className="underline">contact page</a>. Include an example if a filter missed a result.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">How It Works</h2>
           <p>
             WordForge uses a sorted-key (signature) algorithm. Every word in our
-            370,000+ word dictionary is pre-indexed by its letters sorted alphabetically
+            359,000+ word dictionary is pre-indexed by its letters sorted alphabetically
             — so &quot;listen&quot;, &quot;silent&quot;, and &quot;tinsel&quot; all share
             the signature &quot;eilnst&quot;. When you type letters, we generate every
             possible subset of your input via bitmask iteration, look up each
             subset&apos;s signature in O(1) time, and return all matches. The whole
-            solver runs in your browser — no server round-trips, no tracking, no delay.
+            solver runs in your browser — no server request for each rack.
           </p>
           <p>
             The dictionary is loaded once (about 2.3 MB gzipped) and cached for your
@@ -55,7 +46,7 @@ export default function AboutPage() {
             internet connection.
           </p>
 
-          <h2 className="text-xl font-semibold mt-8 mb-3">Five Tools In One</h2>
+          <h2 className="text-xl font-semibold mt-8 mb-3">Tools for your next game</h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>
               <strong>Word Unscrambler</strong> — Find every valid word from your

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import {
-  loadBuildDictionary,
   POPULAR_UNSCRAMBLE_WORDS,
 } from "@/lib/wordforge/build-dictionary";
 import { getPublishedDefinitionWords } from "@/lib/wordforge/definitions";
@@ -19,13 +18,12 @@ const SUFFIXES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+
   const entries: MetadataRoute.Sitemap = [];
 
   // Homepage
   entries.push({
     url: `${SITE_URL}/`,
-    lastModified: now,
     changeFrequency: "weekly",
     priority: 1.0,
   });
@@ -38,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const path of toolPages) {
     entries.push({
       url: `${SITE_URL}${path}`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     });
@@ -47,11 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog
   entries.push({
     url: `${SITE_URL}/blog`,
-    lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,
   });
   const blogPosts = [
+    "/blog/rack-workshop",
     "/blog/how-to-unscramble-words",
     "/blog/highest-scoring-scrabble-words",
     "/blog/wordle-strategy", "/blog/q-words-without-u",
@@ -62,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const path of blogPosts) {
     entries.push({
       url: `${SITE_URL}${path}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
     });
@@ -72,7 +68,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const word of POPULAR_UNSCRAMBLE_WORDS) {
     entries.push({
       url: `${SITE_URL}/unscramble/${word}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     });
@@ -82,7 +77,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const letter of LETTERS) {
     entries.push({
       url: `${SITE_URL}/words-starting-with/${letter}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
     });
@@ -93,7 +87,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const letter of LETTERS) {
       entries.push({
         url: `${SITE_URL}/letter-words/${n}/${letter}`,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.6,
       });
@@ -104,7 +97,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const suffix of SUFFIXES) {
     entries.push({
       url: `${SITE_URL}/words-ending-with/${suffix}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     });
@@ -124,7 +116,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const { path, priority } of legalPages) {
     entries.push({
       url: `${SITE_URL}${path}`,
-      lastModified: now,
       changeFrequency: "yearly",
       priority,
     });
@@ -134,11 +125,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const word of getPublishedDefinitionWords()) {
     entries.push({
       url: `${SITE_URL}/words/${word}`,
-      lastModified: now,
       changeFrequency: "yearly",
       priority: 0.5,
     });
   }
 
-  return entries;
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of entries) {
+    const url = entry.url.replace(/\/?$/, "/");
+    unique.set(url, { ...entry, url });
+  }
+  return [...unique.values()];
 }
