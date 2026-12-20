@@ -26,8 +26,7 @@ export default function PrivacyPage() {
           <p>
             This Privacy Policy describes how WordForge (&quot;we&quot;,
             &quot;us&quot;, or &quot;our&quot;) collects, uses, and protects information
-            when you use our website at wordforge.in (the &quot;Service&quot;). By
-            using the Service, you agree to the practices described below.
+            when you use our website at wordforge.in (the &quot;Service&quot;).
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Information We Collect</h2>
@@ -88,25 +87,13 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              <strong>Google Analytics</strong> — Used to understand aggregate traffic
-              patterns (which pages are popular, average load times, bounce rate). We
-              have enabled IP anonymization. See{" "}
+              <strong>Google AdSense</strong> — We load Google&apos;s advertising script.
+              Google may receive your IP address, page URL and browser information
+              even when no ad appears. Google and its partners may use cookies or
+              device identifiers for advertising, measurement and fraud prevention.
+              You can opt out of personalized advertising through{" "}
               <a
-                href="https://policies.google.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                Google&apos;s Privacy Policy
-              </a>
-              .
-            </li>
-            <li>
-              <strong>Google AdSense</strong> — If we display ads, Google AdSense may
-              use cookies to serve relevant ads. You can opt out of personalized
-              advertising by visiting{" "}
-              <a
-                href="https://www.google.com/settings/ads"
+                href="https://myadcenter.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
@@ -115,7 +102,7 @@ export default function PrivacyPage() {
               </a>
               . See{" "}
               <a
-                href="https://policies.google.com/technologies/ads"
+                href="https://policies.google.com/technologies/partner-sites"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
@@ -150,7 +137,7 @@ export default function PrivacyPage() {
           <p>
             You may opt out of personalized advertising by visiting{" "}
             <a
-              href="https://www.google.com/settings/ads"
+              href="https://myadcenter.google.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
@@ -184,9 +171,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Data Retention</h2>
           <p>
-            We do not store your search inputs. Aggregate analytics data is retained
-            according to Google Analytics&apos; default retention settings (typically
-            14 months). Server access logs (containing IP addresses) are retained for
+            We do not store your search inputs. Server access logs (containing IP addresses) are retained for
             up to 30 days for security purposes.
           </p>
 

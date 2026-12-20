@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Is my text saved or tracked?",
-    a: "No. The word counter runs entirely in your browser. Your text is never transmitted to any server, never logged, and never stored. If you close the tab, your text is gone. We have no analytics on what you type — only anonymous page-view tracking via Google Analytics.",
+    a: "No. The word counter runs entirely in your browser. Your text is never transmitted to any server, never logged, and never stored. If you close the tab, your text is gone. We do not analyze what you type. See our Privacy Policy for details on Google AdSense and browser data.",
   },
   {
     q: "What's a good word count for SEO blog posts?",

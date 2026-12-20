@@ -3,7 +3,6 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ServiceWorkerRegister } from "@/components/word-tools/sw-register";
-import { StickyAdBar } from "@/components/word-tools/sticky-ad-bar";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -21,10 +20,7 @@ const mono = JetBrains_Mono({
 // Change this to your actual domain after purchase.
 const SITE_URL = "https://wordforge.in";
 
-// AdSense publisher ID — replace ca-pub-XXXXXXXXXXXXXXXX with your real ID
-// after AdSense approval. The script is loaded async with `overlays:
-// bottom` so it never blocks Core Web Vitals.
-const ADSENSE_CLIENT = "ca-pub-0000000000000000";
+const ADSENSE_CLIENT = "ca-pub-9900832138938231";
 const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
 
 export const metadata: Metadata = {
@@ -122,8 +118,7 @@ export const metadata: Metadata = {
     },
   },
   other: {
-    // AdSense — replace publisher ID after approval
-    "adsense-script": undefined, // placeholder; real script injected below
+    "google-adsense-account": ADSENSE_CLIENT,
   },
 };
 
@@ -197,15 +192,11 @@ export default function RootLayout({
       <head>
         {/* No-flash theme script — runs before paint to prevent FOUC */}
         <script dangerouslySetInnerHTML={{ __html: noFlashThemeScript }} />
-        {/* Google AdSense — replace publisher ID after approval.
-            Async + overlays=bottom so it never blocks Core Web Vitals. */}
-        {ADSENSE_CLIENT !== "ca-pub-0000000000000000" && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
         {/* Google Analytics (GA4) — replace ID after setup */}
         {GA_MEASUREMENT_ID !== "G-XXXXXXXXXX" && (
           <>
@@ -233,7 +224,6 @@ export default function RootLayout({
         ))}
         {children}
         <ServiceWorkerRegister />
-        {ADSENSE_CLIENT !== "ca-pub-0000000000000000" && <StickyAdBar />}
         <Toaster />
       </body>
     </html>

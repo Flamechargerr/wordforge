@@ -133,7 +133,7 @@ const FAQS = [
   },
   {
     q: "Does WordForge store my searches or track what I type?",
-    a: "No. WordForge's solver runs entirely in your browser — the letters you type never leave your device. We do not log searches, build user profiles, or use fingerprinting. Basic anonymous traffic data (page views, country-level location, browser type) is collected via Google Analytics in aggregate form only. See our Privacy Policy for full details on what little data we do collect and how it's used.",
+    a: "No. WordForge solves words in your browser and does not log your searches. The Google AdSense script may share page and device information with Google. See our Privacy Policy for details and advertising choices.",
   },
 ];
 

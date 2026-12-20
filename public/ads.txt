@@ -1,3 +1,1 @@
-# Google AdSense ads.txt
-# Replace pub-0000000000000000 with your real publisher ID after approval
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-9900832138938231, DIRECT, f08c47fec0942fa0
