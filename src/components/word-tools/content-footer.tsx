@@ -57,7 +57,7 @@ export function getContentFooter() {
             © {new Date().getFullYear()} WordForge. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
-            Dictionary: 359,039 English words · Public domain
+            Dictionary: 172,823 English words · Public domain
           </p>
         </div>
       </div>

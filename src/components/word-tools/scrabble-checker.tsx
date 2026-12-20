@@ -48,7 +48,7 @@ export function ScrabbleChecker() {
     <div className="space-y-5">
       <div className="flex items-center gap-2">
         <Toggle pressed={mode === "scrabble"} onPressedChange={() => setMode("scrabble")} size="sm" aria-label="Scrabble scoring">
-          Scrabble (TWL)
+          Scrabble
         </Toggle>
         <Toggle pressed={mode === "wwf"} onPressedChange={() => setMode("wwf")} size="sm" aria-label="Words With Friends scoring">
           Words With Friends

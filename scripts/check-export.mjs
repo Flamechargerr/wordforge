@@ -33,10 +33,14 @@ for (const file of readdirSync("out", { recursive: true })) {
   titles.add(title);
   check(html.includes('<meta name="description" content="'), "description");
   check(!html.includes("AggregateRating") && !html.includes("data-ad-slot="), "rating or manual ad");
+  if (path === "/adventures/") {
+    check(!/adsbygoogle|googlesyndication|google-analytics|googletagmanager/.test(html), "child page tracker");
+  } else {
   check(html.includes('<meta name="google-adsense-account" content="' + client + '"'), "account");
   const ads = html.match(/<script [^>]*adsbygoogle\.js[^>]*>/g) || [];
   check(ads.length === 1 && ads[0].includes("async") && ads[0].includes("client=" + client) &&
     ads[0].includes('crossorigin="anonymous"'), "AdSense loader");
+  }
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(json);
   }

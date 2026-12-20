@@ -23,7 +23,8 @@ interface SolverProps {
 const EXAMPLES = ["listen", "triangle", "silent", "cinema", "aster", "dormitory"];
 
 export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
-  const { dictionary, loading, error } = useDictionary();
+  const [extended, setExtended] = useState(false);
+  const { dictionary, loading, error } = useDictionary(extended);
   const [input, setInput] = useState(initialInput);
   const [result, setResult] = useState<SolverResult | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("length");
@@ -67,7 +68,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
 
   useEffect(() => {
     const readRack = () => {
-      const rack = /^#letters=([a-z]{2,15})$/i.exec(window.location.hash)?.[1];
+      const rack = /^#letters=([a-z]{2,12})$/i.exec(window.location.hash)?.[1];
       if (rack) setInput(rack);
     };
     window.addEventListener("hashchange", readRack);
@@ -145,7 +146,12 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
 
   return (
     <div className="space-y-5">
-      {/* Search input */}
+      <label className="text-sm">Word list{" "}
+        <select className="block w-full max-w-full rounded border bg-background p-2" value={extended ? "all" : "games"} onChange={e => setExtended(e.target.value === "all")}>
+          <option value="games">Word games · ENABLE</option>
+          <option value="all">Extended English · includes names and abbreviations</option>
+        </select>
+      </label>
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -159,7 +165,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          maxLength={15}
+          maxLength={12}
           className="h-14 pl-12 pr-24 text-base sm:text-lg font-medium rounded-xl border-2 bg-background focus-visible:ring-primary"
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -209,7 +215,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
             />
           </div>
           <p className="text-xs text-muted-foreground text-center">
-            Loading 359,000+ word dictionary…
+            Loading 172,823 word dictionary…
           </p>
         </div>
       )}

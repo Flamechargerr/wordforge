@@ -32,9 +32,9 @@ const POSTS = [
   },
   {
     slug: "highest-scoring-scrabble-words",
-    title: "The 10 Highest-Scoring Scrabble Words You Should Know",
+    title: "Ten high-scoring Scrabble words explained",
     excerpt:
-      "From OXYPHENBUTAZONE (1,778 points) to MUZJIKS (29 points), these are the words that win games. Memorize them and dominate your next match.",
+      "Check ten face values and see how a blank, a premium square or a hook changes the score.",
     tag: "Scrabble",
     readTime: "6 min read",
     date: "2026-06-10",

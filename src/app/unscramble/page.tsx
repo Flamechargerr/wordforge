@@ -6,17 +6,8 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Word Unscrambler — Unscramble Letters into Words Free",
   description:
-    "Free word unscrambler. Type scrambled letters and instantly find every valid English word for Scrabble, Words With Friends, and Wordle. Supports wildcards, filters, and 359,000+ words. No signup.",
+    "Free word unscrambler. Type scrambled letters and instantly find every valid English word for Scrabble, Words With Friends, and Wordle. Supports wildcards, filters, and 172,823 words. No signup.",
   canonical: "/unscramble",
-  keywords: [
-    "word unscrambler",
-    "unscramble words",
-    "unscramble letters",
-    "letter unscrambler",
-    "word descrambler",
-    "scramble solver",
-    "unscramble",
-  ],
 });
 
 const FAQS = [
@@ -34,7 +25,7 @@ const FAQS = [
   },
   {
     q: "Does the unscrambler show Scrabble and Words With Friends scores?",
-    a: "Yes. Every result shows both the standard Scrabble (TWL) tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because WWF uses different tile values (e.g., B is 4 in WWF vs 3 in Scrabble).",
+    a: "Yes. Every result shows both the standard Scrabble tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because WWF uses different tile values (e.g., B is 4 in WWF vs 3 in Scrabble).",
   },
   {
     q: "How fast is the word unscrambler?",
@@ -59,7 +50,7 @@ export default function UnscramblePage() {
             from them. Whether you&apos;re stuck on a Scrabble rack with seven awkward
             tiles, trying to find the perfect play in Words With Friends, or working
             through an anagram puzzle in a crossword, this solver returns instant
-            results from a dictionary of over 359,000 words — all without a page
+            results from a dictionary of 172,823 words — all without a page
             reload, signup, or paywall.
           </p>
           <p>
@@ -70,14 +61,14 @@ export default function UnscramblePage() {
             tiles, and apply filters like &quot;starts with&quot;,
             &quot;ends with&quot;, &quot;contains&quot;, and minimum word length to
             narrow down the matches. Every word is displayed with both its official
-            Scrabble (TWL) tile score and its Words With Friends tile score, so you
+            Scrabble tile score and its Words With Friends tile score, so you
             always know which word is worth the most points.
           </p>
 
           <h3>How the Word Unscrambler Algorithm Works</h3>
           <p>
             WordForge uses a sorted-key (signature) algorithm. Every word in our
-            359,000+ word dictionary is pre-indexed by its letters sorted
+            172,823 word dictionary is pre-indexed by its letters sorted
             alphabetically — so &quot;listen&quot;, &quot;silent&quot;, and
             &quot;tinsel&quot; all share the signature &quot;eilnst&quot;. When you
             type letters, we generate every possible subset of your input via bitmask
@@ -147,7 +138,7 @@ export default function UnscramblePage() {
             never used for advertising profiling. The dictionary is loaded once (about
             2.3 MB gzipped) and cached for your session — after the first load, the
             solver works even without an internet connection. There&apos;s no account
-            to create, no email to verify, and no premium tier to unlock.
+            to create, no email to verify, and no payment needed to solve.
           </p>
         </>
       }

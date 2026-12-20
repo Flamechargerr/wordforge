@@ -55,7 +55,7 @@ export default function TermsPage() {
           </h2>
           <p>
             The Service&apos;s source code, design, branding, and unique features are
-            the property of WordForge. The dictionary is sourced from the public-domain{" "}
+            the property of WordForge. The default list is ENABLE. Extended English uses{" "}
             <a
               href="https://github.com/dwyl/english-words"
               target="_blank"
@@ -64,7 +64,7 @@ export default function TermsPage() {
             >
               english-words
             </a>{" "}
-            list and is not subject to copyright.
+            as its source.
           </p>
           <p>
             Word lists (such as the Scrabble Tournament Word List) referenced by the
@@ -87,7 +87,7 @@ export default function TermsPage() {
             <li>The dictionary includes every word in the English language</li>
           </ul>
           <p>
-            Tournament Scrabble has specific official word lists (TWL, CSW, NWL) that
+            Tournament Scrabble has specific official word lists (CSW, NWL) that
             differ from our general English dictionary. Always verify tournament-play
             words against your event&apos;s official word list.
           </p>

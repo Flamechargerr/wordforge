@@ -62,8 +62,8 @@ export function validateInput(input: string): { valid: boolean; error?: string }
   if (letterOnlyLength < 2) {
     return { valid: false, error: 'Enter at least 2 letters (wildcards do not count toward the 2-letter minimum).' };
   }
-  if (input.length > 15) {
-    return { valid: false, error: 'Maximum 15 letters allowed' };
+  if (input.length > 12) {
+    return { valid: false, error: 'Maximum 12 letters allowed' };
   }
   return { valid: true };
 }

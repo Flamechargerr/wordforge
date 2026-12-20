@@ -177,7 +177,6 @@ export function toolPageMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    keywords: opts.keywords,
     alternates: { canonical: opts.canonical },
     robots: { index: true, follow: true },
     openGraph: {

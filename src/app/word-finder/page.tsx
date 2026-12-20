@@ -5,17 +5,8 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Word Finder — Search Words by Pattern, Prefix, Suffix",
   description:
-    "Free word finder tool. Search 359,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, Scrabble, and word puzzles. No signup.",
+    "Free word finder tool. Search 172,823 English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, Scrabble, and word puzzles. No signup.",
   canonical: "/word-finder",
-  keywords: [
-    "word finder",
-    "find words",
-    "word search",
-    "crossword solver",
-    "words starting with",
-    "words ending with",
-    "word pattern search",
-  ],
 });
 
 const FAQS = [
@@ -46,7 +37,7 @@ export default function WordFinderPage() {
     <ToolPageLayout
       title="Word Finder"
       eyebrow="Pattern Search Tool"
-      description="Search 359,000+ English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, vocabulary building, and word puzzles."
+      description="Search 172,823 English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, vocabulary building, and word puzzles."
       canonical="/word-finder"
       faqs={FAQS}
       seoContent={
@@ -66,7 +57,7 @@ export default function WordFinderPage() {
             You can combine any number of filters: for example, set &quot;Starts
             with&quot; to &quot;re&quot;, &quot;Contains&quot; to &quot;ar&quot;,
             &quot;Ends with&quot; to &quot;ing&quot;, and length to 5–8 letters. The
-            finder instantly returns every matching word from our 359,000+ word
+            finder instantly returns every matching word from our 172,823 word
             dictionary. Results are sorted alphabetically with their Scrabble scores
             shown for reference.
           </p>

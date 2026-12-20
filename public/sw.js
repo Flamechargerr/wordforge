@@ -2,7 +2,7 @@
 // The dictionary (2.3MB gzipped) is cached on first load, so the solver
 // works even without an internet connection.
 
-const CACHE_NAME = "wordforge-v2";
+const CACHE_NAME = "wordforge-v3";
 const CORE_ASSETS = [
   "/",
   "/favicon.svg",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
 
   const hashed = url.pathname.startsWith("/_next/static/");
   const page = request.mode === "navigate";
-  const dictionary = ["/data/word-index.json", "/data/word-definitions.json"].includes(url.pathname);
+  const dictionary = ["/data/enable.json", "/data/word-index.json", "/data/word-definitions.json"].includes(url.pathname);
   if (!page && !hashed && !dictionary) return;
   if (request.headers.has("range") || (page && url.search)) return;
 

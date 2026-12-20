@@ -56,7 +56,7 @@ export default function PrivacyPage() {
               or dark mode.
             </li>
             <li>
-              <strong>Dictionary cache</strong> — The 359,039-word dictionary is cached
+              <strong>Dictionary cache</strong> — The 172,823-word dictionary is cached
               in memory and may remain in browser Cache Storage alongside pages, styles and scripts for offline use. Clear site data to remove these files.
             </li>
           </ul>

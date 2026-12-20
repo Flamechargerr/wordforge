@@ -15,14 +15,15 @@ interface RawIndex {
   words: string[][];
 }
 
-let dictPromise: Promise<Dictionary> | null = null;
+const loads = new Map<boolean, Promise<Dictionary>>();
 
 /** Load and build the dictionary index. Cached after first call. */
-export function loadDictionary(): Promise<Dictionary> {
-  if (dictPromise) return dictPromise;
+export function loadDictionary(extended = false): Promise<Dictionary> {
+  const cached = loads.get(extended);
+  if (cached) return cached;
 
-  dictPromise = (async () => {
-    const res = await fetch('/data/word-index.json?v=2', { priority: 'high' });
+  const dictPromise = (async () => {
+    const res = await fetch(extended ? '/data/word-index.json?v=2' : '/data/enable.json?v=1', { priority: 'high' });
     if (!res.ok) throw new Error(`Failed to load dictionary: ${res.status}`);
     const data = (await res.json()) as RawIndex;
 
@@ -51,16 +52,17 @@ export function loadDictionary(): Promise<Dictionary> {
       maxWordLength: maxLen,
     };
   })().catch(error => {
-    dictPromise = null;
+    loads.delete(extended);
     throw error;
   });
 
+  loads.set(extended, dictPromise);
   return dictPromise;
 }
 
 /** Check if the dictionary is already loaded in this session. */
 export function isDictionaryLoaded(): boolean {
-  return dictPromise !== null;
+  return loads.size > 0;
 }
 
 /** Pre-build a WordEntry from a raw word (scores computed on demand). */

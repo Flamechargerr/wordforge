@@ -14,7 +14,7 @@ interface UseDictionaryResult {
  * Hook that loads the WordForge dictionary client-side.
  * Returns null dictionary while loading, error string on failure.
  */
-export function useDictionary(): UseDictionaryResult {
+export function useDictionary(extended = false): UseDictionaryResult {
   const [dictionary, setDictionary] = useState<Dictionary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function useDictionary(): UseDictionaryResult {
 
   useEffect(() => {
     let mounted = true;
-    loadDictionary()
+    loadDictionary(extended)
       .then((dict) => {
         if (!mounted) return;
         setDictionary(dict);
@@ -40,7 +40,7 @@ export function useDictionary(): UseDictionaryResult {
       mounted = false;
 
     };
-  }, []);
+  }, [extended]);
 
   return { dictionary, loading, error };
 }

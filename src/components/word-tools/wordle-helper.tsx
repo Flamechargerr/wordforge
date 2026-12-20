@@ -5,6 +5,7 @@ import { Plus, Trash2, Lightbulb, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import shortlist from "@/lib/wordforge/shortlist.json";
 import { useDictionary } from "./use-dictionary";
 import { WordTile } from "./word-tile";
 import type { WordleCharState } from "@/lib/wordforge/types";
@@ -32,7 +33,9 @@ function emptyGuess(): WordleGuess {
 }
 
 export function WordleHelper() {
-  const { dictionary, loading, error } = useDictionary();
+  const { dictionary: source, loading, error } = useDictionary();
+  const [wide, setWide] = useState(false);
+  const dictionary = useMemo(() => source && !wide ? { ...source, wordList: shortlist } : source, [source, wide]);
   const [guesses, setGuesses] = useState<WordleGuess[]>([emptyGuess()]);
 
   // Compute candidates and best guesses from current state.
@@ -90,6 +93,8 @@ export function WordleHelper() {
 
   return (
     <div className="space-y-5">
+      <label className="text-sm"><input type="checkbox" checked={wide} onChange={e => setWide(e.target.checked)} /> Include all five-letter ENABLE guesses</label>
+      <p className="text-xs">Start with a smaller vocabulary shortlist. Neither list is the official Wordle answer bank.</p>
       <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
         <Lightbulb className="inline h-4 w-4 mr-1.5 text-primary" />
         Enter your guesses and tap each letter to cycle through Green → Yellow → Gray → Unset. We&apos;ll filter five-letter dictionary entries live.

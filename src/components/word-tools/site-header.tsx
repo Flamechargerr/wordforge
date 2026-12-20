@@ -6,17 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
-  { href: "/#unscrambler", label: "Unscrambler" },
-  { href: "/#word-finder", label: "Word Finder" },
-  { href: "/#anagram", label: "Anagrams" },
-  { href: "/#wordle", label: "Wordle" },
-  { href: "/#scrabble", label: "Scrabble" },
-  { href: "/#browse", label: "Browse" },
+  { href: "/unscramble/", label: "Unscrambler" },
+  { href: "/word-finder/", label: "Word Finder" },
+  { href: "/wordle-helper/", label: "Wordle" },
   { href: "/practice/", label: "Practice" },
-  { href: "/words/", label: "Dictionary" },
   { href: "/blog/", label: "Guides" },
   { href: "/store/", label: "Print shop" },
-  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {

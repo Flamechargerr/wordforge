@@ -7,16 +7,6 @@ export const metadata: Metadata = toolPageMetadata({
   description:
     "Free online word counter. Paste your text to instantly count words, characters (with and without spaces), sentences, paragraphs, lines, and estimated reading + speaking time. No signup.",
   canonical: "/word-counter",
-  keywords: [
-    "word counter",
-    "character counter",
-    "count words",
-    "word count",
-    "character count",
-    "letter counter",
-    "sentence counter",
-    "reading time calculator",
-  ],
 });
 
 const FAQS = [

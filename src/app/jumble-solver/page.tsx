@@ -7,15 +7,6 @@ export const metadata: Metadata = toolPageMetadata({
   description:
     "Free jumble solver for newspaper and online jumble puzzles. Type the scrambled letters and instantly find every valid word. Includes daily jumble examples and strategy tips. No signup.",
   canonical: "/jumble-solver",
-  keywords: [
-    "jumble solver",
-    "jumble answers",
-    "unjumble letters",
-    "jumble puzzle solver",
-    "daily jumble",
-    "jumble cheat",
-    "word jumble solver",
-  ],
 });
 
 const FAQS = [
@@ -25,7 +16,7 @@ const FAQS = [
   },
   {
     q: "How is the Jumble Solver different from the Word Unscrambler?",
-    a: "Functionally, they're the same tool. The Jumble Solver is pre-configured for typical jumble puzzle inputs (4-7 letters, uppercase display, sorted by length). Both use the same sorted-key algorithm against the same 359,000+ word dictionary. Use whichever you prefer.",
+    a: "Functionally, they're the same tool. The Jumble Solver is pre-configured for typical jumble puzzle inputs (4-7 letters, uppercase display, sorted by length). Both use the same sorted-key algorithm against the same 172,823 word dictionary. Use whichever you prefer.",
   },
   {
     q: "How do I solve the final jumble phrase?",

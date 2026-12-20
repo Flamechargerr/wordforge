@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: Promise<{ word: string }>
     const count = results.length;
     return {
       title: `Unscramble ${decoded.toUpperCase()} — ${count} Words from ${decoded.toUpperCase()}`,
-      description: `Unscramble ${decoded.toUpperCase()} into ${count} valid words. Find anagrams, Scrabble score (${scrabbleScore} pts), and the longest words from the letters ${decoded.toUpperCase()}. Free, instant, no signup.`,
+      description: `Unscramble ${decoded.toUpperCase()} into ${count} ENABLE entries. Find anagrams, Scrabble score (${scrabbleScore} pts), and the longest words from the letters ${decoded.toUpperCase()}. Free, instant, no signup.`,
       alternates: { canonical: `/unscramble/${decoded}` },
       robots: { index: true, follow: true },
       openGraph: {
@@ -63,9 +63,20 @@ export default async function UnscrambleWordPage({
   const longest = results[0];
   const highestScoring = [...results].sort((a, b) => b.score - a.score)[0];
 
+  function distance(other: string) {
+    const letters = [...word];
+    let extra = 0;
+    for (const c of other) {
+      const i = letters.indexOf(c);
+      if (i < 0) extra++;
+      else letters.splice(i, 1);
+    }
+    return Math.max(extra, letters.length);
+  }
   const relatedWords = [...new Set(POPULAR_UNSCRAMBLE_WORDS)]
     .filter((w) => w !== word && w.length >= 3 && w.length <= 8)
-    .filter((w) => [...new Set(w)].filter((c) => word.includes(c)).length >= 3)
+    .filter(w => distance(w) <= 2)
+    .sort((a,b) => distance(a) - distance(b))
     .slice(0, 12);
 
   const breadcrumbJsonLd = {
@@ -80,7 +91,7 @@ export default async function UnscrambleWordPage({
   const faqJsonLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: `How many words can you make from ${word.toUpperCase()}?`, acceptedAnswer: { "@type": "Answer", text: `You can make ${results.length} valid English words from ${word.toUpperCase()}. The longest words have ${longest?.length ?? word.length} letters, and the highest-scoring Scrabble word is ${highestScoring?.word.toUpperCase() ?? word.toUpperCase()} worth ${highestScoring?.score ?? scrabbleScore} points.` } },
+      { "@type": "Question", name: `How many words can you make from ${word.toUpperCase()}?`, acceptedAnswer: { "@type": "Answer", text: `You can make ${results.length} ENABLE entries from ${word.toUpperCase()}. The longest words have ${longest?.length ?? word.length} letters, and the highest-scoring Scrabble word is ${highestScoring?.word.toUpperCase() ?? word.toUpperCase()} worth ${highestScoring?.score ?? scrabbleScore} points.` } },
       { "@type": "Question", name: `What are the anagrams of ${word.toUpperCase()}?`, acceptedAnswer: { "@type": "Answer", text: anagrams.length > 0 ? `The anagrams of ${word.toUpperCase()} are: ${anagrams.map((a) => a.toUpperCase()).join(", ")}.` : `${word.toUpperCase()} has no perfect anagrams. However, you can make ${results.length} shorter words from its letters.` } },
       { "@type": "Question", name: `What is the Scrabble score of ${word.toUpperCase()}?`, acceptedAnswer: { "@type": "Answer", text: `${word.toUpperCase()} is worth ${scrabbleScore} points in Scrabble and ${wwfScore} points in Words With Friends.` } },
     ],
@@ -158,8 +169,8 @@ export default async function UnscrambleWordPage({
         <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8">
           <article className="prose prose-slate dark:prose-invert max-w-none">
             <h2>About Unscrambling {word.toUpperCase()}</h2>
-            <p>The letters <strong className="uppercase">{word}</strong> can be rearranged to form <strong>{results.length} valid English words</strong>. The longest word{longest && longest.length !== word.length ? "s" : ""} you can make {longest && longest.length !== word.length ? (<>is <strong className="uppercase">{longest.word}</strong> ({longest.length} letters)</>) : (<>uses all {word.length} letters</>)}{anagrams.length > 0 && (<> — including {anagrams.length} perfect anagram{anagrams.length !== 1 ? "s" : ""}: {anagrams.map((a) => a.toUpperCase()).join(", ")}</>)}</p>
-            <p>In Scrabble, <strong className="uppercase">{word}</strong> {isValid ? "is" : "would be"} worth <strong>{scrabbleScore} points</strong> (TWL). In Words With Friends, it&apos;s worth <strong>{wwfScore} points</strong>.</p>
+            <p>The letters <strong className="uppercase">{word}</strong> can be rearranged to form <strong>{results.length} ENABLE entries</strong>. The longest word{longest && longest.length !== word.length ? "s" : ""} you can make {longest && longest.length !== word.length ? (<>is <strong className="uppercase">{longest.word}</strong> ({longest.length} letters)</>) : (<>uses all {word.length} letters</>)}{anagrams.length > 0 && (<> — including {anagrams.length} perfect anagram{anagrams.length !== 1 ? "s" : ""}: {anagrams.map((a) => a.toUpperCase()).join(", ")}</>)}</p>
+            <p>In Scrabble, <strong className="uppercase">{word}</strong> {isValid ? "is" : "would be"} worth <strong>{scrabbleScore} points</strong>. In Words With Friends, it&apos;s worth <strong>{wwfScore} points</strong>.</p>
             {highestScoring && highestScoring.word !== word && (
               <p>The highest-scoring word from these letters is <strong className="uppercase">{highestScoring.word}</strong> ({highestScoring.score} Scrabble points).</p>
             )}

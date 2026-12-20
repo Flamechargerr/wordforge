@@ -22,6 +22,7 @@ export default function Store() {
           <a href="#make" className="rounded-full border border-white/50 px-5 py-3 font-semibold">Make a puzzle free</a>
         </div>
       </section>
+      <a href="/adventures/" className="my-6 block rounded-2xl bg-amber-100 p-6 text-emerald-950"><strong className="text-xl">The Lost Jungle · Ages 7–12</strong><br/>Meet eight trail guides and print a free five-page adventure →</a>
       <section id="packs" className="py-10">
         <h2 className="text-3xl font-bold tracking-tight">Printable packs</h2>
         <p className="mb-6 mt-2 text-muted-foreground">A4 downloads by email after manual UPI verification. Confirm delivery time before paying.</p>

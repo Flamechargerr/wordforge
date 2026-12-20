@@ -122,6 +122,20 @@ export function solve(
   // Build word entries
   let results: WordEntry[] = [...matchedWords].map(makeWordEntry);
 
+  if (wildcardCount) {
+    for (const entry of results) {
+      const rack = getLetterCounts(normalLetters);
+      for (const letter of entry.word) {
+        const count = rack.get(letter) ?? 0;
+        if (count) rack.set(letter, count - 1);
+        else {
+          entry.score -= calculateScrabbleScore(letter);
+          entry.wwfScore -= calculateWWFScore(letter);
+        }
+      }
+    }
+  }
+
   // Apply filters
   if (options.prefix) {
     const prefix = options.prefix.toLowerCase();

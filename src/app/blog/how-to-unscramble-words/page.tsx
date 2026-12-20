@@ -9,13 +9,6 @@ export const metadata: Metadata = {
     "Master the art of unscrambling words. Learn how to spot common patterns, use letter frequency to your advantage, find the longest words from any rack, and win at Scrabble, Words With Friends, and anagram puzzles.",
   alternates: { canonical: "/blog/how-to-unscramble-words" },
   robots: { index: true, follow: true },
-  keywords: [
-    "how to unscramble words",
-    "unscramble strategy",
-    "anagram solving tips",
-    "word game strategy",
-    "scrabble tips",
-  ],
   openGraph: {
     title: "How to Unscramble Words: A Complete Strategy Guide",
     description:

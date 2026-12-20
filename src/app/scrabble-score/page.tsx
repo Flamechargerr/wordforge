@@ -5,26 +5,18 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Scrabble Score Checker — Calculate Tile Values Free",
   description:
-    "Free Scrabble score calculator. Type any word to see its Scrabble (TWL) and Words With Friends tile value, with visual breakdown of each letter's score. Check word validity instantly. No signup.",
+    "Free Scrabble score calculator. Type any word to see its Scrabble and Words With Friends tile value, with visual breakdown of each letter's score. Check word validity instantly. No signup.",
   canonical: "/scrabble-score",
-  keywords: [
-    "scrabble score",
-    "scrabble calculator",
-    "scrabble tile values",
-    "words with friends score",
-    "scrabble points",
-    "tile calculator",
-  ],
 });
 
 const FAQS = [
   {
     q: "What are the Scrabble tile values?",
-    a: "Standard Scrabble (TWL) tile values: A=1, B=3, C=3, D=2, E=1, F=4, G=2, H=4, I=1, J=8, K=5, L=1, M=3, N=1, O=1, P=3, Q=10, R=1, S=1, T=1, U=1, V=4, W=4, X=8, Y=4, Z=10. Blanks are worth 0. The highest-scoring single tiles are Q and Z (10 points each).",
+    a: "Standard Scrabble tile values: A=1, B=3, C=3, D=2, E=1, F=4, G=2, H=4, I=1, J=8, K=5, L=1, M=3, N=1, O=1, P=3, Q=10, R=1, S=1, T=1, U=1, V=4, W=4, X=8, Y=4, Z=10. Blanks are worth 0. The highest-scoring single tiles are Q and Z (10 points each).",
   },
   {
     q: "What are the Words With Friends tile values?",
-    a: "WWF uses different values: A=1, B=4, C=4, D=2, E=1, F=4, G=3, H=3, I=1, J=10, K=5, L=2, M=4, N=2, O=1, P=4, Q=10, R=1, S=1, T=1, U=2, V=5, W=4, X=8, Y=4, Z=10. Notable differences: B is 4 (vs 3 in Scrabble), C is 4 (vs 3), H is 3 (vs 4), M is 4 (vs 3), P is 4 (vs 3).",
+    a: "WWF uses different values: A=1, B=4, C=4, D=2, E=1, F=4, G=3, H=3, I=1, J=10, K=5, L=2, M=4, N=2, O=1, P=4, Q=10, R=1, S=1, T=1, U=2, V=5, W=4, X=8, Y=3, Z=10. Notable differences: B is 4 (vs 3 in Scrabble), C is 4 (vs 3), H is 3 (vs 4), M is 4 (vs 3), P is 4 (vs 3).",
   },
   {
     q: "Does the Scrabble score include bonus squares?",
@@ -32,7 +24,7 @@ const FAQS = [
   },
   {
     q: "What's the highest-scoring Scrabble word?",
-    a: "The theoretical maximum is OXYPHENBUTAZONE for 1,778 points (achieved in 1982 by Karl Khoshnaw). Realistic high scores include MUZJIKS (29 base points), CAZIQUE (28), and JEEZ (20). With bonus squares, 7-letter bingos can score 100+ points easily.",
+    a: "CAZIQUE has a face value of 27. The board, blanks and crossing words determine the full score.",
   },
   {
     q: "How does the bingo bonus work?",
@@ -45,7 +37,7 @@ export default function ScrabbleScorePage() {
     <ToolPageLayout
       title="Scrabble Score Checker"
       eyebrow="Tile Value Calculator"
-      description="Type any word to instantly see its Scrabble (TWL) and Words With Friends tile value, with a visual breakdown of each letter's score and word validity check."
+      description="Type any word to instantly see its Scrabble and Words With Friends tile value, with a visual breakdown of each letter's score and word validity check."
       canonical="/scrabble-score"
       faqs={FAQS}
       seoContent={
@@ -53,7 +45,7 @@ export default function ScrabbleScorePage() {
           <h2>Free Scrabble Score Calculator — Check Tile Values Instantly</h2>
           <p>
             WordForge&apos;s Scrabble Score Checker is a free online tool that
-            calculates the tile value of any word for both standard Scrabble (TWL) and
+            calculates the tile value of any word for both standard Scrabble and
             Words With Friends. Type a word and instantly see its total score, a
             visual breakdown of each letter&apos;s value, and whether the word exists
             in our dictionary. This is useful for Scrabble players verifying scores,
@@ -68,7 +60,7 @@ export default function ScrabbleScorePage() {
             making it easy to spot high-value letters at a glance.
           </p>
 
-          <h3>Scrabble Tile Values (TWL — Tournament Word List)</h3>
+          <h3>Scrabble Tile Values</h3>
           <p>The standard Scrabble tile values used in North American tournaments:</p>
           <ul>
             <li><strong>1 point</strong> — A, E, I, O, U, L, N, S, T, R (most common letters)</li>
@@ -93,8 +85,8 @@ export default function ScrabbleScorePage() {
           <ul>
             <li><strong>1 point</strong> — A, E, I, O, R, S, T</li>
             <li><strong>2 points</strong> — D, L, N, U</li>
-            <li><strong>3 points</strong> — G, H</li>
-            <li><strong>4 points</strong> — B, C, F, M, P, W, Y</li>
+            <li><strong>3 points</strong> — G, H, Y</li>
+            <li><strong>4 points</strong> — B, C, F, M, P, W</li>
             <li><strong>5 points</strong> — K, V</li>
             <li><strong>8 points</strong> — X</li>
             <li><strong>10 points</strong> — J, Q, Z</li>
@@ -104,18 +96,7 @@ export default function ScrabbleScorePage() {
             (vs 4), M is 4 (vs 3), P is 4 (vs 3), and WWF only has 104 tiles total.
           </p>
 
-          <h3>Highest-Scoring Scrabble Words</h3>
-          <p>Some of the highest base-value Scrabble words (without bonus squares):</p>
-          <ul>
-            <li><strong>OXYPHENBUTAZONE</strong> — 1,778 points (theoretical max with bonuses)</li>
-            <li><strong>QUIXOTRY</strong> — 82 points base, 365 with bonuses</li>
-            <li><strong>BENZOXYCAMPHOR</strong> — 1,742 points (theoretical max)</li>
-            <li><strong>CAZIQUE</strong> — 28 points base</li>
-            <li><strong>MUZJIKS</strong> — 29 points base (7 letters, bingo eligible)</li>
-            <li><strong>JAZZ</strong> — 29 points (two Z&apos;s + J)</li>
-            <li><strong>QUIZZIFY</strong> — 41 points base</li>
-            <li><strong>MAXIMIZE</strong> — 28 points base</li>
-          </ul>
+          <p><a href="/blog/highest-scoring-scrabble-words/">Work through ten tile sums and a two-way X play</a>.</p>
 
           <h3>Strategy: Maximizing Your Scrabble Score</h3>
           <ul>
@@ -129,7 +110,7 @@ export default function ScrabbleScorePage() {
               FAQIR, BURQA, MBAQANGA — these let you play Q when you have no U.
             </li>
             <li>
-              <strong>Memorize 2-letter words.</strong> The 107 valid 2-letter words
+              <strong>Memorize 2-letter words.</strong> Short words
               (AA, AE, AI, OE, QI, ZA, etc.) are essential for parallel plays.
             </li>
             <li>

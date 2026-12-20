@@ -2,7 +2,7 @@
  * Build-time dictionary loader for programmatic SEO pages.
  *
  * This runs in Node during `next build` to pre-render pSEO pages.
- * It reads the same word-index.json that the client uses, but builds
+ * It reads the same enable.json that the client uses, but builds
  * a Dictionary object on the server for generateStaticParams and
  * page rendering.
  */
@@ -32,7 +32,7 @@ function makeWordEntry(word: string): WordEntry {
 export function loadBuildDictionary(): Dictionary {
   if (cachedDict) return cachedDict;
 
-  const indexPath = join(process.cwd(), "public", "data", "word-index.json");
+  const indexPath = join(process.cwd(), "public", "data", "enable.json");
   const raw = JSON.parse(readFileSync(indexPath, "utf-8")) as RawIndex;
 
   const index = new Map<string, string[]>();

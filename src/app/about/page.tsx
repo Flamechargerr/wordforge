@@ -33,7 +33,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-semibold mt-8 mb-3">How It Works</h2>
           <p>
             WordForge uses a sorted-key (signature) algorithm. Every word in our
-            359,000+ word dictionary is pre-indexed by its letters sorted alphabetically
+            172,823 word dictionary is pre-indexed by its letters sorted alphabetically
             — so &quot;listen&quot;, &quot;silent&quot;, and &quot;tinsel&quot; all share
             the signature &quot;eilnst&quot;. When you type letters, we generate every
             possible subset of your input via bitmask iteration, look up each
@@ -69,7 +69,7 @@ export default function AboutPage() {
             </li>
             <li>
               <strong>Scrabble Score Checker</strong> — Type any word to see its
-              Scrabble (TWL) and Words With Friends tile value, with a visual breakdown
+              Scrabble and Words With Friends tile value, with a visual breakdown
               of each letter&apos;s score.
             </li>
           </ul>
@@ -86,18 +86,7 @@ export default function AboutPage() {
 
           <h2 className="text-xl font-semibold mt-8 mb-3">The Dictionary</h2>
           <p>
-            WordForge&apos;s dictionary contains 359,039 unique English words sourced
-            from the public-domain{" "}
-            <a
-              href="https://github.com/dwyl/english-words"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              english-words
-            </a>{" "}
-            list. This includes Scrabble-valid words, common vocabulary, and proper
-            nouns. The dictionary is in the public domain.
+            WordForge uses <a href="https://github.com/dolph/dictionary/blob/master/enable1.txt">ENABLE</a> for practice and static word lists. Extended English uses dwyl/english-words and can include names and abbreviations. Neither list decides tournament eligibility. Scrabble, Words With Friends and Wordle belong to their respective owners. WordForge is independent.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Contact</h2>

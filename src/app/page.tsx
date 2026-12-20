@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: "Can I use WordForge for Scrabble and Words With Friends?",
-    a: "Yes. Every result shows both the standard Scrabble (TWL) tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because Words With Friends assigns different tile values (e.g., B is 4 in WWF vs 3 in Scrabble, H is 3 vs 4). For official tournament play, always verify words against your event's official word list.",
+    a: "Yes. Every result shows both the standard Scrabble tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because Words With Friends assigns different tile values (e.g., B is 4 in WWF vs 3 in Scrabble, H is 3 vs 4). For official tournament play, always verify words against your event's official word list.",
   },
   {
     q: "How do wildcards work in the unscrambler?",
@@ -62,11 +62,11 @@ const FAQS = [
   },
   {
     q: "How many words does the WordForge dictionary contain?",
-    a: "WordForge's dictionary contains 359,039 unique English words sourced from the public-domain english-words list. This includes Scrabble-valid words, common vocabulary, and proper nouns. The dictionary is loaded once (~2.3 MB gzipped) and cached for your entire session, so subsequent searches are instant.",
+    a: "The default ENABLE list has 172,823 entries. The rack solver also offers Extended English with 359,039 entries, including abbreviations and names.",
   },
   {
     q: "How does the Wordle Helper work?",
-    a: "Enter your guesses and tap each letter to cycle through Gray (absent), Green (correct position), and Yellow (wrong position). WordForge filters all 5-letter words in real-time to show only candidates that match your constraints. The \"Best Next Guesses\" section ranks words by how many letters they would eliminate, helping you solve Wordle in fewer tries.",
+    a: "Tap each letter to cycle through green, yellow, gray and unset. Suggestions use letter frequency within the remaining candidates. Switch to the full five-letter ENABLE list if a guess is missing.",
   },
   {
     q: "What are the best Wordle starting words?",
@@ -90,7 +90,7 @@ const FAQS = [
   },
   {
     q: "What are the Scrabble tile values?",
-    a: "Standard Scrabble (TWL) tile values are: A=1, B=3, C=3, D=2, E=1, F=4, G=2, H=4, I=1, J=8, K=5, L=1, M=3, N=1, O=1, P=3, Q=10, R=1, S=1, T=1, U=1, V=4, W=4, X=8, Y=4, Z=10. The highest-scoring single tiles are Q and Z (10 points each). Use the Scrabble Score Checker tool to see the total value of any word.",
+    a: "Standard Scrabble tile values are: A=1, B=3, C=3, D=2, E=1, F=4, G=2, H=4, I=1, J=8, K=5, L=1, M=3, N=1, O=1, P=3, Q=10, R=1, S=1, T=1, U=1, V=4, W=4, X=8, Y=4, Z=10. The highest-scoring single tiles are Q and Z (10 points each). Use the Scrabble Score Checker tool to see the total value of any word.",
   },
   {
     q: "Is using a word unscrambler cheating?",
@@ -102,11 +102,11 @@ const FAQS = [
   },
   {
     q: "How many 2-letter words are valid in Scrabble?",
-    a: "Try short plays such as AX, OX, QI and ZA. Eligibility varies by edition and region. Use the word list agreed on before play.",
+    a: "ENABLE includes 96 two-letter entries. Official Scrabble counts depend on the edition and region. Check the list used at your table.",
   },
   {
     q: "What are the highest-scoring Scrabble words?",
-    a: "The theoretical maximum in Scrabble is OXYPHENBUTAZONE for 1,778 points (achieved in a single game in 1982). Realistic high-scoring plays include MUZJIKS (29 pts), CAZIQUE (28 pts), QUIXOTRY (82 pts with bonuses), and BENZOXYCAMPHOR (1,742 pts). For everyday play, focus on bingo words (7-letter words using all your tiles) that include high-value letters like Q, Z, J, X, and K. WordForge sorts results by score so you can always spot the highest-value play from your rack.",
+    a: "CAZIQUE totals 27 before bonuses. A shorter word on premium squares can outscore it. Placement, crosswords and blanks determine the actual score.",
   },
   {
     q: "Can WordForge help me solve crossword puzzles?",
@@ -114,7 +114,7 @@ const FAQS = [
   },
   {
     q: "What dictionary does WordForge use? Is it the official Scrabble dictionary?",
-    a: "WordForge uses the public-domain english-words list (359,039 words) which is broader than the official Scrabble TWL (Tournament Word List). This means WordForge may include words not valid in tournament Scrabble, and may miss some TWL-only words. For casual play, online Scrabble, and Words With Friends, our dictionary is more than sufficient. For official tournament play, always verify against the TWL or CSW (Collins Scrabble Words) list published by your tournament organizer.",
+    a: "ENABLE is an independent game list. Check your game or tournament dictionary for a ruling.",
   },
   {
     q: "How do I find 5-letter words for Wordle?",
@@ -122,11 +122,11 @@ const FAQS = [
   },
   {
     q: "What is a bingo in Scrabble?",
-    a: "A bingo (also called a \"hook\") is when you use all 7 tiles in your rack in a single turn, earning a 50-point bonus on top of the word's regular score. Bingos are how top Scrabble players rack up 400+ point games. Common bingo stems (6-letter combinations that easily take a 7th letter for a bingo) include SATINE, SATIRE, TISANE, and RETAIN. Use WordForge to find every 7-letter word from your rack to spot bingos instantly.",
+    a: "A bingo earns 50 extra points for placing all seven tiles in one turn. A hook adds a letter to an existing word.",
   },
   {
     q: "Why does WordForge show different scores for Scrabble vs Words With Friends?",
-    a: "Words With Friends uses a different tile value distribution than Scrabble. Notable differences: B is 4 in WWF vs 3 in Scrabble, C is 4 vs 3, F is 4 vs 4 (same), G is 3 vs 2, H is 3 vs 4, K is 5 vs 5 (same), M is 4 vs 3, P is 4 vs 3, W is 4 vs 4 (same), Y is 4 vs 4 (same). WWF also awards 35 bonus points for using all tiles (vs Scrabble's 50). Toggle the WWF mode in the filters panel to see WWF-specific scores for every word.",
+    a: "Tile values differ. In Words With Friends, J scores 10, L, N and U score 2 each, V scores 5 and Y scores 3.",
   },
   {
     q: "How accurate is the WordForge solver?",
@@ -185,7 +185,7 @@ function Hero() {
         <div className="text-center mb-4 sm:mb-6">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-3 fade-up">
             <Sparkles className="h-3 w-3 text-primary" />
-            <span>359,039 entries · Free tools · No login</span>
+            <span>172,823 entries · Free tools · No login</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight fade-up" style={{ animationDelay: "60ms" }}>
             Word <span className="gradient-text">Unscrambler</span> &amp; Word Finder
@@ -255,7 +255,7 @@ function ToolSections() {
         id="scrabble"
         eyebrow="Tile Calculator"
         title="Scrabble Score Checker"
-        description="Type any word to see its Scrabble (TWL) and Words With Friends tile value, plus a visual breakdown of each letter's score."
+        description="Type any word to see its Scrabble and Words With Friends tile value, plus a visual breakdown of each letter's score."
       >
         <ScrabbleChecker />
       </ToolSection>
@@ -300,22 +300,22 @@ function FeaturesSection() {
     {
       icon: Trophy,
       title: "Dual Scoring",
-      desc: "Every word shows both Scrabble (TWL) and Words With Friends tile scores. Find the highest-value play instantly.",
+      desc: "Every word shows both Scrabble and Words With Friends tile scores. Find the highest-value play instantly.",
     },
     {
       icon: BookOpen,
-      title: "359,000+ Words",
-      desc: "A comprehensive dictionary covering Scrabble-valid words, common vocabulary, and proper nouns — all loaded once and cached.",
+      title: "172,823 Words",
+      desc: "ENABLE is a game vocabulary for practice. Check your edition for tournament eligibility.",
     },
     {
       icon: Shield,
       title: "Privacy First",
-      desc: "Your letters never leave your device. No invasive tracking, no fingerprinting, no data selling. Just a fast word tool.",
+      desc: "Rack searches run locally. Read our privacy policy for advertising details.",
     },
     {
       icon: Heart,
       title: "Truly Free",
-      desc: "No paywall, no premium tier, no signup. WordForge is built for word lovers and supported by light, non-intrusive ads.",
+      desc: "Online tools are free without signup. Printable packs are sold separately.",
     },
     {
       icon: Sparkles,
@@ -402,7 +402,7 @@ function BrowseWordsSection() {
       <div className="text-center mb-12">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Browse the Dictionary</h2>
         <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-          Explore 359,000+ English words by starting letter, ending suffix, or length. Useful for crossword clues, vocabulary building, and word games.
+          Explore 172,823 English words by starting letter, ending suffix, or length. Useful for crossword clues, vocabulary building, and word games.
         </p>
       </div>
       <div className="rounded-2xl border border-border bg-card/60 p-4 sm:p-6">
@@ -422,8 +422,8 @@ function BlogTeaser() {
     },
     {
       slug: "highest-scoring-scrabble-words",
-      title: "The 10 Highest-Scoring Scrabble Words You Should Know",
-      desc: "From OXYPHENBUTAZONE (1,778 points) to MUZJIKS (29 points), these are the words that win games. Memorize them and dominate your next match.",
+      title: "Ten high-scoring Scrabble words explained",
+      desc: "Check ten letter sums and try a two-way X on a premium square.",
       tag: "Scrabble",
     },
     {
@@ -540,7 +540,7 @@ function SiteFooter() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Browse</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/words" className="hover:text-foreground">Dictionary (11K words)</a></li>
+              <li><a href="/words" className="hover:text-foreground">Word definitions</a></li>
               <li><a href="/words-starting-with/a" className="hover:text-foreground">Words by Letter</a></li>
               <li><a href="/letter-words/5/a" className="hover:text-foreground">5-Letter Words</a></li>
               <li><a href="/words-ending-with/ing" className="hover:text-foreground">Words by Suffix</a></li>
@@ -573,7 +573,7 @@ function SiteFooter() {
             © {new Date().getFullYear()} WordForge. All rights reserved. As an Amazon Associate we earn from qualifying purchases.
           </p>
           <p className="text-xs text-muted-foreground">
-            Dictionary: 359,039 English words · Public domain
+            Dictionary: 172,823 English words · Public domain
           </p>
         </div>
       </div>

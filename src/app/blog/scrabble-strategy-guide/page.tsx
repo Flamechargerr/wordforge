@@ -173,7 +173,7 @@ export default function ScrabbleStrategyPost() {
             </p>
             <ul>
               <li><strong>Join NASPA</strong> (North American Scrabble Players Association) for official tournaments.</li>
-              <li><strong>Study the TWL</strong> (Tournament Word List) — the official word list for North American tournaments.</li>
+              <li><strong>Study the dictionary chosen by your tournament.</strong></li>
               <li><strong>Practice with a clock.</strong> Tournament Scrabble uses a 25-minute timer per player per game.</li>
               <li><strong>Play online</strong> at ISC (Internet Scrabble Club) or Woogles to face strong opponents.</li>
               <li><strong>Memorize the 2-letter words first</strong>, then 3-letter words, then high-probability 7-letter bingos.</li>
@@ -199,7 +199,7 @@ export default function ScrabbleStrategyPost() {
               <li><strong>Hoarding blanks.</strong> Blanks are worth 0 points but enable bingos. Use them.</li>
               <li><strong>Forgetting defense.</strong> A 30-point play that opens a Triple Word for your opponent is a net loss.</li>
               <li><strong>Not tracking tiles.</strong> Without tracking, you can&apos;t plan the endgame.</li>
-              <li><strong>Ignoring 2-letter words.</strong> The 107 valid 2-letter words unlock parallel plays worth 30-50+ points.</li>
+              <li><strong>Ignoring 2-letter words.</strong> Short words unlock parallel plays worth 30-50+ points.</li>
               <li><strong>Giving up on bingos.</strong> Even with a bad rack, a bingo is often possible. Always check.</li>
             </ul>
 

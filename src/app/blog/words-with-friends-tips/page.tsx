@@ -147,9 +147,7 @@ export default function WWFTipsPost() {
 
             <h2>Tip 9: Memorize 2-Letter Words</h2>
             <p>
-              WWF uses the same 107 valid 2-letter words as Scrabble TWL (with a few
-              exceptions like DA and DI which are valid in WWF but not Scrabble). Check
-              our{" "}
+              Check short plays in your game before using our{" "}
               <a href="/blog/two-letter-scrabble-words" className="text-primary hover:underline">complete 2-letter word list</a>{" "}
               and memorize them. 2-letter words enable parallel plays that can double
               your score.

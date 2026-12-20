@@ -18,7 +18,7 @@ const ROWS: CompetitorRow[] = [
   },
   {
     feature: "Dictionary size",
-    wordforge: "359,039 words",
+    wordforge: "172,823 words",
     wordunscrambler: "~150,000 words",
     wordtips: "~125,000 words",
     wordhippo: "~100,000 words",

@@ -7,15 +7,6 @@ export const metadata: Metadata = toolPageMetadata({
   description:
     "Free Wordle helper. Enter your guesses with green/yellow/gray colors and instantly see every possible 5-letter word that fits. Ranked best next guesses for maximum elimination. No signup.",
   canonical: "/wordle-helper",
-  keywords: [
-    "wordle helper",
-    "wordle solver",
-    "wordle hints",
-    "wordle finder",
-    "wordle answer",
-    "5 letter words",
-    "wordle cheat",
-  ],
 });
 
 const FAQS = [

@@ -19,7 +19,7 @@ export function SeoContentSection() {
           English word from a set of scrambled letters. Whether you&apos;re stuck on a
           Scrabble rack, trying to find the perfect play in Words With Friends, solving
           a Wordle puzzle, or working through an anagram clue in a crossword, our tool
-          returns instant results from a dictionary of over 359,000 words — all without
+          returns instant results from a dictionary of 172,823 words — all without
           a single page reload, signup, or paywall.
         </p>
         <p>
@@ -29,7 +29,7 @@ export function SeoContentSection() {
           <strong>?</strong> or <strong>*</strong> as wildcards to represent blank
           tiles, and apply filters like &quot;starts with&quot;, &quot;ends with&quot;,
           &quot;contains&quot;, and minimum word length to narrow down the matches.
-          Every word is displayed with both its official Scrabble (TWL) tile score and
+          Every word is displayed with both its official Scrabble tile score and
           its Words With Friends tile score, so you always know which word is worth the
           most points.
         </p>
@@ -113,7 +113,7 @@ export function SeoContentSection() {
           never used for advertising profiling. The dictionary is loaded once (about
           2.3 MB gzipped) and cached for your session — after the first load, the
           solver works even without an internet connection. There&apos;s no account to
-          create, no email to verify, and no premium tier to unlock. Just type your
+          create, no email to verify, and no payment needed to solve. Just type your
           letters and get instant results.
         </p>
 
