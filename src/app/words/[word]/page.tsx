@@ -271,7 +271,7 @@ export default async function WordDefinitionPage({
                   <Link key={a} href={`/words/${a}`} className="text-primary hover:underline uppercase">
                     {a}
                   </Link>
-                )).reduce((acc, el, i) => i === 0 ? [el] : [...acc, ", ", el], []) as React.ReactNode}</>
+                )).reduce<React.ReactNode[]>((acc, el, i) => i === 0 ? [el] : [...acc, ", ", el], [])}</>
               )}.
               The highest-scoring word from these letters is worth{" "}
               <strong>{maxScore} points</strong> in Scrabble.

@@ -1,4 +1,10 @@
-export const onRequest: PagesFunction = async (context) => {
+interface PagesContext {
+  request: Request;
+  env: { ASSETS: { fetch(url: URL): Promise<Response> } };
+  next(): Promise<Response>;
+}
+
+export const onRequest = async (context: PagesContext) => {
   const url = new URL(context.request.url);
   const host = context.request.headers.get("host");
 

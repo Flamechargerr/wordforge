@@ -9,7 +9,8 @@ import { Toggle } from "@/components/ui/toggle";
 import { toast } from "sonner";
 import { useDictionary } from "./use-dictionary";
 import { ResultsPanel } from "./results-panel";
-import { solve, type SolverResult } from "@/lib/wordforge/solver";
+import type { SolverResult } from "@/lib/wordforge/types";
+import { solve } from "@/lib/wordforge/solver";
 import type { SortMode } from "@/lib/wordforge/types";
 
 const EXAMPLES = ["trubcle", "lepmna", "rathc", "kocen", "swaer", "phrogrma"];
