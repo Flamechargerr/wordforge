@@ -16,7 +16,7 @@ export function getContentFooter() {
               <span className="font-extrabold text-sm">WordForge</span>
             </a>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              The fastest, cleanest word unscrambler on the internet. Built with
+              Word tools and printable games built with
               privacy and speed in mind.
             </p>
           </div>
@@ -43,6 +43,9 @@ export function getContentFooter() {
           <div>
             <h4 className="font-semibold text-sm mb-3">Resources</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/store/" className="hover:text-foreground">Print shop</a></li>
+              <li><a href="/word-search-generator/" className="hover:text-foreground">Word search maker</a></li>
+              <li><a href="/crossword-generator/" className="hover:text-foreground">Crossword maker</a></li>
               <li><a href="/#browse" className="hover:text-foreground">Browse Dictionary</a></li>
               <li><a href="/#faq" className="hover:text-foreground">FAQ</a></li>
               <li><a href="/blog/rack-workshop/" className="hover:text-foreground">Practice drills</a></li>

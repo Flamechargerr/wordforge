@@ -14,10 +14,20 @@ The client script, ownership tag and seller record are configured. Leave them in
 
 ## Handling a printable pack order
 
-Keep the PDF outside GitHub and the public site. Before accepting an order, open the four-page PDF, confirm the mailbox and UPI recipient, and tell the customer when delivery is possible. The five practice puzzles are free. The ₹299 PDF has three rounds of ten different clues and a separate answer page.
+Keep the paid files outside GitHub and the public site. Only the sample PDFs and first-page previews belong under public/samples. Before accepting an order, check the file, confirm the mailbox and UPI recipient and agree on a delivery time with the customer. Shop links open a draft in the customer's email app. A button tap does not submit an order or verify a payment.
 
-1. Verify a settled ₹299 credit in the receiving bank account using the transaction reference. Screenshots alone are insufficient. Check for previous fulfilment of the same reference. Never request a PIN, OTP or statement.
-2. Attach the PDF to a reply to the confirmed order address. Check that the attachment opens and contains all four pages before sending. Keep customer data out of GitHub.
+| Pack | Amount | Attachment | Contents |
+|---|---:|---|---|
+| Word searches | ₹149 | search.pdf | 100 grids and 100 keys |
+| Mini crosswords | ₹199 | cross.pdf | 100 grids and 100 keys |
+| Vocabulary lab | ₹99 | vocabulary.pdf | 20 sheets and 20 keys |
+| Game night anagrams | ₹299 | anagrams.pdf | Three rounds of ten and one answer page |
+| The full collection | ₹599 | collection.zip | Four PDFs, 444 pages total |
+
+The three new books reuse 160 words across activities. State this when helping customers compare products. Use the amount on the original confirmation for each order and reconcile it with the bank receipt. The QR on the practice page is specific to the ₹299 pack.
+
+1. Verify a settled credit for the confirmed amount in the receiving bank account using the transaction reference. Screenshots alone are insufficient. Check for previous fulfilment of the same reference. Never request a PIN, OTP or statement.
+2. Attach the matching PDF or collection ZIP to a reply to the confirmed order address. Check that the attachment opens and matches the expected page count before sending. Keep customer data out of GitHub.
 3. Record only information necessary for fulfilment, dispute handling and applicable recordkeeping. Resolve duplicate payments and delivery failures promptly. Resend a missing file without requesting another payment.
 
 ## Free growth experiments

@@ -1,3 +1,4 @@
+import { MakerLinks } from "@/components/printables/shop";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { Solver } from "@/components/word-tools/solver";
 import { WordFinder } from "@/components/word-tools/word-finder";
@@ -49,7 +50,7 @@ const FAQS = [
   },
   {
     q: "Is WordForge free? Do I need to sign up?",
-    a: "The online tools and five practice puzzles are free without an account. The printable pack is an optional purchase.",
+    a: "The online tools and five practice puzzles are free without an account. Printable packs are optional purchases. The two puzzle generators are free.",
   },
   {
     q: "Can I use WordForge for Scrabble and Words With Friends?",
@@ -150,6 +151,11 @@ export default function HomePage() {
             <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
           </a>
         </nav>
+        <section className="mx-auto max-w-4xl px-4 py-5">
+          <h2 className="text-2xl font-bold mb-3">Make a puzzle to print</h2>
+          <MakerLinks />
+          <a href="/store/" className="mt-4 inline-block font-semibold text-primary underline">Browse printable packs and free samples →</a>
+        </section>
         <AdSlot slot="after-tools" format="horizontal" />
         <FeaturesSection />
         <HowItWorks />

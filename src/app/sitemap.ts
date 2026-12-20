@@ -1,3 +1,4 @@
+import { catalog } from "@/lib/wordforge/catalog";
 import type { MetadataRoute } from "next";
 import {
   POPULAR_UNSCRAMBLE_WORDS,
@@ -30,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Tool pages
   const toolPages = [
+    "/store", "/word-search-generator", "/crossword-generator",
+    ...catalog.map(p => `/store/${p.slug}`),
     "/unscramble", "/word-finder", "/anagram-solver", "/wordle-helper",
     "/scrabble-score", "/practice", "/word-counter", "/jumble-solver", "/crossword-solver",
   ];

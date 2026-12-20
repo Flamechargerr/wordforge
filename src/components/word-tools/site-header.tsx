@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "/practice/", label: "Practice" },
   { href: "/words/", label: "Dictionary" },
   { href: "/blog/", label: "Guides" },
+  { href: "/store/", label: "Print shop" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -47,7 +48,7 @@ export function SiteHeader() {
             <a
               key={l.href}
               href={l.href}
-              className="px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-md transition-colors"
+              className="px-2 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-md transition-colors"
             >
               {l.label}
             </a>

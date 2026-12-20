@@ -1,0 +1,28 @@
+.sheet {
+  background: white;
+  color: #12362e;
+  border: 1px solid #cfdbd6;
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.maker button:enabled { cursor: pointer; }
+@media print {
+  body:has(.puzzle-page) > :not(.puzzle-page),
+  .puzzle-page .controls { display: none !important; }
+  body:has(.puzzle-page), .puzzle-page, .puzzle-page .maker,
+  .puzzle-page .blank, .puzzle-page .solution {
+    display: block !important;
+    background: white;
+    color: black;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    width: 100%;
+  }
+  .puzzle-page .sheet { padding: 6mm; border: none; }
+  .puzzle-page .sheet svg { height: 108mm; margin: 5mm auto; }
+  .puzzle-page .clues { display: block; columns: 2; column-gap: 7mm; }
+  .puzzle-page .clues p { font: 10pt/1.25 sans-serif; break-inside: avoid; margin: 0 0 2mm; }
+  .puzzle-page .clues h3 { break-after: avoid; }
+  .puzzle-page .solution { break-before: page; }
+}

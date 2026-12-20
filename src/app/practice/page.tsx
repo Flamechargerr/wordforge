@@ -41,6 +41,7 @@ export default function PracticePage() {
         <a className="underline" href="mailto:tripathy.anamay23@gmail.com?subject=WordForge%20pack%20order&amp;body=My%20UPI%20transaction%20reference%20is%3A%20">Email order reference</a>
         </details>
       </section>}
+    <a className="mt-6 inline-block font-semibold text-primary underline" href="/store/">More printable games and free puzzle makers →</a>
     </main>
   </>;
 }
