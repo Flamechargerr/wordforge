@@ -27,3 +27,9 @@ https://wordforge.in/*
 
 /sw.js
   Cache-Control: no-cache
+
+# Keep the standalone family activity local, including at the CDN edge.
+# Opt out of automatic script injection and disallow third-party connections.
+/adventures/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
