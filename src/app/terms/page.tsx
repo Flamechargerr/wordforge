@@ -32,7 +32,7 @@ export default function TermsPage() {
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Printable puzzle orders</h2>
-          <p>The print shop offers PDF packs and a ZIP collection at the one-time INR prices shown on each product page. Confirm availability and delivery time by email before payment. You may print copies for personal use or your own classroom. Please do not resell or publicly redistribute the files. Delivery is by email after manual confirmation of your UPI transaction. There is no physical shipment or subscription. Contact us with your reference for missing delivery, duplicate payments or refund requests. Statutory consumer rights apply.</p>
+          <p>The print shop offers PDF packs and a ZIP collection at the one-time INR prices shown on each product page. Confirm availability and delivery time by email before payment. You may print copies for personal use or your own classroom. Please do not resell or publicly redistribute the files. Delivery is by email after manual confirmation of your UPI transaction. There is no physical shipment or subscription. <a href="/contact/" className="underline">Contact us</a> with your reference for missing delivery, duplicate payments or refund requests. Statutory consumer rights apply.</p>
           <h2 className="text-xl font-semibold mt-8 mb-3">1. Use of the Service</h2>
           <p>
             WordForge provides free, browser-based tools for unscrambling words, finding
@@ -107,8 +107,7 @@ export default function TermsPage() {
           <p>
             The Service may display advertising provided by third parties (such as
             Google AdSense). We are not responsible for the content of third-party ads
-            or for any products or services advertised. Click on ads at your own
-            discretion.
+            or for any products or services advertised. Advertising is separate from our printable orders and optional tips.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">6. Third-Party Links</h2>

@@ -224,7 +224,7 @@ function GuessRow({
   };
 
   return (
-    <div className="flex items-start gap-2">
+    <div className="flex flex-wrap items-start gap-2">
       <div className="flex flex-col gap-1.5">
         {/* The 5 colored tiles — click to cycle color */}
         <div className="flex gap-1.5">
@@ -235,7 +235,7 @@ function GuessRow({
               onClick={() => cycleState(i)}
               className={`h-11 w-11 sm:h-12 sm:w-12 rounded-md border-2 font-bold text-xl uppercase flex items-center justify-center transition-all active:scale-95 ${colorFor(guess.states[i])}`}
               title={`Position ${i + 1}: click to cycle color (Green → Yellow → Gray → Unset)`}
-              aria-label={`Position ${i + 1} — ${guess.states[i]}`}
+              aria-label={`${guess.word[i]?.trim() || ""} Position ${i + 1} — ${guess.states[i]}`}
             >
               {guess.word[i] && guess.word[i] !== " " ? guess.word[i] : ""}
             </button>
@@ -250,7 +250,7 @@ function GuessRow({
               value={guess.word[i] === " " ? "" : guess.word[i]}
               onChange={(e) => setChar(i, e.target.value.slice(-1).toLowerCase().replace(/[^a-z]/g, ""))}
               maxLength={1}
-              className="h-10 w-11 sm:h-10 sm:w-12 rounded border border-border bg-background text-center text-xs font-medium outline-none focus:border-primary focus:ring-1 focus:ring-primary uppercase"
+              className="h-11 w-11 sm:h-11 sm:w-12 rounded border border-border bg-background text-center text-xs font-medium outline-none focus:border-primary focus:ring-1 focus:ring-primary uppercase"
               aria-label={`Letter ${i + 1}`}
               placeholder="·"
             />

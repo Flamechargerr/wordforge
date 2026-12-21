@@ -4,16 +4,16 @@ import { Solver } from "@/components/word-tools/solver";
 import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-page-layout";
 
 export const metadata: Metadata = toolPageMetadata({
-  title: "Word Unscrambler — Unscramble Letters into Words Free",
+  title: "Word Unscrambler – Find Words From Letters & Blanks",
   description:
-    "Free word unscrambler. Type scrambled letters and instantly find every valid English word for Scrabble, Words With Friends, and Wordle. Supports wildcards, filters, and 172,823 words. No signup.",
+    "Unscramble 2–12 letters with ? for a blank. Filter by prefix, ending or length and switch between Scrabble and Words With Friends tile scores for free.",
   canonical: "/unscramble",
 });
 
 const FAQS = [
   {
     q: "How do I unscramble words with this tool?",
-    a: "Type your scrambled letters into the search bar. WordForge instantly displays every valid English word that can be formed from those letters, sorted by length and Scrabble score. Use ? or * as wildcards for blank tiles, and apply filters like prefix, suffix, contains, or minimum length to narrow results.",
+    a: "Type your scrambled letters into the search bar. Results use the selected dictionary. Choose Length, Score or A–Z to change their order. Use ? or * as wildcards for blank tiles, and apply filters like prefix, suffix, contains, or minimum length to narrow results.",
   },
   {
     q: "What is the maximum number of letters I can unscramble?",
@@ -25,11 +25,11 @@ const FAQS = [
   },
   {
     q: "Does the unscrambler show Scrabble and Words With Friends scores?",
-    a: "Yes. Every result shows both the standard Scrabble tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because WWF uses different tile values (e.g., B is 4 in WWF vs 3 in Scrabble).",
+    a: "Yes. Tiles show the score for your selected game. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because WWF uses different tile values (e.g., B is 4 in WWF vs 3 in Scrabble).",
   },
   {
     q: "How fast is the word unscrambler?",
-    a: "The solver runs entirely in your browser using a sorted-key algorithm — no server round-trips. The dictionary is loaded once (~2.3 MB gzipped) and cached for your session.",
+    a: "The solver runs entirely in your browser using a sorted-key algorithm — no server round-trips. The dictionary loads into memory for reuse on this page.",
   },
 ];
 
@@ -38,63 +38,17 @@ export default function UnscramblePage() {
     <ToolPageLayout
       title="Word Unscrambler"
       eyebrow="Free Online Tool"
-      description="Type your scrambled letters and instantly find every valid English word you can make. Perfect for Scrabble, Words With Friends, Wordle, and anagram puzzles."
+      description="Enter 2–12 letters. Use ? or * for a blank tile. Filter by length or sort by score."
       canonical="/unscramble"
       faqs={FAQS}
       seoContent={
         <>
-          <h2>Free Word Unscrambler — Unscramble Letters Instantly</h2>
-          <p>
-            WordForge&apos;s word unscrambler is a free online tool that takes a set of
-            scrambled letters and finds every valid English word that can be formed
-            from them. Whether you&apos;re stuck on a Scrabble rack with seven awkward
-            tiles, trying to find the perfect play in Words With Friends, or working
-            through an anagram puzzle in a crossword, this solver returns instant
-            results from a dictionary of 172,823 words — all without a page
-            reload, signup, or paywall.
-          </p>
-          <p>
-            To use the unscrambler, simply type your letters into the search bar
-            above. Results appear in real-time as you type, grouped by word length so
-            you can spot the longest, highest-scoring plays at a glance. Use{" "}
-            <strong>?</strong> or <strong>*</strong> as wildcards to represent blank
-            tiles, and apply filters like &quot;starts with&quot;,
-            &quot;ends with&quot;, &quot;contains&quot;, and minimum word length to
-            narrow down the matches. Every word is displayed with both its official
-            Scrabble tile score and its Words With Friends tile score, so you
-            always know which word is worth the most points.
-          </p>
-
-          <h3>How the Word Unscrambler Algorithm Works</h3>
-          <p>
-            WordForge uses a sorted-key (signature) algorithm. Every word in our
-            172,823 word dictionary is pre-indexed by its letters sorted
-            alphabetically — so &quot;listen&quot;, &quot;silent&quot;, and
-            &quot;tinsel&quot; all share the signature &quot;eilnst&quot;. When you
-            type letters, we generate every possible subset of your input via bitmask
-            iteration, look up each subset&apos;s signature in O(1) time, and return
-            all matches. The whole solver runs in your browser.
-          </p>
-          <p>
-            Sorting the letters groups anagrams together. A blank can stand for many different letters, so searches with blanks take more work.
-          </p>
-
-          <h3>Using the Unscrambler for Scrabble</h3>
-          <p>
-            Scrabble players use this tool to find the highest-scoring word from
-            their rack of seven tiles. By sorting results by score, you can instantly
-            identify the play that earns the most points. Look for words that include
-            high-value letters like Q (10 pts), Z (10 pts), J (8 pts), X (8 pts), and
-            K (5 pts). If you can use all seven tiles in one turn, you earn a 50-point
-            bonus — known as a &quot;bingo&quot;.
-          </p>
-          <p>
-            The unscrambler is also useful for finding hook words — short words you
-            can extend by adding one letter to an existing word on the board. For
-            example, if &quot;WORD&quot; is already played, you can search for words
-            that start with &quot;word&quot; to find extensions like
-            &quot;wording&quot;, &quot;wordy&quot;, or &quot;wordsmith&quot;.
-          </p>
+          <h2>How to solve a rack with a blank</h2>
+          <p>Try <a href="/unscramble/#letters=stone" className="underline">STONE</a> first. For a five-letter clue about musical sounds, look for TONES. For a clue about short messages, the same letters give NOTES. A length filter narrows the list, then the clue decides between anagrams.</p>
+          <p>Now replace E with a blank and type <strong>STON?</strong>. Set the minimum to five and the prefix to ST. You can make STONE or STONY. A blank scores zero, so both words total four in Scrabble even though a printed Y usually scores four by itself.</p>
+          <h3>Adding to a word on the board</h3>
+          <p>If TONE is already on the board and you hold an S, include the board letters in the search. Filter by the prefix TONE to find TONES, or the ending TONE to find STONE. Check the crossing letters before choosing an end. The solver shows tile totals before board bonuses and crosswords.</p>
+          <p>For a clue that gives fixed positions, use the <a href="/crossword-solver/" className="underline">crossword solver</a>. A rack blank can move anywhere.</p>
 
           <h3>Using the Unscrambler for Words With Friends</h3>
           <p>
@@ -133,12 +87,7 @@ export default function UnscramblePage() {
 
           <h3>Privacy and Speed</h3>
           <p>
-            Unlike most word unscrambler websites, WordForge runs entirely in your
-            browser. Your letters are never transmitted to a server, never logged, and
-            never used for advertising profiling. The dictionary is loaded once (about
-            2.3 MB gzipped) and cached for your session — after the first load, the
-            solver works even without an internet connection. There&apos;s no account
-            to create, no email to verify, and no payment needed to solve.
+            The solver checks your letters in this browser. Opening a dictionary page requests its URL, which includes the word. Read our <a href="/privacy/" className="underline">privacy policy</a> for details.
           </p>
         </>
       }

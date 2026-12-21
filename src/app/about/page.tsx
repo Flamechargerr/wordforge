@@ -32,19 +32,9 @@ export default function AboutPage() {
 
           <h2 className="text-xl font-semibold mt-8 mb-3">How It Works</h2>
           <p>
-            WordForge uses a sorted-key (signature) algorithm. Every word in our
-            172,823 word dictionary is pre-indexed by its letters sorted alphabetically
-            — so &quot;listen&quot;, &quot;silent&quot;, and &quot;tinsel&quot; all share
-            the signature &quot;eilnst&quot;. When you type letters, we generate every
-            possible subset of your input via bitmask iteration, look up each
-            subset&apos;s signature in O(1) time, and return all matches. The whole
-            solver runs in your browser — no server request for each rack.
+            The rack solver starts with 172,823 entries from ENABLE. Sorting the letters of LISTEN and SILENT gives the same key, EILNST. We use those keys to look up matches in your browser. For a blank tile, we check which groups fit the available letters.
           </p>
-          <p>
-            The dictionary is loaded once (about 2.3 MB gzipped) and cached for your
-            entire session. After the first load, the solver works even without an
-            internet connection.
-          </p>
+          <p className="mt-3">For a short practice session, try the <a className="underline" href="/practice/">free daily scramble</a>. Three clues reset at midnight UTC. This browser remembers your progress without an account. The <a href="/store/" className="underline">print shop</a> offers free samples and optional paid packs delivered by email.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Tools for your next game</h2>
           <ul className="list-disc pl-6 space-y-2">
@@ -64,8 +54,7 @@ export default function AboutPage() {
             </li>
             <li>
               <strong>Wordle Helper</strong> — Enter your guesses with their color
-              states and we filter all valid 5-letter words live, plus rank the best
-              next guesses for maximum letter elimination.
+              states and we filter the selected five-letter list and rank suggestions by letter frequency.
             </li>
             <li>
               <strong>Scrabble Score Checker</strong> — Type any word to see its

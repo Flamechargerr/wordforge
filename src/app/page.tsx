@@ -1,4 +1,5 @@
 import { upiId, upiLink } from "@/lib/wordforge/upi";
+import { ToolRecommendation } from "@/components/printables/tool-recommendation";
 import { MakerLinks } from "@/components/printables/shop";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { Solver } from "@/components/word-tools/solver";
@@ -39,7 +40,7 @@ const TOOLS = [
 const FAQS = [
   {
     q: "How do I unscramble words?",
-    a: "Type your scrambled letters into the search bar at the top of this page. WordForge will instantly display every valid English word that can be formed from those letters, sorted by length and Scrabble score. You can use ? or * as wildcards for blank tiles, and apply filters like prefix, suffix, contains, or minimum length to narrow the results.",
+    a: "Type your scrambled letters into the search bar at the top of this page. Choose a word list and sort matching words by length, score or spelling. You can use ? or * as wildcards for blank tiles, and apply filters like prefix, suffix, contains, or minimum length to narrow the results.",
   },
   {
     q: "What is a word unscrambler?",
@@ -55,7 +56,7 @@ const FAQS = [
   },
   {
     q: "Can I use WordForge for Scrabble and Words With Friends?",
-    a: "Yes. Every result shows both the standard Scrabble tile score and the Words With Friends tile score. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because Words With Friends assigns different tile values (e.g., B is 4 in WWF vs 3 in Scrabble, H is 3 vs 4). For official tournament play, always verify words against your event's official word list.",
+    a: "Yes. Tiles show the score for your selected game. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because Words With Friends assigns different tile values (e.g., B is 4 in WWF vs 3 in Scrabble, H is 3 vs 4). For official tournament play, always verify words against your event's official word list.",
   },
   {
     q: "How do wildcards work in the unscrambler?",
@@ -161,17 +162,12 @@ export default function HomePage() {
             </div>
           </details>
         </div>
-        <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl px-4 py-4">
-          <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
-            <span><strong className="block text-xl">Daily word scramble</strong>Three clues. One score. Challenge a friend.</span>
-            <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
-          </a>
-        </nav>
         <section className="mx-auto max-w-4xl px-4 py-5">
           <h2 className="text-2xl font-bold mb-3">Make a puzzle to print</h2>
           <MakerLinks />
           <a href="/store/" className="mt-4 inline-block font-semibold text-primary underline">Browse printable packs and free samples →</a>
         </section>
+        <ToolRecommendation canonical="/" />
         <AdSlot slot="after-tools" format="horizontal" />
         <FeaturesSection />
         <HowItWorks />
@@ -199,19 +195,19 @@ function Hero() {
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-10 pb-4">
         <div className="text-center mb-4 sm:mb-6">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-3 fade-up">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-3">
             <Sparkles className="h-3 w-3 text-primary" />
             <span>172,823 entries · Free tools · No login</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight fade-up" style={{ animationDelay: "60ms" }}>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
             Word <span className="gradient-text">Unscrambler</span> &amp; Word Finder
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed fade-up" style={{ animationDelay: "120ms" }}>
-            Enter your rack below. Use ? for a blank or choose a tool for your puzzle.
+          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Enter 2–12 tiles. Use ? for a blank.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 mb-3 fade-up" style={{ animationDelay: "180ms" }}>
+        <div className="hidden sm:flex sm:flex-wrap justify-center gap-2 mb-3">
           {TOOLS.map((t) => (
             <a
               key={t.id}
@@ -230,16 +226,29 @@ function Hero() {
 
 function ToolSections() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24 pb-8">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 flex flex-col gap-12 sm:gap-20 pb-8">
       <ToolSection
         id="unscrambler"
         eyebrow="Rack solver"
         title="Word Unscrambler"
-        description="Type your scrambled letters and instantly see every valid word you can make. Use ? or * for wildcards. Filter by prefix, suffix, contains, or length."
+        description="Type your scrambled letters and see matching words from your chosen list. Use ? or * for wildcards. Filter by prefix, suffix, contains, or length."
       >
         <Solver autoFocus={false} />
       </ToolSection>
 
+      <div className="-mt-10 sm:-mt-14">
+        <details className="sm:hidden">
+          <summary className="min-h-11 cursor-pointer py-3 font-semibold">More word tools</summary>
+          <div className="grid grid-cols-2 gap-2">{TOOLS.slice(1).map(t =>
+            <a key={t.id} className="flex min-h-11 items-center justify-center rounded-xl border text-center text-sm" href={t.href ?? `#${t.id}`}>{t.label}</a>)}</div>
+        </details>
+        <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl py-2">
+          <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
+            <span><strong className="block text-xl">Daily word scramble</strong>Three clues a day. Share a score with friends.</span>
+            <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
+          </a>
+        </nav>
+      </div>
       <ToolSection
         id="word-finder"
         eyebrow="Pattern Search"
@@ -316,7 +325,7 @@ function FeaturesSection() {
     {
       icon: Trophy,
       title: "Dual Scoring",
-      desc: "Every word shows both Scrabble and Words With Friends tile scores. Find the highest-value play instantly.",
+      desc: "Switch between Scrabble and Words With Friends scores to compare base tile values.",
     },
     {
       icon: BookOpen,
@@ -462,7 +471,7 @@ function BlogTeaser() {
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Word Game Strategy</h2>
         <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
           Guides, tips, and reference articles to help you win at Scrabble, Words With Friends, Wordle, and more.{" "}
-          <a href="/blog" className="text-primary hover:underline">View all articles →</a>
+          <a href="/blog/" className="text-primary underline">View all articles →</a>
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -541,7 +550,7 @@ function SiteFooter() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Tools</h4>
+            <h2 className="font-semibold text-sm mb-3">Tools</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/unscramble" className="hover:text-foreground">Word Unscrambler</a></li>
               <li><a href="/word-finder" className="hover:text-foreground">Word Finder</a></li>
@@ -554,7 +563,7 @@ function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Browse</h4>
+            <h2 className="font-semibold text-sm mb-3">Browse</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/words" className="hover:text-foreground">Word definitions</a></li>
               <li><a href="/words-starting-with/a" className="hover:text-foreground">Words by Letter</a></li>
@@ -565,14 +574,14 @@ function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Shop</h4>
+            <h2 className="font-semibold text-sm mb-3">Shop</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/best-scrabble-sets" className="hover:text-foreground">Best Scrabble Sets</a></li>
-              <li><a href="/best-scrabble-sets" className="hover:text-foreground">Word Game Gear</a></li>
+              <li><a href="/store/" className="hover:text-foreground">Printable puzzle shop</a></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Company</h4>
+            <h2 className="font-semibold text-sm mb-3">Company</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-foreground">About Us</a></li>
               <li><a href="/contact" className="hover:text-foreground">Contact &amp; sponsorships</a></li>

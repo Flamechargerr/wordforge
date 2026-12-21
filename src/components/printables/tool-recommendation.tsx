@@ -2,6 +2,10 @@ import { catalog } from "@/lib/wordforge/catalog";
 import { Sample } from "./shop";
 
 const recommendations = new Map([
+  ["", {
+    slug: "anagrams",
+    copy: "Host a game away from the screen. Print three rounds of ten clues and keep the separate answer key for the host.",
+  }],
   ["/unscramble", {
     slug: "anagrams",
     copy: "Try a round on paper before checking the answers. Each scramble comes with a clue.",
@@ -39,7 +43,7 @@ export function ToolRecommendation({ canonical }: { canonical: string }) {
             {product.mark}
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Optional printable pack</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Optional paid printable</p>
             <h2 id="printable-title" className="text-lg font-bold tracking-tight">{product.title}</h2>
             <p className="text-sm">{product.count} · {product.format}</p>
           </div>

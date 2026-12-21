@@ -31,8 +31,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-2 group" aria-label="WordForge home">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
+        <a href="/" className="flex min-h-11 items-center gap-2 group">
+          <div aria-hidden="true" className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
             W
           </div>
           <span className="font-extrabold text-base tracking-tight">WordForge</span>
@@ -51,14 +51,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle dark mode">
+          <Button variant="ghost" size="icon" className="size-11" onClick={toggleTheme} aria-label="Toggle dark mode">
             {/* Both icons always rendered — CSS picks which to show. No hydration mismatch. */}
             <Sun className="h-4 w-4 block dark:hidden" aria-hidden="true" />
             <Moon className="h-4 w-4 hidden dark:block" aria-hidden="true" />
           </Button>
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="size-11 xl:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -70,7 +70,7 @@ export function SiteHeader() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
+                    className="flex min-h-11 items-center px-3 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
                   >
                     {l.label}
                   </a>

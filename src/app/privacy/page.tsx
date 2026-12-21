@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-muted-foreground mb-8">
-          Last updated: {new Date().getFullYear()}
+          Last updated 21 December 2026
         </p>
 
         <div className="prose prose-slate dark:prose-invert max-w-none">
@@ -40,20 +40,22 @@ export default function PrivacyPage() {
           <p>
             <strong>Page requests.</strong> Hosting and advertising providers may receive your IP address, requested URL, referring page, browser and device information. Opening a dictionary page reveals the word in its URL.
           </p>
-          <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use order references to match a payment and deliver the PDF. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
+          <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use order references to match a payment and deliver the PDF or ZIP. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">
             Cookies and Local Storage
           </h2>
           <p>
-            WordForge uses a small amount of browser storage to remember your
-            preferences:
+            We use browser storage for preferences, game progress and cached files.
           </p>
           <ul className="list-disc pl-6 space-y-1">
             <li>
               <strong>Theme preference</strong> — Stored in <code>localStorage</code>{" "}
               under the key <code>wf-theme</code>. Remembers whether you prefer light
               or dark mode.
+            </li>
+            <li>
+              <strong>Daily word scramble</strong> — This browser saves puzzle dates, progress, solved or revealed results and daily completion credit in localStorage (wf-daily:v1). We calculate scores and streaks from those records. We don’t store your typed guesses or send results to a WordForge server. Other tabs and people using this browser profile can see saved progress. It stays here until cleared or removed by the browser. To erase it, open <a className="underline" href="/practice/">Practice</a>, expand “Score history &amp; saved data” and confirm “Clear game history”. If storage is blocked or full, new progress may disappear on refresh.
             </li>
             <li>
               <strong>Dictionary cache</strong> — The 172,823-word dictionary is cached
@@ -74,7 +76,7 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              <strong>Google AdSense</strong> — We load Google&apos;s advertising script.
+              <strong>Google AdSense</strong> — We load Google&apos;s advertising script during site review. Google Analytics is not enabled.
               Google may receive your IP address, page URL and browser information
               even when no ad appears. Google and its partners may use cookies or
               device identifiers for advertising, measurement and fraud prevention.

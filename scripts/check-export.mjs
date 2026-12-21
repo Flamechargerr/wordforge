@@ -32,6 +32,12 @@ for (const file of readdirSync("out", { recursive: true })) {
   check(title && !titles.has(title), "missing or repeated title");
   titles.add(title);
   check(html.includes('<meta name="description" content="'), "description");
+  check(html.includes(`<meta property="og:url" content="${origin + path}"`), "social URL");
+  for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+    const src = html.match(new RegExp('<meta ' + tag + ' content="([^"]+)"'))?.[1];
+    check(src?.startsWith(origin + "/") && existsSync("out" + src.slice(origin.length)), "social artwork " + tag);
+  }
+  check(!/ (?:src|href)="http:\/\//.test(html), "insecure resource");
   check(!html.includes("AggregateRating") && !html.includes("data-ad-slot="), "rating or manual ad");
   if (path === "/adventures/") {
     check(!/adsbygoogle|googlesyndication|google-analytics|googletagmanager/.test(html), "child page tracker");

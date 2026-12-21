@@ -1,89 +1,283 @@
 "use client";
 
-import { useSyncExternalStore, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  dateLabel,
+  round,
+  score,
+  stage,
+  start,
+  stats,
+  untilMidnight,
+  type Rounds,
+} from "@/lib/wordforge/daily";
+import { useDaily } from "./use-daily";
 
-// Different cycle lengths vary the combinations without a server or stored profile.
-const levels = [
-  ["KITE|Flies on a string","DRUM|Hit it to keep the beat","MOON|Earth’s natural satellite","FORK|Has prongs for eating","BELL|Rings at the end of class","WOLF|Wild cousin of a dog","MINT|Herb used in toothpaste","RAIN|Falls from clouds in drops","SOCK|Goes between foot and shoe","BOOK|A story between covers","FISH|Swims with fins","LION|Big cat with a mane","BOAT|Small vessel on water","WIND|Moving air","CAKE|Birthday dessert","SAND|Tiny grains on a beach","LEAF|Grows on a branch"],
-  ["TIGER|Striped big cat","CLOUD|May bring rain","BRUSH|Tool for painting","LIGHT|What a lamp gives off","APPLE|Fruit with a core","STONE|Small piece of rock","PIANO|Instrument with black and white keys","CLOCK|Tells the time","RIVER|Flows toward a sea or lake","HONEY|Sweet food made by bees","TRAIN|Runs on rails","SPOON|Use it for soup","WHEEL|A bicycle has two","CHAIR|Seat with a back","SHEEP|Farm animal with wool","PEACH|Fuzzy fruit with a stone","STORM|Wild weather","GRAPE|Fruit that becomes a raisin","FLAME|Bright part of a fire"],
-  ["LANTERN|Portable light with a handle","PLANET|A world orbiting a star","WINDOW|Glass opening in a wall","GUITAR|Six-string instrument","BASKET|Woven container","ORANGE|Fruit and color","PENCIL|Writes with graphite","GARDEN|A place to grow flowers","MAGNET|Attracts iron","CASTLE|Fortified home with towers","PILLOW|Rest your head on it","CANDLE|Wax with a wick","TUNNEL|Passage through a hill","BRIDGE|Crosses a gap","NEEDLE|Sewing tool with an eye","BUTTON|Fastens a shirt","FOREST|A large area of trees","ROCKET|Carries a satellite into space","CAMERA|Takes photographs","KETTLE|Boils water for tea","SPIDER|Eight-legged web maker","PARROT|Bird that can mimic speech","HELMET|Protects a cyclist’s head"],
-];
-
-function round(day: number) {
-  return levels.map(level => {
-    const [answer, clue] = level[day % level.length].split("|");
-    const rack = [...answer];
-    let seed = day;
-    for (let i = rack.length - 1; i > 0; i--) {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      const j = seed % (i + 1);
-      [rack[i], rack[j]] = [rack[j], rack[i]];
-    }
-    if (rack.join("") === answer) rack.push(rack.shift()!);
-    return { answer, clue, letters: rack.join(" ") };
-  });
+function Countdown() {
+  const time = () => {
+    const seconds = Math.ceil(untilMidnight(Date.now()) / 1000);
+    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+  };
+  const [label, setLabel] = useState(time);
+  useEffect(() => {
+    const timer = setInterval(() => setLabel(time()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span className="tabular-nums">{label}</span>;
 }
 
-function subscribe(refresh: () => void) {
-  window.addEventListener("hashchange", refresh);
-  return () => window.removeEventListener("hashchange", refresh);
+function Activity({ rounds, today }: { rounds: Rounds; today: number }) {
+  const days = Array.from({ length: 7 }, (_, i) => today - 6 + i);
+  return (
+    <section className="border-t pt-3 text-sm">
+      <h3 className="font-semibold">Last seven days · daily scores</h3>
+      <ol className="my-2 grid grid-cols-7 gap-1 text-center">
+        {days.map((day) => {
+          const p = rounds[day];
+          const result = p?.credited ? score(p) + "/3" : "—";
+          return (
+            <li
+              key={day}
+              className={p?.credited ? "rounded-lg bg-primary/10 text-primary" : "text-muted-foreground"}
+            >
+              <time dateTime={dateLabel(day)} className="block text-xs py-1">
+                {day === today
+                  ? "Today"
+                  : new Date(dateLabel(day)).toLocaleDateString("en", { weekday: "short", timeZone: "UTC" })}
+              </time>
+              <strong>{result}</strong>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-muted-foreground">
+        Next round in <Countdown /> · midnight UTC
+      </p>
+    </section>
+  );
 }
 
-function currentRound() {
-  const today = Math.floor(Date.now() / 86400000);
-  const number = Number(location.hash.match(/^#day-(\d{5})$/)?.[1]);
-  return number > 0 && number <= today ? number : today;
+const primary = "min-h-11 rounded-lg px-4 font-semibold bg-primary text-primary-foreground";
+function Play({
+  day,
+  rounds,
+  move,
+}: {
+  day: number;
+  rounds: Rounds;
+  move: (action: boolean | "next" | "retry") => void;
+}) {
+  const p = rounds[day] ?? start;
+  const { index, results } = p;
+  const puzzle = round(day)[index];
+  const answered = results.length > index;
+  const [wrong, setWrong] = useState(false);
+  const [share, setShare] = useState("");
+  const focus = useRef(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const step = stage(p);
+  useEffect(() => {
+    if (focus.current)
+      panel.current?.querySelector<HTMLElement>("input, button")?.focus({ preventScroll: true });
+    focus.current = false;
+  }, [step]);
+  function act(action: boolean | "next") {
+    focus.current = true;
+    setWrong(false);
+    setShare("");
+    move(action);
+  }
+  const url = "https://wordforge.in/practice/#day-" + String(day).padStart(5, "0");
+  const text =
+    results.length === 3
+      ? `I solved ${score(p)}/3 in WordForge’s daily scramble ${results.map((ok) => (ok ? "🟩" : "⬜")).join("")}. Try the same round! ${url}`
+      : `Can you solve these three scrambled words? ${url}`;
+
+  return (
+    <div ref={panel}>
+      <div className="my-3 flex gap-1.5" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className={
+              "h-1.5 flex-1 rounded-full " +
+              (results[i] ? "bg-primary" : results[i] === false ? "bg-amber-500" : "bg-muted")
+            }
+          />
+        ))}
+      </div>
+      {puzzle ? (
+        <section className="space-y-3">
+          <h3 className="text-sm font-semibold">
+            Word {index + 1} of 3 · {score(p)} solved
+          </h3>
+          <p className="flex justify-center gap-1" role="group" aria-label={puzzle.letters}>
+            {puzzle.letters.split(" ").map((l, i) => (
+              <span
+                key={i}
+                className="grid h-12 max-w-12 flex-1 place-items-center rounded-lg border-b-2 border-amber-400 bg-amber-100 font-mono text-2xl font-bold text-amber-950 sm:text-3xl"
+              >
+                {l}
+              </span>
+            ))}
+          </p>
+          <p id="clue" className="text-center font-medium">
+            {puzzle.clue}
+          </p>
+          {!answered && (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                const guess = String(new FormData(event.currentTarget).get("guess")).trim().toUpperCase();
+                if (guess === puzzle.answer) act(true);
+                else {
+                  move("retry");
+                  setWrong(true);
+                }
+              }}
+            >
+              <input
+                className="mb-2 min-h-12 w-full rounded-lg border bg-background px-3"
+                name="guess"
+                aria-label="Your answer"
+                placeholder="Your answer"
+                aria-describedby="clue feedback"
+                autoComplete="off"
+                spellCheck={false}
+                required
+                maxLength={20}
+              />
+              <div className="flex gap-2">
+                <button className={primary + " flex-1"}>Check</button>
+                <button
+                  className="min-h-11 px-2 text-sm font-medium underline"
+                  type="button"
+                  onClick={() => act(false)}
+                >
+                  Show solution
+                </button>
+              </div>
+            </form>
+          )}
+          <p id="feedback" role="status" className="text-center font-semibold">
+            {answered
+              ? (results[index] ? "Correct! " : "Answer revealed · ") + puzzle.answer
+              : wrong
+                ? "Try again. Use each letter once to match the clue."
+                : ""}
+          </p>
+          {answered && (
+            <button className={primary + " w-full"} onClick={() => act("next")}>
+              {index === 2 ? "See score" : "Next word"}
+            </button>
+          )}
+        </section>
+      ) : (
+        <div role="status" className="py-6 text-center">
+          <h3 className="text-2xl font-bold">Round complete</h3>
+          <p className="my-2 text-lg">You solved {score(p)} of 3 without a reveal.</p>
+          <p className="text-sm">
+            {results.map((ok, i) => i + 1 + (ok ? " ✓ Solved" : " · Revealed")).join("  /  ")}
+          </p>
+        </div>
+      )}
+      <button
+        className="min-h-11 text-sm font-semibold text-primary underline"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            setShare("Copied!");
+          } catch {
+            setShare(text);
+          }
+        }}
+      >
+        {results.length === 3 ? "Copy score and challenge link" : "Copy link to challenge a friend"}
+      </button>
+      <p className="break-words text-sm" role="status">
+        {share && (share === "Copied!" ? share : "Copy manually · " + share)}
+      </p>
+    </div>
+  );
 }
 
 export function Daily() {
-  const day = useSyncExternalStore(subscribe, currentRound, () => 0);
-  return day ? <Game key={day} day={day} /> : <p className="min-h-80">Enable JavaScript for the daily game or try the five printable puzzles below.</p>;
-}
-
-function Game({day}: {day: number}) {
-  const [index, setIndex] = useState(0);
-  const [results, setResults] = useState<boolean[]>([]);
-  const [message, setMessage] = useState("");
-  const [share, setShare] = useState("");
-  const puzzles = round(day);
-  const puzzle = puzzles[index];
-  const finished = index === puzzles.length;
-  const score = results.filter(Boolean).length;
-  const url = "https://wordforge.in/practice/#day-" + day;
-  const text = finished
-    ? `I solved ${score}/3 in WordForge’s daily scramble ${results.map(ok => ok ? "🟩" : "⬜").join("")}. Try the same round! ${url}`
-    : `Can you solve these three scrambled words? ${url}`;
-  const button = "min-h-11 rounded-lg px-4 font-semibold bg-primary text-primary-foreground";
-  function mark(correct: boolean) {
-    setResults([...results, correct]);
-    setMessage(correct ? "Correct!" : "Answer revealed.");
-  }
-  return <div className="mt-3 space-y-4">
-    <p className="text-sm text-muted-foreground">{new Date(day * 86400000).toISOString().slice(0,10)} · New round at midnight UTC</p>
-    {finished ? <p role="status" className="text-xl font-bold">You solved {score} of 3 without revealing the answer.</p> :
-      <section key={index} className="space-y-3">
-        <h3 className="font-semibold">Word {index+1} of 3</h3>
-        <p className="font-mono text-xl font-bold text-primary">{puzzle.letters}</p>
-        <p>{puzzle.clue}</p>
-        {results.length === index ? <form onSubmit={event => {
-          event.preventDefault();
-          const guess = String(new FormData(event.currentTarget).get("guess")).trim().toUpperCase();
-          if (guess === puzzle.answer) mark(true);
-          else setMessage("Try again. Use each letter once to match the clue.");
-        }}>
-          <input className="mb-3 min-h-11 w-full rounded-lg border bg-background px-3" name="guess" aria-label="Your answer" autoComplete="off" required maxLength={20}/>
-          <button className={button}>Check</button>
-          <button className="min-h-11 px-3 underline" type="button" onClick={()=>mark(false)}>Show solution</button>
-        </form> : <>
-          <strong className="block">{puzzle.answer}</strong>
-          <button className={button} onClick={()=>{setIndex(index+1);setMessage("");setShare("")}}>{index===2?"See score":"Next word"}</button>
-        </>}
-        <p role="status">{message}</p>
-      </section>}
-    <button className="min-h-11 font-semibold text-primary underline" onClick={async()=>{
-      try {await navigator.clipboard.writeText(text); setShare("Copied!")}
-      catch {setShare(text)}
-    }}>{finished ? "Copy score and challenge link" : "Copy link to challenge a friend"}</button>
-    <p className="break-words" role="status">{share}</p>
-  </div>;
+  const { view, dispatch } = useDaily();
+  if (!view)
+    return (
+      <div className="min-h-[35.5rem]">
+        <p className="text-muted-foreground">Daily challenge · Three words</p>
+        <noscript>Enable JavaScript to play or try the five free printable puzzles below.</noscript>
+      </div>
+    );
+  const { day, today, rounds, warning } = view;
+  const { current, longest, total } = stats(rounds, today);
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <h2 className="font-bold">{day === today ? "Today’s round" : "Past challenge"}</h2>
+        <time className="text-sm text-muted-foreground">{dateLabel(day)}</time>
+      </div>
+      {day !== today && (
+        <>
+          <p className="text-sm">Past rounds don’t add to daily totals or streaks.</p>
+          <a className="inline-flex min-h-11 items-center font-semibold text-primary underline" href="#main-content">
+            Return to today’s puzzle
+          </a>
+        </>
+      )}
+      <dl className="my-3 grid grid-cols-3 divide-x rounded-xl bg-muted py-2 text-center">
+        {Object.entries({ Streak: current, Longest: longest, Completed: total }).map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-xs">{label}</dt>
+            <dd className="text-xl font-bold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {warning && (
+        <p role="alert" className="text-sm">
+          {warning}
+        </p>
+      )}
+      <Play
+        key={day + "-" + view.reset}
+        day={day}
+        rounds={rounds}
+        move={(action) => dispatch.current({ view, action })}
+      />
+      <Activity today={today} rounds={rounds} />
+      <details className="text-sm">
+        <summary className="min-h-11 cursor-pointer py-3 font-medium">Score history &amp; saved data</summary>
+        <p>Finish all three words on the day to count it, even at 0/3. Scores stay in this browser.</p>
+        <ul className="max-h-48 overflow-auto">
+          {Object.keys(rounds)
+            .map(Number)
+            .reverse()
+            .map(
+              (d) =>
+                rounds[d].results.length === 3 && (
+                  <li key={d}>
+                    {dateLabel(d)} · {score(rounds[d])}/3 {rounds[d].credited ? "" : "· Past challenge"}
+                  </li>
+                ),
+            )}
+        </ul>
+        <button
+          className="min-h-11 underline"
+          onClick={() => {
+            if (
+              window.confirm(
+                "Clear all daily and past challenge progress, scores and streaks in this browser? This cannot be undone.",
+              )
+            )
+              dispatch.current("clear");
+          }}
+        >
+          Clear game history
+        </button>
+      </details>
+    </>
+  );
 }

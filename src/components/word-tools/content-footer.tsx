@@ -21,7 +21,7 @@ export function getContentFooter() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Tools</h4>
+            <h2 className="font-semibold text-sm mb-3">Tools</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/#unscrambler" className="hover:text-foreground">Word Unscrambler</a></li>
               <li><a href="/#word-finder" className="hover:text-foreground">Word Finder</a></li>
@@ -31,7 +31,7 @@ export function getContentFooter() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Company</h4>
+            <h2 className="font-semibold text-sm mb-3">Company</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-foreground">About Us</a></li>
               <li><a href="/contact" className="hover:text-foreground">Contact &amp; sponsorships</a></li>
@@ -41,8 +41,9 @@ export function getContentFooter() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm mb-3">Resources</h4>
+            <h2 className="font-semibold text-sm mb-3">Resources</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><a href="/practice/" className="hover:text-foreground">Daily scramble</a></li>
               <li><a href="/store/" className="hover:text-foreground">Print shop</a></li>
               <li><a href="/word-search-generator/" className="hover:text-foreground">Word search maker</a></li>
               <li><a href="/crossword-generator/" className="hover:text-foreground">Crossword maker</a></li>

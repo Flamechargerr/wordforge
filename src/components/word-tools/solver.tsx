@@ -20,7 +20,7 @@ interface SolverProps {
   autoFocus?: boolean;
 }
 
-const EXAMPLES = ["listen", "triangle", "silent", "cinema", "aster", "dormitory"];
+const EXAMPLES = ["listen", "triangle", "cinema", "aster"];
 
 export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
   const [extended, setExtended] = useState(false);
@@ -145,9 +145,13 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
   }
 
   return (
-    <div className="space-y-5">
-      <label className="text-sm">Word list{" "}
-        <select className="block w-full max-w-full rounded border bg-background p-2" value={extended ? "all" : "games"} onChange={e => setExtended(e.target.value === "all")}>
+    <div className="space-y-4 [&_button:not([role=switch])]:min-h-11 [&_button:not([role=switch])]:min-w-11">
+      <label className="block text-sm">
+        Word list
+        <span role="status" className="ml-2 text-xs text-muted-foreground">
+          {loading ? "Loading dictionary…" : ""}
+        </span>
+        <select className="block min-h-11 w-full max-w-full rounded border bg-background p-2" value={extended ? "all" : "games"} onChange={e => setExtended(e.target.value === "all")}>
           <option value="games">Word games · ENABLE</option>
           <option value="all">Extended English · includes names and abbreviations</option>
         </select>
@@ -180,7 +184,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 inputRef.current?.focus({ preventScroll: true });
               }}
               aria-label="Clear input"
-              className="h-9 w-9"
+              className="h-11 w-11"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -193,7 +197,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
             disabled={!input}
             aria-label="Shuffle letters"
             title="Shuffle letters"
-            className="h-9 w-9"
+            className="h-11 w-11"
           >
             <Shuffle className="h-4 w-4" />
           </Button>
@@ -205,80 +209,63 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
         )}
       </div>
 
-      {/* Loading bar */}
-      {loading && (
-        <div className="space-y-2">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full w-full animate-pulse bg-primary motion-reduce:animate-none ease-out"
-              role="progressbar" aria-label="Loading dictionary"
-            />
-          </div>
-          <p className="text-xs text-muted-foreground text-center">
-            Loading 172,823 word dictionary…
-          </p>
+      {/* Keep controls in place while the selected dictionary loads. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs text-muted-foreground mr-1">Try:</span>
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex}
+              type="button"
+              onClick={() => {
+                setInput(ex);
+                inputRef.current?.focus({ preventScroll: true });
+              }}
+              className="rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground hover:border-primary hover:bg-accent transition-colors"
+            >
+              {ex}
+            </button>
+          ))}
         </div>
-      )}
-
-      {/* Examples & sort */}
-      {!loading && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-muted-foreground mr-1">Try:</span>
-            {EXAMPLES.map((ex) => (
-              <button
-                key={ex}
-                type="button"
-                onClick={() => {
-                  setInput(ex);
-                  inputRef.current?.focus({ preventScroll: true });
-                }}
-                className="rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground hover:border-primary hover:bg-accent transition-colors"
-              >
-                {ex}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-1">
-            <Toggle
-              pressed={sortMode === "length"}
-              onPressedChange={() => setSortMode("length")}
-              size="sm"
-              aria-label="Sort by length"
-            >
-              Length
-            </Toggle>
-            <Toggle
-              pressed={sortMode === "score"}
-              onPressedChange={() => setSortMode("score")}
-              size="sm"
-              aria-label="Sort by score"
-            >
-              Score
-            </Toggle>
-            <Toggle
-              pressed={sortMode === "alpha"}
-              onPressedChange={() => setSortMode("alpha")}
-              size="sm"
-              aria-label="Sort alphabetically"
-            >
-              A–Z
-            </Toggle>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowFilters((s) => !s)}
-              className="ml-1"
-            >
-              <Settings2 className="h-4 w-4 mr-1" />
-              Filters
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center gap-1 [&_button]:px-2">
+          <Toggle
+            pressed={sortMode === "length"}
+            onPressedChange={() => setSortMode("length")}
+            size="sm"
+            aria-label="Sort by length"
+          >
+            Length
+          </Toggle>
+          <Toggle
+            pressed={sortMode === "score"}
+            onPressedChange={() => setSortMode("score")}
+            size="sm"
+            aria-label="Sort by score"
+          >
+            Score
+          </Toggle>
+          <Toggle
+            pressed={sortMode === "alpha"}
+            onPressedChange={() => setSortMode("alpha")}
+            size="sm"
+            aria-label="Sort alphabetically"
+          >
+            A–Z
+          </Toggle>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowFilters((s) => !s)}
+            aria-expanded={showFilters}
+          >
+            <Settings2 className="h-4 w-4 mr-1" />
+            Filters
+          </Button>
         </div>
-      )}
+      </div>
 
       {/* Filters panel */}
-      {showFilters && !loading && (
+      {showFilters && (
         <div className="fade-up rounded-xl border border-border bg-card p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1.5">
@@ -290,7 +277,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 value={prefix}
                 onChange={(e) => setPrefix(e.target.value.toLowerCase().replace(/[^a-z]/g, ""))}
                 placeholder="e.g. re"
-                className="h-9"
+                className="h-11"
                 maxLength={6}
               />
             </div>
@@ -303,7 +290,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 value={contains}
                 onChange={(e) => setContains(e.target.value.toLowerCase().replace(/[^a-z]/g, ""))}
                 placeholder="e.g. ar"
-                className="h-9"
+                className="h-11"
                 maxLength={6}
               />
             </div>
@@ -316,7 +303,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 value={suffix}
                 onChange={(e) => setSuffix(e.target.value.toLowerCase().replace(/[^a-z]/g, ""))}
                 placeholder="e.g. ing"
-                className="h-9"
+                className="h-11"
                 maxLength={6}
               />
             </div>
@@ -327,12 +314,12 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 Min letters: <span className="text-foreground font-bold">{minLength}</span>
               </Label>
               <input
-                type="range"
+                type="range" aria-label="Minimum letters"
                 min={2}
                 max={Math.max(2, validLetters)}
                 value={minLength}
                 onChange={(e) => setMinLength(Number(e.target.value))}
-                className="w-40 accent-primary"
+                className="h-11 w-40 accent-primary"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -341,7 +328,7 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
                 checked={gameMode === "wwf"}
                 onCheckedChange={(c) => setGameMode(c ? "wwf" : "scrabble")}
               />
-              <Label htmlFor="wwf-mode" className="text-sm cursor-pointer">
+              <Label htmlFor="wwf-mode" className="min-h-11 text-sm cursor-pointer">
                 WWF scoring
               </Label>
             </div>

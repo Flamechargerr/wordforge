@@ -36,8 +36,7 @@ export default function ContactPage() {
               className="text-primary hover:underline"
             >
               tripathy.anamay23@gmail.com
-            </a>{" "}
-            and we&apos;ll respond within 2–3 business days.
+            </a>. For a missing download or duplicate payment, reply to your original order email so we can match the payment reference.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">Common Questions</h2>
@@ -64,7 +63,7 @@ export default function ContactPage() {
           <h2 className="text-xl font-semibold mt-8 mb-3">Feature Requests</h2>
           <p>
             We&apos;re constantly improving WordForge. If you have an idea for a new
-            feature — like a crossword solver, a different dictionary (CSW, SOWPODS),
+            feature — like a different dictionary (CSW, SOWPODS),
             multi-language support, or anything else — let us know. We prioritize
             features based on user demand.
           </p>

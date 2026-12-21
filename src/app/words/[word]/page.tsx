@@ -16,6 +16,23 @@ import {
 import { calculateScrabbleScore, calculateWWFScore } from "@/lib/wordforge/scrabble";
 import { POPULAR_UNSCRAMBLE_WORDS } from "@/lib/wordforge/build-dictionary";
 
+// Short glosses benefit from context, especially words with similar spellings.
+const usage = new Map([
+  ["abed", "By the time the ferry reached the island, the children were already abed."],
+  ["abhor", "I abhor waste, so I use the backs of old score sheets for practice."],
+  ["abrade", "Grains of sand trapped under the door can abrade the wooden floor."],
+  ["adjoin", "The two classrooms adjoin each other and share a folding wall."],
+  ["admix", "Admix a little blue pigment with the yellow to make green."],
+  ["adore", "My neighbours adore the little garden behind their flat."],
+  ["advisory", "The panel has an advisory role. The council makes the final decision."],
+  ["again", "Read the clue again and listen for a second meaning."],
+  ["ago", "The last bus left ten minutes ago."],
+  ["agog", "The audience was agog as the magician opened the box."],
+  ["ajar", "She left the door ajar so the cat could slip through."],
+  ["amble", "We had time to amble along the river before lunch."],
+  ["annum", "The orchard produces about two tonnes of pears per annum."],
+]);
+
 const published = new Set(getPublishedDefinitionWords());
 // Index one-letter substitutions once per build worker.
 const patterns = new Map<string, string[]>();
@@ -160,11 +177,11 @@ export default async function WordDefinitionPage({
               WWF: <strong className="text-foreground">{wwfScore}</strong> pts
             </span>
             {isValid ? (
-              <span className="text-xs font-medium text-emerald-600 bg-emerald-500/10 rounded-full px-2 py-0.5">
+              <span className="text-xs font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 rounded-full px-2 py-0.5">
                 In the WordForge list
               </span>
             ) : (
-              <span className="text-xs font-medium text-amber-600 bg-amber-500/10 rounded-full px-2 py-0.5">
+              <span className="text-xs font-medium text-amber-900 dark:text-amber-300 bg-amber-500/10 rounded-full px-2 py-0.5">
                 Outside the solver list
               </span>
             )}
@@ -183,6 +200,7 @@ export default async function WordDefinitionPage({
                 <p className="mt-1 text-foreground leading-relaxed">{meaning[1]}</p>
               </div>
             ))}
+            {usage.has(word) && <p><strong>In a sentence</strong> · {usage.get(word)}</p>}
           </div>
         </section>
 

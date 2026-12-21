@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Word Unscrambler & Word Finder — Unscramble Letters Free | WordForge",
+      "Free Word Finder, Unscrambler & Daily Puzzles | WordForge",
     template: "%s | WordForge",
   },
   description:
-    "Unscramble letters, find anagrams, compare tile scores and solve crossword patterns. Free browser tools and printable puzzles from WordForge.",
+    "Find words from your letters, check tile scores or solve three daily scrambles. Play free without signing in, or make a printable crossword or word search.",
   authors: [{ name: "WordForge" }],
   creator: "WordForge",
   applicationName: "WordForge",

@@ -55,7 +55,7 @@ export function ToolPageLayout({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://wordforge.in/" },
-      { "@type": "ListItem", position: 2, name: title, item: `https://wordforge.in${canonical}` },
+      { "@type": "ListItem", position: 2, name: title, item: `https://wordforge.in${canonical.replace(/\/?$/, "/")}` },
     ],
   };
 
@@ -73,7 +73,7 @@ export function ToolPageLayout({
         />
 
         {/* Hero */}
-        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6">
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-12 pb-4">
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
             <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
@@ -118,7 +118,7 @@ export function ToolPageLayout({
                   key={f.q}
                   className="group rounded-xl border border-border bg-card px-5 py-4 [&_summary]:list-none"
                 >
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold">
+                  <summary className="flex min-h-11 items-center justify-between gap-4 cursor-pointer font-semibold">
                     {f.q}
                     <svg
                       className="h-4 w-4 text-muted-foreground group-open:rotate-90 transition-transform flex-shrink-0"
