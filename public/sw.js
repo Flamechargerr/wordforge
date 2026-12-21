@@ -2,7 +2,7 @@
 // The dictionary (2.3MB gzipped) is cached on first load, so the solver
 // works even without an internet connection.
 
-const CACHE_NAME = "wordforge-v3";
+const CACHE_NAME = "wordforge-v4";
 const CORE_ASSETS = [
   "/",
   "/favicon.svg",

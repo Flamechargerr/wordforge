@@ -1,3 +1,4 @@
+import { upiId, upiLink } from "@/lib/wordforge/upi";
 import { notFound } from "next/navigation";
 import { getContentFooter } from "@/components/word-tools/content-footer";
 import { SiteHeader } from "@/components/word-tools/site-header";
@@ -20,7 +21,7 @@ export async function generateMetadata(props:Props) {
 export default async function Pack(props:Props) {
   const p=await product(props);
   const samples=p.slug==="collection" ? catalog.filter(item=>item!==p) : [p];
-  const pay = "upi://pay?pa=anamay2005%40okicici&pn=Anamay%20Tripathy&am="+p.amount+".00&cu=INR&tn="+encodeURIComponent("WordForge "+p.slug);
+  const pay = upiLink("WordForge "+p.slug, p.amount);
   return <>
     <SiteHeader/>
     <main id="main-content" className="mx-auto w-full max-w-6xl px-5 py-9 sm:px-10">
@@ -38,7 +39,7 @@ export default async function Pack(props:Props) {
             <p className="mt-3 break-all text-center text-sm">{orderAddress}</p>
             <details className="mt-5 border-t pt-4 text-sm leading-relaxed">
               <summary className="cursor-pointer font-semibold">I have confirmation. Show UPI instructions</summary>
-              <p className="my-3">Pay ₹{p.amount} once to <strong>anamay2005@okicici</strong>. Verify the recipient and amount in your app. Never share a PIN, OTP or statement.</p>
+              <p className="my-3">Pay ₹{p.amount} once to <strong>{upiId}</strong>. Verify the recipient and amount in your app. Never share a PIN, OTP or statement.</p>
               <a href={pay} className="inline-block rounded-lg border px-4 py-3 font-semibold">Pay ₹{p.amount} in a UPI app</a>
               <p className="my-3">Then reply to our email with your transaction reference. Use the same thread for delivery help or duplicate payments.</p>
               <a href={orderLink(p,true)} className="underline">Email a transaction reference</a>

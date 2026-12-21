@@ -134,6 +134,7 @@ export default function AnagramSolverPage() {
       }
     >
       <AnagramSolver />
+      <a href="/practice/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">Play three daily word scrambles with clues →</a>
     </ToolPageLayout>
   );
 }

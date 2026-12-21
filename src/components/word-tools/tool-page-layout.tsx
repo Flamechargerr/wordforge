@@ -1,3 +1,4 @@
+import { ToolRecommendation } from "@/components/printables/tool-recommendation";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
@@ -135,6 +136,8 @@ export function ToolPageLayout({
             </div>
           </section>
         )}
+
+        <ToolRecommendation canonical={canonical} />
 
         {/* Cross-links to other tools */}
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16">

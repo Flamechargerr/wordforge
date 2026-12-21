@@ -34,7 +34,7 @@ export function getContentFooter() {
             <h4 className="font-semibold text-sm mb-3">Company</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-foreground">About Us</a></li>
-              <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
+              <li><a href="/contact" className="hover:text-foreground">Contact &amp; sponsorships</a></li>
               <li><a href="/privacy" className="hover:text-foreground">Privacy Policy</a></li>
               <li><a href="/terms" className="hover:text-foreground">Terms of Service</a></li>
               <li><a href="/dmca" className="hover:text-foreground">DMCA</a></li>

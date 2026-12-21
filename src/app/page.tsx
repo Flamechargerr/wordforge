@@ -1,3 +1,4 @@
+import { upiId, upiLink } from "@/lib/wordforge/upi";
 import { MakerLinks } from "@/components/printables/shop";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { Solver } from "@/components/word-tools/solver";
@@ -145,9 +146,24 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         <Hero />
         <ToolSections />
+        <div className="mx-auto max-w-4xl px-4 print:hidden">
+          <details className="rounded-xl border border-border bg-card px-4 text-sm">
+            <summary className="cursor-pointer py-4 font-semibold text-primary focus-visible:outline-2">
+              Enjoyed the free tools? Leave an optional UPI tip
+            </summary>
+            <div className="flex flex-col items-start gap-4 pb-5 sm:flex-row sm:items-center">
+              <img src="/support-upi.png" width="180" height="180" loading="lazy" alt="Scan to tip WordForge via UPI" />
+              <div className="space-y-3">
+                <p>Choose any amount for a one-time tip. All tools stay free. This does not buy a printable pack or start a subscription.</p>
+                <p>Check the recipient in your UPI app before paying. Only proceed if it matches Anamay Tripathy at <strong className="break-all">{upiId}</strong>.</p>
+                <a className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2" href={upiLink("WordForge tip")}>Choose amount in UPI app</a>
+              </div>
+            </div>
+          </details>
+        </div>
         <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl px-4 py-4">
           <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
-            <span><strong className="block text-xl">The anagram challenge</strong>Five racks, five clues. Can you crack them all?</span>
+            <span><strong className="block text-xl">Daily word scramble</strong>Three clues. One score. Challenge a friend.</span>
             <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
           </a>
         </nav>
@@ -559,7 +575,7 @@ function SiteFooter() {
             <h4 className="font-semibold text-sm mb-3">Company</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-foreground">About Us</a></li>
-              <li><a href="/contact" className="hover:text-foreground">Contact</a></li>
+              <li><a href="/contact" className="hover:text-foreground">Contact &amp; sponsorships</a></li>
               <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
               <li><a href="/privacy" className="hover:text-foreground">Privacy Policy</a></li>
               <li><a href="/terms" className="hover:text-foreground">Terms of Service</a></li>

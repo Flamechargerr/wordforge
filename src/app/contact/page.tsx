@@ -69,11 +69,18 @@ export default function ContactPage() {
             features based on user demand.
           </p>
 
-          <h2 className="text-xl font-semibold mt-8 mb-3">Business &amp; Press</h2>
+          <h2 className="text-xl font-semibold mt-8 mb-3">Sponsorships and press</h2>
           <p>
-            For partnership inquiries, press requests, or advertising opportunities,
-            please use the same email address with the subject line
-            &quot;Business Inquiry.&quot;
+            Interested in sponsoring a word game guide? We consider relevant books,
+            tabletop games and educational resources. Sponsored placements must be clearly
+            labeled. We do not sell search rankings or place ads on the children’s adventure page.
+            Include your website, preferred dates and budget.
+          </p>
+          <a className="my-3 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground"
+            href="mailto:tripathy.anamay23@gmail.com?subject=WordForge%20sponsorship%20inquiry&amp;body=Website%3A%20%0APreferred%20dates%3A%20%0ABudget%3A%20">
+            Ask about sponsoring a guide
+          </a>
+          <p>For interviews and other business inquiries, use the contact address above.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">DMCA Notices</h2>
