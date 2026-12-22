@@ -1,3 +1,4 @@
+import { tools } from "@/lib/wordforge/tools";
 import { catalog } from "@/lib/wordforge/catalog";
 import type { MetadataRoute } from "next";
 import {
@@ -31,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Tool pages
   const toolPages = [
+    "/tools", ...tools.map(([slug]) => "/tools/" + slug),
     "/word-ladder", "/word-games", "/worksheets",
     "/adventures", "/store", "/word-search-generator", "/crossword-generator",
     ...catalog.map(p => `/store/${p.slug}`),

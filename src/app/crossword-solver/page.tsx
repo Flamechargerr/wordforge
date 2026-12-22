@@ -142,6 +142,7 @@ export default function CrosswordSolverPage() {
       }
     >
       <CrosswordSolver />
+      <a className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/tools/missing-letter-finder/">Fill missing letters with spare tiles →</a>
     </ToolPageLayout>
   );
 }

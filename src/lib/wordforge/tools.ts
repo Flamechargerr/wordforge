@@ -1,0 +1,73 @@
+export const tools = [
+  [
+    "rhyming-word-finder",
+    "Rhyming Word Finder",
+    "Find English words that rhyme by sound and filter the results by syllable count.",
+    "Try LIGHT and compare NIGHT with KITE. All three end in the same sound despite their spelling. For the end of a short line, choose one syllable to keep the beat.",
+    "We compare sounds from the last stressed vowel onward across listed American English pronunciations. Suggestions are limited to ENABLE words. Accents, near rhymes and words outside the list can give different results.",
+  ],
+  [
+    "syllable-counter",
+    "Syllable Counter",
+    "Count syllables in words and lines of verse. See alternative pronunciations and estimates for unfamiliar words.",
+    "Try “Blue sky” on one line and “Quiet river” on another. Each word in the first line has one beat. The second line has four beats in all.",
+    "Totals use the first listed American English pronunciation. FIRE can be one or two syllables. Say the line aloud and adjust for your reading. Unknown English spellings use an estimate based on vowel groups.",
+  ],
+  [
+    "palindrome-checker",
+    "Palindrome Checker",
+    "Check a word, number or phrase in both directions. Find the first place where the two readings differ.",
+    "Try “Never odd or even”. Once you remove the spaces, the last letter pairs with the first and every pair matches. Change the final N to M and the first pair fails.",
+    "The checker ignores punctuation, spacing and case. Numbers and accents matter. A single letter reads the same both ways. Empty input has no result.",
+  ],
+  [
+    "word-frequency",
+    "Word Frequency Analyzer",
+    "Rank repeated words in a passage by count and percentage. Filter the list to investigate individual terms.",
+    "In “Rain falls. Rain stops.” there are four words and three distinct spellings. Rain occurs twice, so it represents half of the passage. Filtering for rain keeps the same denominator.",
+    "Uppercase and lowercase versions count together. Apostrophes inside words stay in place and hyphens split words. The ordinary word counter uses whitespace, so totals can differ.",
+  ],
+  [
+    "missing-letter-finder",
+    "Missing Letter Solver",
+    "Fill gaps in a word using optional spare tiles. See which letters fit each blank in order.",
+    "Enter B__K with OO left over to find BOOK. Try B__T and OA to make BOAT. With O alone, you still need one more tile.",
+    "Each supplied tile can fill one blank. Leave the bank empty to allow any letter, including a letter already visible. For fixed crossword positions without a tile bank, use the Crossword Solver.",
+  ],
+  [
+    "word-pattern-generator",
+    "Word Pattern Generator",
+    "Generate repeated-letter and vowel patterns from a word, then find other words with the same structure.",
+    "NOON becomes ABBA. The outside letters match and the inside letters match, but the two pairs differ. DEED fits the same pattern. MOON ends with a new letter, so it becomes ABBC.",
+    "Choose the vowel pattern to compare sound-independent spelling shapes. A, E, I, O and U count as vowels. Y always counts as a consonant in this mode.",
+  ],
+  [
+    "hangman-solver",
+    "Hangman Solver",
+    "Enter visible letters and missed guesses to narrow possible words and compare the next letters to try.",
+    "With _A__ and a missed S, the word GAME still fits. SAND cannot fit because it contains S. MAMA also fails because its second A would already be visible.",
+    "Each correct guess must reveal every occurrence. A suggested letter’s count shows how many matching words contain it at least once. It measures dictionary coverage, not the chance your opponent chose a particular word.",
+  ],
+  [
+    "sentence-unscrambler",
+    "Sentence Unscrambler",
+    "Put shuffled words into sentence order. Check practice rounds or rearrange your own words with movable tiles.",
+    "In “quietly the cat sleeps”, start with the article and noun. Add the verb, then the adverb. “The cat sleeps quietly” is one solution. “The cat quietly sleeps” also works.",
+    "Practice checks one model sentence. Other word orders may be grammatical. Custom mode gives you a workspace to order your own text and compare it with your original order.",
+  ],
+  [
+    "spelling-practice",
+    "Spelling Bee Practice",
+    "Practice spelling with English clues, optional spoken words and a review of missed spellings.",
+    "Read the clue, say the word, then type it from memory. For a word like RHYTHM, look for the two Hs. Cover the answer and try it again after a few other words.",
+    "Practice draws from six vocabulary topics. Each round has eight words. Spoken prompts depend on installed English voices and stay on your device. You can use every clue without audio.",
+  ],
+  [
+    "acrostic-maker",
+    "Acrostic Puzzle Maker",
+    "Build a printable clue puzzle whose first letters spell a secret word. Make a separate answer key.",
+    "For SUN, try STAR, UMBRELLA and NEST. Write a clue for each answer. The first letters read down the page reveal the hidden word.",
+    "Choose short, unambiguous clues. Check each answer starts with the required letter. Print the blank puzzle first and switch to the key for your own copy.",
+  ],
+] as const;
+export type ToolSlug = (typeof tools)[number][0];

@@ -683,3 +683,62 @@ test("growth pages pass mobile width and automated accessibility checks", async 
     }
   }
 });
+
+test("other solvers, calculator, helper and word counter still work", async (t) => {
+  const p = await session(t, { path: base + "/anagram-solver/" });
+  p.setDefaultTimeout(18000);
+  await p.getByLabel("Word to find anagrams for").fill("listen");
+  await p.locator('[title="Click to copy SILENT"]').waitFor();
+  await p.goto(base + "/word-counter/");
+  await p.getByLabel("Text to analyze").fill("Rain falls. Rain stops.");
+  await see(p, "2.0 words");
+  await p.goto(base + "/scrabble-score/");
+  await p.getByLabel("Word to score").fill("quiz");
+  const score = p.getByText("Total Score", { exact: true }).first().locator("..");
+  await score.getByText("22", { exact: true }).waitFor();
+  await click(p, "Words With Friends scoring");
+  await score.getByText("23", { exact: true }).waitFor();
+  await p.goto(base + "/wordle-helper/");
+  await see(p, "Best Next Guesses");
+  await p.getByLabel("Include all five-letter").check();
+  for (const [i, c] of [..."apple"].entries()) {
+    await p
+      .getByLabel("Letter " + (i + 1), { exact: true })
+      .first()
+      .fill(c);
+    await p
+      .getByRole("button", { name: new RegExp("Position " + (i + 1) + " — unknown", "i") })
+      .first()
+      .click();
+  }
+  await p.locator('[title="Click to copy APPLE"]').first().waitFor();
+  await click(p, "Add another guess");
+  assert.equal(await p.getByLabel("Letter 1", { exact: true }).count(), 2);
+});
+
+test("printable generators and navigation through mobile menu", async (t) => {
+  const p = await session(t, { path: base + "/word-search-generator/" });
+  p.setDefaultTimeout(15000);
+  for (const route of ["/word-search-generator/", "/crossword-generator/"]) {
+    await p.goto(base + route);
+    await p
+      .locator("main textarea")
+      .fill(
+        route.includes("crossword") ? "STAR: Night light\nART: Creative work\nRAT: Rodent" : "STAR\nART\nRAT",
+      );
+    await click(p, "Generate puzzle");
+    await click(p, "Show answers");
+    await click(p, "Hide answers");
+    await click(p, "Clear");
+    await click(p, "Generate puzzle");
+    await p
+      .getByRole("alert")
+      .filter({ hasText: /word|clue|answer|entr/i })
+      .first()
+      .waitFor();
+  }
+  await click(p, "Open menu");
+  await p.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "More tools" }).click();
+  await p.waitForURL(base + "/tools/");
+  assert.equal(await p.locator('main a[href^="/tools/"]').count(), 10);
+});

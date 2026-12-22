@@ -183,6 +183,7 @@ function ToolSections() {
           <div className="grid grid-cols-2 gap-2">{TOOLS.slice(1).map(t =>
             <a key={t.id} className="flex min-h-11 items-center justify-center rounded-xl border text-center text-sm" href={t.href ?? `#${t.id}`}>{t.label}</a>)}</div>
         </details>
+        <a className="inline-flex min-h-11 items-center font-semibold text-primary underline" href="/tools/">Explore 10 free tools for writing and puzzles →</a>
         <nav aria-label="Practice puzzles" className="mx-auto grid max-w-4xl gap-2 py-2 sm:grid-cols-2">
           <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
             <span><strong className="block text-xl">Daily word scramble</strong>Three clues a day. Share a score with friends.</span>

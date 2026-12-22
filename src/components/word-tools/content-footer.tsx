@@ -7,6 +7,7 @@ const sections = {
     ["/jumble-solver/", "Jumble Solver"],
     ["/wordle-helper/", "Wordle Helper"],
     ["/scrabble-score/", "Scrabble Score"],
+    ["/tools/", "Writing & puzzle tools"],
     ["/word-counter/", "Word Counter"],
   ],
   Dictionary: [

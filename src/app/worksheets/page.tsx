@@ -84,6 +84,7 @@ export default function Worksheets() {
           </a>{" "}
           or make a free worksheet using your own words.
         </p>
+        <p className="my-4"><a className="underline" href="/tools/acrostic-maker/">Make an acrostic puzzle</a> · <a className="underline" href="/tools/spelling-practice/">Practice spelling from these clues</a></p>
         <MakerLinks />
       </main>
       {getContentFooter()}

@@ -33,6 +33,11 @@ export function loadDictionary(extended = false): Promise<Dictionary> {
       void saveInitialDictionary(path, res.clone()).catch(() => {});
     }
     const data = (await res.json()) as RawIndex;
+    if (!Array.isArray(data?.signatures) || !Array.isArray(data.words) ||
+        data.signatures.length !== data.words.length || !data.words.length ||
+        (!extended && data.words.length !== 156476)) {
+      throw new Error("Missing or incomplete dictionary index");
+    }
 
     const index = new Map<string, string[]>();
     let maxLen = 0;
@@ -41,8 +46,10 @@ export function loadDictionary(extended = false): Promise<Dictionary> {
     for (let i = 0; i < data.signatures.length; i++) {
       const sig = data.signatures[i];
       const words = data.words[i];
+      if (typeof sig !== "string" || !Array.isArray(words) || !words.length) throw new Error("Invalid dictionary group");
       index.set(sig, words);
       for (const w of words) {
+        if (typeof w !== "string" || !w.length) throw new Error("Invalid dictionary entry");
         wordSet.add(w);
         if (w.length > maxLen) maxLen = w.length;
       }

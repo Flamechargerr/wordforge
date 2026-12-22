@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/unscramble/", label: "Unscrambler" },
   { href: "/word-finder/", label: "Word Finder" },
   { href: "/wordle-helper/", label: "Wordle" },
+  { href: "/tools/", label: "More tools" },
   { href: "/practice/", label: "Practice" },
   { href: "/word-games/", label: "Games" },
   { href: "/worksheets/", label: "Worksheets" },

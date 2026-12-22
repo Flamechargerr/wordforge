@@ -85,6 +85,7 @@ export default function WordFinderPage() {
       }
     >
       <WordFinder />
+      <a className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/tools/word-pattern-generator/">Find words with matching letter patterns →</a>
     </ToolPageLayout>
   );
 }

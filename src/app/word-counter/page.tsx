@@ -135,6 +135,7 @@ export default function WordCounterPage() {
       }
     >
       <WordCounter />
+      <a className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/tools/word-frequency/">Analyze word frequency →</a>
     </ToolPageLayout>
   );
 }

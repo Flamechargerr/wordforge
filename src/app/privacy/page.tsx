@@ -40,6 +40,7 @@ export default function PrivacyPage() {
           <p>
             <strong>Page requests.</strong> Hosting and advertising providers may receive your IP address, requested URL, referring page, browser and device information. Opening a dictionary page reveals the word in its URL.
           </p>
+          <p><strong>Writing and puzzle tools.</strong> Text analysis, pronunciation lookup and custom puzzles run locally. We do not store the text you enter in these tools. Spelling audio uses installed local English voices when available. Printed and saved copies are under your control.</p>
           <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use custom puzzle enquiries to discuss your requested format, price and timing. Please omit personal details about participants. We use order references to match a payment and deliver the PDF or ZIP. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">
