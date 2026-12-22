@@ -366,3 +366,320 @@ test("printables and instructional content are available without JavaScript", as
   await p.goto(base + "/");
   assert.ok(await p.getByText("Which word tool fits your puzzle?").isVisible());
 });
+
+for (const route of ["/", "/unscramble/", "/practice/"]) {
+  test("first visit supports an offline reload on " + route, async (t) => {
+    // Keep service workers enabled and use a clean profile for each URL.
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
+    t.after(() => ctx.close());
+    await ctx.route("**/*", (r) =>
+      r
+        .request()
+        .url()
+        .startsWith(base + "/")
+        ? r.continue()
+        : r.abort(),
+    );
+    const p = await ctx.newPage();
+    p.setDefaultTimeout(20000);
+    await p.goto(base + route);
+    // Wait for the actual Cache Storage writes, not just worker activation.
+    await p.evaluate(async () => {
+      const paths = [location.pathname];
+      if (location.pathname !== "/practice/") paths.push("/data/enable.json?v=1");
+      const deadline = Date.now() + 20000;
+      for (const path of paths) {
+        while (!navigator.serviceWorker.controller || !(await caches.match(path))) {
+          if (Date.now() > deadline) throw new Error("Offline cache missing " + path);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+      }
+    });
+    if (route === "/practice/") {
+      await click(p, "Show solution");
+      await see(p, "Answer revealed");
+    } else {
+      await p.getByText("Loading dictionary…", { exact: true }).first().waitFor({ state: "hidden" });
+    }
+    await ctx.setOffline(true);
+    const response = await p.reload();
+    assert.equal(response.fromServiceWorker(), true);
+    assert.equal(
+      await p.locator('link[rel="canonical"]').getAttribute("href"),
+      "https://wordforge.in" + route,
+    );
+    if (route === "/practice/") {
+      await see(p, "Answer revealed");
+      await click(p, "Next word");
+      await see(p, "Word 2 of 3");
+    } else {
+      await p.getByText("Loading dictionary…", { exact: true }).first().waitFor({ state: "hidden" });
+      await p.getByLabel("Letters to unscramble").fill("listen");
+      await see(p, "90 words found");
+    }
+    const cached = await p.evaluate(async () => {
+      const cachesByName = await Promise.all((await caches.keys()).map((name) => caches.open(name)));
+      return (await Promise.all(cachesByName.map((cache) => cache.keys()))).flat().map((req) => req.url);
+    });
+    assert.ok(cached.every((url) => url.startsWith(base + "/")));
+    assert.ok(!cached.some((url) => url.includes("listen") || url.includes("day-")));
+  });
+}
+
+test("homepage markup, tool navigation, free sample sizes, custom enquiries and buying guide", async (t) => {
+  const p = await session(t, { path: base + "/" });
+  const footer = p.locator('nav[aria-label="Footer"] a');
+  const links = () => footer.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")));
+  const home = await links();
+  assert.ok(home.includes("/crossword-solver/") && home.includes("/store/"));
+  assert.equal(new Set(home).size, home.length);
+  const questions = await p.locator("#faq summary").allTextContents();
+  assert.equal(questions.length, 10);
+  const faq = JSON.parse(await p.locator('#faq script[type="application/ld+json"]').textContent());
+  assert.deepEqual(
+    faq.mainEntity.map((item) => item.name),
+    questions,
+  );
+  assert.match(faq.mainEntity.find((item) => item.name.includes("crossword")).acceptedAnswer.text, /_A_I_/);
+  assert.ok(
+    await p.evaluate(
+      () =>
+        document
+          .querySelector("aside #printable-title")
+          .compareDocumentPosition(document.querySelector('img[src="/support-upi.png"]')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
+  );
+  for (const route of [
+    "/store/",
+    "/practice/",
+    "/contact/",
+    "/best-scrabble-sets/",
+    "/word-finder/",
+    "/jumble-solver/",
+    "/crossword-solver/",
+  ]) {
+    await p.goto(base + route);
+    assert.deepEqual(await links(), home);
+    for (const width of [320, 360, 390, 768, 1440]) {
+      await p.setViewportSize({ width, height: 844 });
+      assert.equal(
+        await p.evaluate(() => document.documentElement.scrollWidth),
+        width,
+        route + " overflow at " + width,
+      );
+    }
+    if (route === "/store/") {
+      const urls = await p
+        .locator("a[download]")
+        .evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
+      for (const slug of ["search", "cross", "vocabulary", "anagrams"]) {
+        for (const suffix of ["", "-letter"]) {
+          const path = "/samples/" + slug + suffix + ".pdf";
+          assert.ok(urls.includes(path));
+          assert.equal(
+            readFileSync("out" + path)
+              .subarray(0, 4)
+              .toString(),
+            "%PDF",
+          );
+        }
+      }
+      const mail = new URL(await p.locator("#custom a").getAttribute("href"));
+      assert.equal(mail.protocol, "mailto:");
+      assert.equal(mail.pathname, "tripathy.anamay23@gmail.com");
+      assert.match(mail.searchParams.get("body"), /Paper size/);
+      assert.equal(await p.locator('#custom a[href^="upi:"]').count(), 0);
+    }
+    if (route === "/best-scrabble-sets/") {
+      assert.match(await p.title(), /Buying Guide/);
+      assert.doesNotMatch(await p.locator("main").innerText(), /Required for tournament play/i);
+      assert.equal(await p.locator('a[rel~="sponsored"][href^="https://www.amazon.in/s?"]').count(), 6);
+    }
+  }
+});
+
+test("worked examples match the actual word finder, jumble and crossword results", async (t) => {
+  const p = await session(t, { path: base + "/word-finder/" });
+  await see(p, "Set at least one filter");
+  const tile = (word) => p.locator('[title="Click to copy ' + word + '"]');
+  for (const [field, value] of [
+    ["Starts with", "re"],
+    ["Ends with", "ing"],
+    ["Minimum length", "7"],
+    ["Maximum length", "7"],
+  ]) {
+    await p.getByLabel(field, { exact: true }).fill(value);
+  }
+  await tile("READING").waitFor();
+  await tile("REARING").waitFor();
+  await p.getByLabel("Contains", { exact: true }).fill("ad");
+  await tile("REARING").waitFor({ state: "hidden" });
+  await tile("READING").waitFor();
+  await p.goto(base + "/jumble-solver/");
+  await p.getByText("ecriamce", { exact: true }).click();
+  await p.getByRole("tab", { name: /^5-Letter/ }).click();
+  await tile("CREAM").waitFor();
+  await p.goto(base + "/crossword-solver/");
+  await p.getByText("_a_i_", { exact: true }).click();
+  for (const word of ["RADIO", "BASIN", "CABIN"]) await tile(word).waitFor();
+  assert.equal(await tile("TRAIN").count(), 0);
+  await p.getByLabel("Crossword pattern").fill("_____");
+  await see(p, "First 300 matches");
+  assert.equal(await p.locator('button[title^="Click to copy "]').count(), 300);
+});
+
+test("ladder validates letters, restores a completed day, shares without answers and pins a past round", async (t) => {
+  const { ladder } = await import("../src/lib/wordforge/ladder.ts");
+  const p = await session(t, {
+    path: base + "/word-ladder/",
+    init: () =>
+      Object.defineProperty(navigator, "share", {
+        value: (data) => {
+          window.shareData = data;
+        },
+      }),
+  });
+  const path = ladder(20808);
+  const enter = async (word) => {
+    await p.getByLabel("Next four-letter word").fill(word);
+    await click(p, "Add word");
+  };
+  await enter("zzzz");
+  await see(p, "Change exactly one");
+  await click(p, "Get a hint");
+  await see(p, "Try " + path[1].toUpperCase() + " next");
+  await enter(path[1]);
+  await click(p, "Undo");
+  for (const word of path.slice(1)) await enter(word);
+  await see(p, "Ladder complete!");
+  await p.reload();
+  await see(p, "Ladder complete!");
+  await click(p, "Share");
+  const shared = await p.evaluate(() => window.shareData);
+  assert.match(shared.url, /word-ladder\/#day-20808$/);
+  assert.ok(!shared.text.includes(path[1].toUpperCase()));
+  const whatsApp = new URL(await p.getByRole("link", { name: "WhatsApp" }).getAttribute("href"));
+  assert.equal(whatsApp.hostname, "wa.me");
+  assert.equal(whatsApp.searchParams.get("text"), shared.text + " " + shared.url);
+  const download = p.waitForEvent("download");
+  await click(p, "Save scorecard");
+  const png = readFileSync(await (await download).path());
+  assert.equal(png.readUInt32BE(16), 1080);
+  await p.clock.setFixedTime(new Date("2026-12-22T00:05:00Z"));
+  await p.evaluate(() => window.dispatchEvent(new Event("pageshow")));
+  await see(p, "2026-12-22");
+  await p.goto(base + "/word-ladder/#day-20808");
+  await see(p, "Past ladder");
+  await p.getByRole("link", { name: "Return to today’s ladder" }).click();
+  await see(p, "2026-12-22");
+  p.once("dialog", (d) => d.accept());
+  await click(p, "Clear saved ladder");
+  await p.waitForFunction(() => !localStorage.getItem("wf-ladder:v1"));
+});
+
+test("custom rack, two players, duplicate protection, delayed timeout and quiz", async (t) => {
+  const p = await session(t, { path: base + "/word-games/" });
+  await see(p, "Start 60 seconds");
+  await p.getByText("Create a custom rack").click();
+  await p.getByLabel("Custom word").fill("listen");
+  await click(p, "Use rack");
+  await p.waitForURL("**/#rack-eilnst");
+  await p.getByRole("checkbox").check();
+  await click(p, "Start player 1");
+  const enter = async (w) => {
+    await p.getByLabel("Sprint word").fill(w);
+    await click(p, "Add");
+  };
+  await enter("silent");
+  await see(p, "SILENT counted");
+  await enter("silent");
+  await see(p, "Already counted");
+  await click(p, "Finish turn");
+  await see(p, "Hand the device");
+  assert.equal(await p.getByText("silent", { exact: true }).count(), 0);
+  await click(p, "Start player 2");
+  await p.clock.setFixedTime(new Date(+noon + 61000));
+  await see(p, "Player 1 wins · 1 vs 0");
+  await p.goto(base + "/word-games/#day-20807");
+  await see(p, "2026-12-20");
+  for (let i = 0; i < 3; i++) {
+    await p.locator("#quiz button").first().click();
+    if (i < 2) await click(p, "Next clue");
+  }
+  await see(p, "Quiz complete");
+  assert.match(
+    decodeURIComponent(await p.locator("#quiz a[href^='https://wa.me']").getAttribute("href")),
+    /#day-20807/,
+  );
+});
+
+test("sprint keeps the same letters across UTC midnight", async (t) => {
+  const p = await session(t, { path: base + "/word-games/", time: new Date("2026-12-21T23:59:50Z") });
+  const rack = p.locator('[aria-label^="Rack "]');
+  await rack.waitFor();
+  const first = await rack.innerText();
+  await click(p, "Start 60 seconds");
+  await p.clock.setFixedTime(new Date("2026-12-22T00:00:10Z"));
+  await p.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await see(p, "40s");
+  assert.equal(await rack.innerText(), first);
+  await click(p, "Finish turn");
+  await click(p, "Play again");
+  assert.notEqual(await rack.innerText(), first);
+});
+
+test("interactive cross score, presets and twelve teaching PDFs", async (t) => {
+  const p = await session(t, { path: base + "/blog/highest-scoring-scrabble-words/" });
+  await see(p, "Turn total · 34");
+  await p.getByLabel("Use a blank for X").check();
+  await see(p, "Turn total · 2");
+  await p.getByLabel("New square").selectOption("Triple word");
+  await see(p, "Turn total · 6");
+  await p.goto(base + "/word-finder/");
+  await see(p, "Set at least one filter");
+  await click(p, "RE…ING · 7");
+  await p.locator('[title="Click to copy READING"]').waitFor();
+  await p.goto(base + "/worksheets/");
+  const urls = await p.locator("main a[download]").evaluateAll((links) => links.map((a) => a.href));
+  assert.equal(new Set(urls).size, 12);
+  for (const url of urls) {
+    assert.ok(url.startsWith(base + "/worksheets/"));
+    const pdf = await p.request.get(url);
+    assert.equal(pdf.status(), 200);
+    assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
+  }
+});
+
+test("growth pages pass mobile width and automated accessibility checks", async (t) => {
+  const p = await session(t);
+  for (const [route, ready] of [
+    ["word-games", "Start 60 seconds"],
+    ["word-ladder", "Get a hint"],
+    ["worksheets", "Plan a ten-minute"],
+    ["blog/highest-scoring-scrabble-words", "Turn total"],
+  ]) {
+    await p.goto(base + "/" + route + "/");
+    await see(p, ready);
+    for (const width of [320, 360, 390, 768, 1440]) {
+      await p.setViewportSize({ width, height: 844 });
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width, route + " " + width);
+      if (width === 390 && process.env.WF_SHOTS)
+        await p.screenshot({ path: process.env.WF_SHOTS + "/" + route.split("/").pop() + ".png" });
+    }
+    await p.setViewportSize({ width: 320, height: 844 });
+    await p.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+    for (const dark of [false, true]) {
+      await p.evaluate((d) => document.documentElement.classList.toggle("dark", d), dark);
+      await p.waitForTimeout(400);
+      const issues = await p.evaluate(async () =>
+        (
+          await window.axe.run(document, {
+            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
+          })
+        ).violations.map((v) => [v.id, v.nodes[0].html, v.nodes[0].failureSummary]),
+      );
+      assert.deepEqual(issues, [], route + " dark=" + dark);
+    }
+  }
+});

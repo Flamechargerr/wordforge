@@ -32,6 +32,11 @@ export default function PracticePage() {
       <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">Daily word scramble</h1>
       <p className="mt-1 text-sm text-muted-foreground print:hidden">Three clues, unlimited tries. Solve for one point or reveal for zero.</p>
       <section className="my-4 rounded-2xl border bg-card px-3 pt-4 shadow-sm sm:px-6 print:hidden"><Daily /></section>
+      <nav aria-label="More free games" className="mb-4 flex flex-wrap gap-x-5 text-sm font-semibold text-primary underline print:hidden">
+        <a className="py-3.5" href="/word-ladder/">Daily word ladder</a>
+        <a className="py-3.5" href="/word-games/">Sprint &amp; quiz</a>
+        <a className="py-3.5" href="/worksheets/">Free worksheets</a>
+      </nav>
       <h2 className="text-2xl font-bold">Five free printable anagrams</h2>
       <p className="my-4 text-lg text-muted-foreground">Use every tile once to solve each clue. Open the answer when you’re ready to check.</p>
       <div className="space-y-4">{puzzles.map(([rack, clue, answer]) =>

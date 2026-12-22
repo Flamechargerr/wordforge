@@ -10,6 +10,8 @@ const NAV_LINKS = [
   { href: "/word-finder/", label: "Word Finder" },
   { href: "/wordle-helper/", label: "Wordle" },
   { href: "/practice/", label: "Practice" },
+  { href: "/word-games/", label: "Games" },
+  { href: "/worksheets/", label: "Worksheets" },
   { href: "/blog/", label: "Guides" },
   { href: "/store/", label: "Print shop" },
 ];

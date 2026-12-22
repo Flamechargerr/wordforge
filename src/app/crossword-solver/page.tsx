@@ -5,14 +5,14 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Crossword Solver — Find Words from Letter Patterns",
   description:
-    "Free crossword solver. Enter your pattern with letters and underscores for blanks. Instantly find every matching word. Perfect for crossword puzzles, codewords, and word games. No signup.",
+    "Find crossword answers by letter position. Enter one underscore for each unknown square and compare up to 300 matches from the ENABLE list.",
   canonical: "/crossword-solver",
 });
 
 const FAQS = [
   {
     q: "How does the crossword solver work?",
-    a: "Enter your pattern using letters for known positions and underscores (_) for unknown letters. For example, \"c___s\" finds all 5-letter words starting with C and ending with S. The solver instantly returns every matching English word from our 172,823 word dictionary.",
+    a: "Enter your pattern using letters for known positions and underscores (_) for unknown letters. For example, \"c___s\" finds all 5-letter words starting with C and ending with S. The solver shows up to 300 matches from the 172,823-entry ENABLE list.",
   },
   {
     q: "What do I type for blank squares in a crossword?",
@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "Can I solve crossword clues where I know some letters but not their positions?",
-    a: "For clues where you know which letters are in the word but not where they go, use our Word Finder tool instead. Set the \"Contains\" filter to each known letter, and set the length to match your clue.",
+    a: "Use Word Finder if you know a sequence such as ING but are unsure where it belongs. For separate letters, use crossing clues to place them first. Contains treats ING as three adjacent letters.",
   },
   {
     q: "How many crossword answers can the solver return?",
@@ -37,27 +37,14 @@ export default function CrosswordSolverPage() {
     <ToolPageLayout
       title="Crossword Solver"
       eyebrow="Pattern Matching Tool"
-      description="Enter your crossword pattern — letters for known positions, underscores (_) for blanks. Instantly find every matching English word."
+      description="Enter your crossword pattern — letters for known positions, underscores (_) for blanks. See up to 300 matching words."
       canonical="/crossword-solver"
       faqs={FAQS}
       seoContent={
         <>
-          <h2>Free Crossword Solver — Find Words from Letter Patterns</h2>
-          <p>
-            WordForge&apos;s Crossword Solver is a free online tool for solving crossword
-            puzzles. Enter the letters you know in their correct positions, use underscores
-            (_) for the blanks, and the solver instantly returns every English word that
-            matches your pattern. With 172,823 words in our dictionary, you&apos;ll find
-            the answer to virtually any crossword clue — from American-style crosswords to
-            British cryptics and everything in between.
-          </p>
-          <p>
-            For example, if your clue is a 5-letter word with C at the start and S at the
-            end, type <code className="bg-muted px-1.5 py-0.5 rounded">c___s</code> into the
-            search bar. The solver returns CROSS, CLASS, CHESS, CHAOS, CRABS, CRASS, and
-            dozens more. Scan the list for the word that fits your clue&apos;s meaning, click
-            it to copy, and fill in your puzzle.
-          </p>
+          <h2>How one crossing changes a five-letter answer</h2>
+          <p>Suppose the clue is “a small house” and your crossings give <code>_A_I_</code>. BASIN, RADIO and CABIN all fit the letters. A C at the start narrows the pattern to <code>CA_I_</code>. CABIN fits the clue too.</p>
+          <p>Each underscore stands for one square. If nothing fits, check the answer length and replace the least certain crossing with an underscore. The list covers English game words and may omit names and phrases.</p>
 
           <h3>How to Use the Crossword Solver</h3>
           <ol>
@@ -75,7 +62,7 @@ export default function CrosswordSolverPage() {
               represents a 5-letter word with S, A, E at positions 1, 3, 5.
             </li>
             <li>
-              <strong>Browse the results.</strong> The solver shows all matching words sorted
+              <strong>Browse the results.</strong> The solver shows up to 300 matches sorted
               alphabetically with Scrabble scores. Look for the word that fits your
               clue&apos;s meaning.
             </li>
@@ -110,8 +97,7 @@ export default function CrosswordSolverPage() {
             </li>
             <li>
               <strong>Consider the theme.</strong> Many crosswords have themes (e.g., movie
-              titles, food, geography). If the theme is &quot;Italian cities,&quot; your
-              pattern might match ROME, MILAN, NAPLES, etc.
+              titles, food, geography). If the theme is music, a five-letter answer matching <code>P_A__</code> could be PIANO.
             </li>
           </ul>
 

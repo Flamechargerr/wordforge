@@ -1,3 +1,4 @@
+import { getContentFooter } from "@/components/word-tools/content-footer";
 import { upiId, upiLink } from "@/lib/wordforge/upi";
 import { ToolRecommendation } from "@/components/printables/tool-recommendation";
 import { MakerLinks } from "@/components/printables/shop";
@@ -35,108 +36,47 @@ const TOOLS = [
   { id: "jumble", href: "/jumble-solver/", label: "Jumble Solver", desc: "Unjumble newspaper puzzles" },
 ];
 
-// Expanded FAQ — covers People Also Ask questions for long-tail SEO.
-// Each Q&A is also rendered as JSON-LD FAQPage schema in the FAQ section.
+// Visible questions and FAQPage markup use the same answers.
 const FAQS = [
   {
-    q: "How do I unscramble words?",
-    a: "Type your scrambled letters into the search bar at the top of this page. Choose a word list and sort matching words by length, score or spelling. You can use ? or * as wildcards for blank tiles, and apply filters like prefix, suffix, contains, or minimum length to narrow the results.",
+    q: "How do I unscramble letters?",
+    a: "Enter 2–12 tiles in the rack. Choose Length to see the longest matches first, Score for the highest base tile totals or A–Z to check a spelling.",
   },
   {
-    q: "What is a word unscrambler?",
-    a: "A word unscrambler is a tool that takes a set of scrambled letters and finds every valid dictionary word that can be formed from those letters. It is commonly used by Scrabble players, Words With Friends users, crossword solvers, and puzzle enthusiasts to find words they may have missed and to identify the highest-scoring plays.",
+    q: "How do I use a blank tile?",
+    a: "Enter ? or * for each blank. With ?AT you can make CAT, BAT or HAT. The blank scores zero, so each of those plays scores two before board bonuses.",
   },
   {
-    q: "How does WordForge unscramble words so fast?",
-    a: "Words are grouped by sorted letters. LISTEN, SILENT and TINSEL share the key EILNST. Once the dictionary loads, your browser can look up these groups without sending each search to a server.",
+    q: "What if I need to use every letter?",
+    a: "Choose Anagrams. For example, LISTEN can become SILENT or TINSEL. The rack solver also finds shorter words such as LENT.",
   },
   {
-    q: "Is WordForge free? Do I need to sign up?",
-    a: "The online tools and five practice puzzles are free without an account. Printable packs are optional purchases. The two puzzle generators are free.",
-  },
-  {
-    q: "Can I use WordForge for Scrabble and Words With Friends?",
-    a: "Yes. Tiles show the score for your selected game. Toggle between scoring systems using the WWF switch in the Filters panel. The scores differ because Words With Friends assigns different tile values (e.g., B is 4 in WWF vs 3 in Scrabble, H is 3 vs 4). For official tournament play, always verify words against your event's official word list.",
-  },
-  {
-    q: "How do wildcards work in the unscrambler?",
-    a: "Type ? or * in the input to represent a blank tile (wildcard). Wildcards can match any letter. For example, \"listen?\" will find all words that can be made from L, I, S, T, E, N plus one extra letter. You can use multiple wildcards (up to 12 total input characters). Wildcards are especially useful in Scrabble and Words With Friends when you have blank tiles in your rack.",
-  },
-  {
-    q: "How many words does the WordForge dictionary contain?",
-    a: "The default ENABLE list has 172,823 entries. The rack solver also offers Extended English with 359,039 entries, including abbreviations and names.",
-  },
-  {
-    q: "How does the Wordle Helper work?",
-    a: "Tap each letter to cycle through green, yellow, gray and unset. Suggestions use letter frequency within the remaining candidates. Switch to the full five-letter ENABLE list if a guess is missing.",
-  },
-  {
-    q: "What are the best Wordle starting words?",
-    a: "Try CRANE or SLATE to test five different letters. AUDIO checks four vowels but leaves E untested.",
-  },
-  {
-    q: "What is an anagram?",
-    a: "An anagram is a word formed by rearranging all the letters of another word, using each letter exactly once. For example, \"listen\" and \"silent\" are anagrams of each other. Anagrams are popular in word games, crossword puzzles, and cryptic clues. WordForge's anagram solver finds every perfect anagram of your input — words using exactly the same letters, no more, no less.",
-  },
-  {
-    q: "How do I find words that start with a specific letter?",
-    a: "Use the Word Finder tool below the unscrambler. Enter your desired starting letters in the \"Starts with\" field and click Search. You can combine filters — for example, words starting with \"re\", containing \"ar\", ending with \"ing\", and between 5 and 8 letters long. You can also browse all words starting with each letter of the alphabet in the Browse the Dictionary section.",
-  },
-  {
-    q: "Does WordForge work offline?",
-    a: "After the initial load, yes. The dictionary is cached in your browser's memory, so you can use the solver even without an internet connection (until you clear your browser cache or close the tab, depending on your browser's storage settings). This makes WordForge useful even when you're playing Scrabble or Wordle on a plane, in a subway, or anywhere without WiFi.",
-  },
-  {
-    q: "Can I use WordForge on mobile?",
-    a: "Absolutely. WordForge is designed mobile-first with large touch targets, a responsive layout, and no horizontal scrolling. Add it to your home screen for an app-like experience. The site works in any modern mobile browser including Chrome, Safari, Firefox, and Samsung Internet.",
-  },
-  {
-    q: "What are the Scrabble tile values?",
-    a: "Standard Scrabble tile values are: A=1, B=3, C=3, D=2, E=1, F=4, G=2, H=4, I=1, J=8, K=5, L=1, M=3, N=1, O=1, P=3, Q=10, R=1, S=1, T=1, U=1, V=4, W=4, X=8, Y=4, Z=10. The highest-scoring single tiles are Q and Z (10 points each). Use the Scrabble Score Checker tool to see the total value of any word.",
-  },
-  {
-    q: "Is using a word unscrambler cheating?",
-    a: "It depends on the context. In casual play with friends, using a word unscrambler is generally considered unsporting if you don't disclose it. In tournament Scrabble or competitive Words With Friends, external aids are strictly prohibited. However, word unscramblers are excellent learning tools — use them to study patterns, expand your vocabulary, and review games after they're over to find plays you missed.",
-  },
-  {
-    q: "What is the difference between an anagram and an unscrambled word?",
-    a: "An anagram uses ALL the letters of the input exactly once — for example, \"listen\" and \"silent\" are anagrams because they both use L, I, S, T, E, N. An unscrambled word (or sub-anagram) uses a SUBSET of the input letters — so from \"listen\" you can also form \"list\", \"in\", \"ten\", and other shorter words. WordForge's Unscrambler finds all sub-anagrams, while the Anagram Solver finds only perfect anagrams that use every letter.",
-  },
-  {
-    q: "How many 2-letter words are valid in Scrabble?",
-    a: "ENABLE includes 96 two-letter entries. Official Scrabble counts depend on the edition and region. Check the list used at your table.",
-  },
-  {
-    q: "What are the highest-scoring Scrabble words?",
-    a: "CAZIQUE totals 27 before bonuses. A shorter word on premium squares can outscore it. Placement, crosswords and blanks determine the actual score.",
+    q: "How do I find words with a prefix or suffix?",
+    a: "In Word Finder, enter RE under Starts with and ING under Ends with. Set both lengths to seven to find words such as READING. Contains looks for a single unbroken sequence.",
   },
   {
     q: "Can WordForge help me solve crossword puzzles?",
-    a: "Yes. Use the Word Finder tool and enter the letters you know as filters. For example, if a crossword clue is \"_A_I_\" (5 letters, with A in position 2 and I in position 4), set \"Contains\" to \"a\" and \"i\" separately, set the length to 5, and WordForge returns every matching word. For longer patterns, use the \"Starts with\" and \"Ends with\" filters to narrow further. This works for cryptic crosswords, American-style crosswords, and British cryptic clues alike.",
+    a: "Yes. Use the Crossword Solver and enter known letters in position, with _ for blanks. For example, _A_I_ finds five-letter words with A second and I fourth.",
   },
   {
-    q: "What dictionary does WordForge use? Is it the official Scrabble dictionary?",
-    a: "ENABLE is an independent game list. Check your game or tournament dictionary for a ruling.",
+    q: "Which dictionary does WordForge use?",
+    a: "The default ENABLE list has 172,823 entries. The rack solver also offers Extended English with 359,039 entries, including names and abbreviations. For tournament play, check the list specified by your event.",
   },
   {
-    q: "How do I find 5-letter words for Wordle?",
-    a: "Use the Word Finder tool with the length set to 5 (and optionally set a starting letter or contains filter). WordForge returns all 5-letter words in our dictionary — useful for brainstorming Wordle guesses. For active Wordle games with color feedback, use the Wordle Helper tool instead: type your guess, click each letter to mark it green/yellow/gray, and WordForge filters down to only the remaining candidates, ranked by letter frequency.",
+    q: "Can I compare Scrabble and Words With Friends scores?",
+    a: "Open Filters and switch on WWF scoring to change the tile values. The solver shows one scoring system at a time. Check your board for bonus squares and crossing words.",
   },
   {
-    q: "What is a bingo in Scrabble?",
-    a: "A bingo earns 50 extra points for placing all seven tiles in one turn. A hook adds a letter to an existing word.",
+    q: "Is WordForge free?",
+    a: "All online tools, daily puzzles, sample sheets and puzzle makers are free without an account. Ready-made printable packs are optional purchases.",
   },
   {
-    q: "Why does WordForge show different scores for Scrabble vs Words With Friends?",
-    a: "Tile values differ. In Words With Friends, J scores 10, L, N and U score 2 each, V scores 5 and Y scores 3.",
+    q: "Can I play offline?",
+    a: "Open the homepage, Word Unscrambler or Practice online first and let it finish loading. These pages can reopen offline if your browser keeps the cached files. Other pages and new downloads need a connection.",
   },
   {
-    q: "How accurate is the WordForge solver?",
-    a: "Results depend on the WordForge list, the input limit and your filters. A tile score alone does not establish eligibility in a game.",
-  },
-  {
-    q: "Does WordForge store my searches or track what I type?",
-    a: "No. WordForge solves words in your browser and does not log your searches. The Google AdSense script may share page and device information with Google. See our Privacy Policy for details and advertising choices.",
+    q: "What does WordForge save?",
+    a: "Rack searches run in your browser. Daily Scramble saves progress and scores locally. To erase them, open Practice, expand Score history & saved data and choose Clear game history. See Privacy for details about cookies and advertising.",
   },
 ];
 
@@ -147,7 +87,14 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         <Hero />
         <ToolSections />
-        <div className="mx-auto max-w-4xl px-4 print:hidden">
+        <section className="mx-auto max-w-4xl px-4 py-5">
+          <h2 className="text-2xl font-bold mb-3">Make a puzzle to print</h2>
+          <MakerLinks />
+          <a className="mr-5 mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/worksheets/">Free vocabulary worksheets with answers →</a>
+          <a href="/store/" className="mt-4 inline-block font-semibold text-primary underline">Browse printable packs and free samples →</a>
+        </section>
+        <ToolRecommendation canonical="/" />
+        <div className="mx-auto max-w-3xl px-4 pt-5 sm:px-6 lg:px-8 print:hidden">
           <details className="rounded-xl border border-border bg-card px-4 text-sm">
             <summary className="cursor-pointer py-4 font-semibold text-primary focus-visible:outline-2">
               Enjoyed the free tools? Leave an optional UPI tip
@@ -162,12 +109,6 @@ export default function HomePage() {
             </div>
           </details>
         </div>
-        <section className="mx-auto max-w-4xl px-4 py-5">
-          <h2 className="text-2xl font-bold mb-3">Make a puzzle to print</h2>
-          <MakerLinks />
-          <a href="/store/" className="mt-4 inline-block font-semibold text-primary underline">Browse printable packs and free samples →</a>
-        </section>
-        <ToolRecommendation canonical="/" />
         <AdSlot slot="after-tools" format="horizontal" />
         <FeaturesSection />
         <HowItWorks />
@@ -180,7 +121,7 @@ export default function HomePage() {
         <FaqSection />
         <AdSlot slot="above-footer" format="horizontal" />
       </main>
-      <SiteFooter />
+      {getContentFooter()}
     </>
   );
 }
@@ -242,10 +183,14 @@ function ToolSections() {
           <div className="grid grid-cols-2 gap-2">{TOOLS.slice(1).map(t =>
             <a key={t.id} className="flex min-h-11 items-center justify-center rounded-xl border text-center text-sm" href={t.href ?? `#${t.id}`}>{t.label}</a>)}</div>
         </details>
-        <nav aria-label="Practice puzzles" className="mx-auto max-w-4xl py-2">
+        <nav aria-label="Practice puzzles" className="mx-auto grid max-w-4xl gap-2 py-2 sm:grid-cols-2">
           <a href="/practice/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-950 px-6 py-5 text-white hover:bg-emerald-900">
             <span><strong className="block text-xl">Daily word scramble</strong>Three clues a day. Share a score with friends.</span>
             <span className="rounded-full bg-lime-200 px-4 py-2 font-semibold text-emerald-950">Play free →</span>
+          </a>
+          <a href="/word-ladder/" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-lime-100 px-6 py-5 text-emerald-950 hover:bg-lime-200">
+            <span><strong className="block text-xl">Daily word ladder</strong>Change one letter at a time to reach the target.</span>
+            <span className="rounded-full bg-emerald-950 px-4 py-2 font-semibold text-white">Climb today’s ladder →</span>
           </a>
         </nav>
       </div>
@@ -513,7 +458,7 @@ function FaqSection() {
       />
       <div className="text-center mb-10">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Frequently Asked Questions</h2>
-        <p className="mt-3 text-muted-foreground">Everything you wanted to know about unscrambling words.</p>
+        <p className="mt-3 text-muted-foreground">Quick answers about solving, scoring and saving your progress.</p>
       </div>
       <div className="space-y-3">
         {FAQS.map((f) => (
@@ -521,7 +466,7 @@ function FaqSection() {
             key={f.q}
             className="group rounded-xl border border-border bg-card px-5 py-4 [&_summary]:list-none"
           >
-            <summary className="flex items-center justify-between gap-4 cursor-pointer font-semibold">
+            <summary className="flex items-center justify-between gap-4 min-h-11 cursor-pointer font-semibold">
               {f.q}
               <ChevronRight className="h-4 w-4 text-muted-foreground group-open:rotate-90 transition-transform flex-shrink-0" />
             </summary>
@@ -530,78 +475,5 @@ function FaqSection() {
         ))}
       </div>
     </section>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="border-t border-border mt-auto">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-6 mb-8">
-          <div className="col-span-2 sm:col-span-1">
-            <a href="/" className="flex items-center gap-2 mb-3">
-              <div className="h-7 w-7 rounded-md bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-sm">
-                W
-              </div>
-              <span className="font-extrabold text-sm">WordForge</span>
-            </a>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Free tools for word games and vocabulary practice. Built with privacy and speed in mind.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-semibold text-sm mb-3">Tools</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/unscramble" className="hover:text-foreground">Word Unscrambler</a></li>
-              <li><a href="/word-finder" className="hover:text-foreground">Word Finder</a></li>
-              <li><a href="/anagram-solver" className="hover:text-foreground">Anagram Solver</a></li>
-              <li><a href="/wordle-helper" className="hover:text-foreground">Wordle Helper</a></li>
-              <li><a href="/scrabble-score" className="hover:text-foreground">Scrabble Score</a></li>
-              <li><a href="/crossword-solver" className="hover:text-foreground">Crossword Solver</a></li>
-              <li><a href="/word-counter" className="hover:text-foreground">Word Counter</a></li>
-              <li><a href="/jumble-solver" className="hover:text-foreground">Jumble Solver</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-semibold text-sm mb-3">Browse</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/words" className="hover:text-foreground">Word definitions</a></li>
-              <li><a href="/words-starting-with/a" className="hover:text-foreground">Words by Letter</a></li>
-              <li><a href="/letter-words/5/a" className="hover:text-foreground">5-Letter Words</a></li>
-              <li><a href="/words-ending-with/ing" className="hover:text-foreground">Words by Suffix</a></li>
-              <li><a href="/unscramble/listen" className="hover:text-foreground">Unscramble LISTEN</a></li>
-              <li><a href="/#browse" className="hover:text-foreground">Browse Dictionary</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-semibold text-sm mb-3">Shop</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/best-scrabble-sets" className="hover:text-foreground">Best Scrabble Sets</a></li>
-              <li><a href="/store/" className="hover:text-foreground">Printable puzzle shop</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-semibold text-sm mb-3">Company</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/about" className="hover:text-foreground">About Us</a></li>
-              <li><a href="/contact" className="hover:text-foreground">Contact &amp; sponsorships</a></li>
-              <li><a href="/blog" className="hover:text-foreground">Blog</a></li>
-              <li><a href="/privacy" className="hover:text-foreground">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-foreground">Terms of Service</a></li>
-              <li><a href="/affiliate-disclosure" className="hover:text-foreground">Affiliate Disclosure</a></li>
-              <li><a href="/dmca" className="hover:text-foreground">DMCA</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} WordForge. All rights reserved. As an Amazon Associate we earn from qualifying purchases.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Dictionary: 172,823 English words · Public domain
-          </p>
-        </div>
-      </div>
-    </footer>
   );
 }

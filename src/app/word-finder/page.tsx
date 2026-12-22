@@ -3,20 +3,20 @@ import { WordFinder } from "@/components/word-tools/word-finder";
 import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-page-layout";
 
 export const metadata: Metadata = toolPageMetadata({
-  title: "Word Finder — Search Words by Pattern, Prefix, Suffix",
+  title: "Prefix and Suffix Finder – Search Words by Length",
   description:
-    "Free word finder tool. Search 172,823 English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, Scrabble, and word puzzles. No signup.",
+    "Find words that start with a prefix, end with a suffix or contain a letter sequence. Combine filters and choose a word length to narrow your list.",
   canonical: "/word-finder",
 });
 
 const FAQS = [
   {
     q: "How is the Word Finder different from the Word Unscrambler?",
-    a: "The Unscrambler takes a set of letters and finds every word that can be formed from them. The Word Finder searches the dictionary by pattern — you specify a prefix, suffix, contained letters, and/or length, and it returns all matching words. The Word Finder is ideal for crossword clues where you know some letters but don't have a full rack to unscramble.",
+    a: "The Unscrambler takes a set of letters and finds every word that can be formed from them. The Word Finder searches the dictionary by pattern — you specify a prefix, suffix, contained letters, and/or length, and it lists matches up to your selected limit. The Word Finder is ideal for crossword clues where you know some letters but don't have a full rack to unscramble.",
   },
   {
     q: "How do I find words that start with a specific letter?",
-    a: "Enter your desired starting letters in the \"Starts with\" field and leave the other fields blank. For example, typing \"re\" returns all words starting with \"re\" — like \"real\", \"reason\", \"recall\", \"reduce\", and thousands more.",
+    a: "Enter your desired starting letters in the \"Starts with\" field and leave the other fields blank. For example, typing \"re\" finds words starting with \"re\" — like \"real\", \"reason\", \"recall\", \"reduce\", and thousands more.",
   },
   {
     q: "Can I combine multiple filters?",
@@ -35,53 +35,20 @@ const FAQS = [
 export default function WordFinderPage() {
   return (
     <ToolPageLayout
-      title="Word Finder"
+      title="Prefix and Suffix Word Finder"
       eyebrow="Pattern Search Tool"
       description="Search 172,823 English words by starting letter, ending suffix, contained letters, and length. Perfect for crossword clues, vocabulary building, and word puzzles."
       canonical="/word-finder"
       faqs={FAQS}
       seoContent={
         <>
-          <h2>Find Words by Pattern — Free Word Search Tool</h2>
-          <p>
-            WordForge&apos;s Word Finder is a free online tool for searching the
-            English dictionary by pattern. Unlike the unscrambler (which takes a rack
-            of letters and finds all possible words), the Word Finder lets you specify
-            structural constraints — prefix, suffix, contained letters, and length —
-            and returns every word that matches. This makes it the ideal tool for
-            crossword puzzles, vocabulary building, spelling games, and any situation
-            where you know part of a word but not the whole thing.
-          </p>
-          <p>
-            To use the Word Finder, enter your constraints in the filter fields above.
-            You can combine any number of filters: for example, set &quot;Starts
-            with&quot; to &quot;re&quot;, &quot;Contains&quot; to &quot;ar&quot;,
-            &quot;Ends with&quot; to &quot;ing&quot;, and length to 5–8 letters. The
-            finder instantly returns every matching word from our 172,823 word
-            dictionary. Results are sorted alphabetically with their Scrabble scores
-            shown for reference.
-          </p>
-
-          <h3>Using the Word Finder for Crossword Puzzles</h3>
-          <p>
-            Crossword clues often give you a partial word with some letters filled in
-            and blanks for the rest. For example, the clue &quot;_A_I_&quot; (5 letters
-            with A in position 2 and I in position 4) could be &quot;BASIN&quot;,
-            &quot;RADIO&quot;, &quot;PAPIL&quot;, or dozens of other words. To solve
-            this with the Word Finder:
-          </p>
-          <ul>
-            <li>Set &quot;Contains&quot; to &quot;a&quot;</li>
-            <li>Set &quot;Contains&quot; to &quot;i&quot; (each filter takes one letter)</li>
-            <li>Set length to 5</li>
-            <li>Browse the results for words that fit your clue&apos;s meaning</li>
-          </ul>
-          <p>
-            For longer patterns, combine the &quot;Starts with&quot; and &quot;Ends
-            with&quot; filters. If you know a 9-letter word starts with &quot;cross&quot;
-            and ends with &quot;d&quot;, set those filters and length 9 — you&apos;ll
-            get &quot;crossword&quot; and &quot;crossroad&quot;.
-          </p>
+          <h2>How to combine a prefix, suffix and length</h2>
+          <p>Try <strong>RE</strong> in Starts with and <strong>ING</strong> in Ends with. Set both length fields to seven. READING and REARING both fit. Add <strong>AD</strong> under Contains to keep READING and rule out REARING.</p>
+          <p>For a broader search, clear the length restriction but keep the prefix and suffix. Results appear alphabetically. If you hit the result limit, narrow the search or raise the limit to see more matches.</p>
+          <p>Compare <a href="/words-ending-with/ing/">words ending in ING</a> with <a href="/words-ending-with/ness/">words ending in NESS</a>. These filters match spelling. For example, SING ends in ING even though removing those letters leaves no base verb. For practice with meaning, print the <a href="/worksheets/#affixes">affix worksheet</a>.</p>
+          <h3>When the crossword gives you exact positions</h3>
+          <p>Use the <a href="/crossword-solver/">Crossword Solver</a> for <code>_A_I_</code>. The clue “wash bowl” points to BASIN. “Broadcast receiver” points to RADIO. Both have A second and I fourth.</p>
+          <p>Contains searches for adjacent letters. Entering AI would find TRAIN and miss both BASIN and RADIO. Each underscore in a crossword pattern holds exactly one square open.</p>
 
           <h3>Using the Word Finder for Vocabulary Building</h3>
           <p>
@@ -96,10 +63,9 @@ export default function WordFinderPage() {
           <h3>Using the Word Finder for Scrabble Practice</h3>
           <p>
             Serious Scrabble players memorize word lists. Use the Word Finder to
-            generate those lists: all 2-letter words (essential for parallel plays),
-            all 3-letter words containing Q (for Q-without-U strategy), all 7-letter
+            build lists for practice. Try three-letter words containing Q or seven-letter
             words starting with common bingo stems like &quot;SATINE&quot; or
-            &quot;RETAIN&quot;. Copy the list with one click and study it offline.
+            &quot;RETAIN&quot;. Use Copy shown to save the displayed matches in your notes.
           </p>
 
           <h3>Common Suffixes to Explore</h3>

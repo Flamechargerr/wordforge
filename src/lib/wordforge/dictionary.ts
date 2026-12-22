@@ -1,12 +1,4 @@
-/**
- * Client-side dictionary loader.
- *
- * Loads /data/word-index.json (a signature->words map) on first use,
- * caches it for the session, and exposes the solver API.
- *
- * The JSON is ~8.5MB raw / ~2.3MB gzipped (served automatically by Next.js).
- */
-
+/** Load the default ENABLE list or the optional extended index once per page. */
 import type { Dictionary, WordEntry } from './types';
 import { calculateScrabbleScore, calculateWWFScore } from './scrabble';
 
@@ -17,14 +9,29 @@ interface RawIndex {
 
 const loads = new Map<boolean, Promise<Dictionary>>();
 
+async function saveInitialDictionary(path: string, response: Response) {
+  const cache = await caches.open("wordforge-v5");
+  await cache.put(path, response);
+}
+
 /** Load and build the dictionary index. Cached after first call. */
 export function loadDictionary(extended = false): Promise<Dictionary> {
   const cached = loads.get(extended);
   if (cached) return cached;
 
   const dictPromise = (async () => {
-    const res = await fetch(extended ? '/data/word-index.json?v=2' : '/data/enable.json?v=1', { priority: 'high' });
+    let firstLoad = false;
+    try {
+      firstLoad = process.env.NODE_ENV === "production" && typeof window !== "undefined" &&
+        "serviceWorker" in navigator && !navigator.serviceWorker.controller;
+    } catch { /* Some browsers restrict service workers in private contexts. */ }
+    const path = extended ? '/data/word-index.json?v=2' : '/data/enable.json?v=1';
+    const res = await fetch(path, { priority: 'high' });
     if (!res.ok) throw new Error(`Failed to load dictionary: ${res.status}`);
+    // Capture the initial response without a second multi-megabyte download.
+    if (firstLoad && res.status === 200 && !res.redirected) {
+      void saveInitialDictionary(path, res.clone()).catch(() => {});
+    }
     const data = (await res.json()) as RawIndex;
 
     const index = new Map<string, string[]>();

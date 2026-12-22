@@ -11,6 +11,7 @@ import {
   untilMidnight,
   type Rounds,
 } from "@/lib/wordforge/daily";
+import { Share } from "@/components/games/share";
 import { useDaily } from "./use-daily";
 
 function Countdown() {
@@ -74,7 +75,6 @@ function Play({
   const puzzle = round(day)[index];
   const answered = results.length > index;
   const [wrong, setWrong] = useState(false);
-  const [share, setShare] = useState("");
   const focus = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
   const step = stage(p);
@@ -86,14 +86,13 @@ function Play({
   function act(action: boolean | "next") {
     focus.current = true;
     setWrong(false);
-    setShare("");
     move(action);
   }
   const url = "https://wordforge.in/practice/#day-" + String(day).padStart(5, "0");
   const text =
     results.length === 3
-      ? `I solved ${score(p)}/3 in WordForge’s daily scramble ${results.map((ok) => (ok ? "🟩" : "⬜")).join("")}. Try the same round! ${url}`
-      : `Can you solve these three scrambled words? ${url}`;
+      ? `I solved ${score(p)}/3 in WordForge’s daily scramble ${results.map((ok) => (ok ? "🟩" : "⬜")).join("")}. Try the same round!`
+      : `Can you solve these three scrambled words?`;
 
   return (
     <div ref={panel}>
@@ -181,24 +180,24 @@ function Play({
           <p className="text-sm">
             {results.map((ok, i) => i + 1 + (ok ? " ✓ Solved" : " · Revealed")).join("  /  ")}
           </p>
+          {score(p) === 3 && <p className="mt-2 font-bold text-primary">Perfect round · All three solved</p>}
         </div>
       )}
-      <button
-        className="min-h-11 text-sm font-semibold text-primary underline"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            setShare("Copied!");
-          } catch {
-            setShare(text);
-          }
-        }}
-      >
-        {results.length === 3 ? "Copy score and challenge link" : "Copy link to challenge a friend"}
-      </button>
-      <p className="break-words text-sm" role="status">
-        {share && (share === "Copied!" ? share : "Copy manually · " + share)}
-      </p>
+      <Share
+        key={step}
+        url={url}
+        message={text}
+        copyLabel={results.length === 3 ? "Copy score and challenge link" : "Copy link to challenge a friend"}
+        card={
+          results.length === 3
+            ? {
+                title: "Daily scramble",
+                result: score(p) + " / 3",
+                label: dateLabel(day) + " · Try the same round",
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }
@@ -223,7 +222,10 @@ export function Daily() {
       {day !== today && (
         <>
           <p className="text-sm">Past rounds don’t add to daily totals or streaks.</p>
-          <a className="inline-flex min-h-11 items-center font-semibold text-primary underline" href="#main-content">
+          <a
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+            href="#main-content"
+          >
             Return to today’s puzzle
           </a>
         </>
@@ -248,6 +250,13 @@ export function Daily() {
         move={(action) => dispatch.current({ view, action })}
       />
       <Activity today={today} rounds={rounds} />
+      {total > 0 && (
+        <p className="pt-2 text-sm font-semibold">
+          Milestones · First day complete{longest >= 3 && " · Three days in a row"}
+          {longest >= 7 && " · Full week"}
+          {total >= 30 && " · 30 days played"}
+        </p>
+      )}
       <details className="text-sm">
         <summary className="min-h-11 cursor-pointer py-3 font-medium">Score history &amp; saved data</summary>
         <p>Finish all three words on the day to count it, even at 0/3. Scores stay in this browser.</p>

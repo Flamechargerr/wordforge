@@ -143,13 +143,9 @@ export function ToolPageLayout({
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16">
           <h2 className="text-xl font-bold tracking-tight mb-4">Other WordForge Tools</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <ToolLink href="/unscramble" label="Word Unscrambler" desc="Find words from letters" />
-            <ToolLink href="/word-finder" label="Word Finder" desc="Search by pattern" />
-            <ToolLink href="/anagram-solver" label="Anagram Solver" desc="Perfect anagrams" />
-            <ToolLink href="/wordle-helper" label="Wordle Helper" desc="5-letter hints" />
-            <ToolLink href="/scrabble-score" label="Scrabble Score" desc="Tile calculator" />
-            <ToolLink href="/word-counter" label="Word Counter" desc="Count & analyze" />
-            <ToolLink href="/jumble-solver" label="Jumble Solver" desc="Unjumble letters" />
+            {tools.filter(tool => tool.href !== canonical.replace(/\/$/, "")).map(tool =>
+              <ToolLink key={tool.href} {...tool} href={tool.href + "/"} />
+            )}
           </div>
         </section>
       </main>
@@ -157,6 +153,17 @@ export function ToolPageLayout({
     </>
   );
 }
+
+const tools = [
+  { href: "/unscramble", label: "Word Unscrambler", desc: "Find words from letters" },
+  { href: "/word-finder", label: "Word Finder", desc: "Search by pattern" },
+  { href: "/anagram-solver", label: "Anagram Solver", desc: "Perfect anagrams" },
+  { href: "/wordle-helper", label: "Wordle Helper", desc: "5-letter hints" },
+  { href: "/scrabble-score", label: "Scrabble Score", desc: "Tile calculator" },
+  { href: "/word-counter", label: "Word Counter", desc: "Count & analyze" },
+  { href: "/jumble-solver", label: "Jumble Solver", desc: "Unjumble letters" },
+  { href: "/crossword-solver", label: "Crossword Solver", desc: "Match letters in fixed positions" },
+];
 
 function ToolLink({ href, label, desc }: { href: string; label: string; desc: string }) {
   return (

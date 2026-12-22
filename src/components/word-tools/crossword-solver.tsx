@@ -10,7 +10,7 @@ import { useDictionary } from "./use-dictionary";
 import { WordTile } from "./word-tile";
 import { makeWordEntry } from "@/lib/wordforge/dictionary";
 
-const EXAMPLES = ["c___s", "s_a_e", "p_z_a", "b_d_", "_a_k_"];
+const EXAMPLES = ["_a_i_", "c___s", "s_a_e", "p_z_a", "b_d_", "_a_k_"];
 
 export function CrosswordSolver() {
   const { dictionary, loading, error } = useDictionary();
@@ -33,7 +33,7 @@ export function CrosswordSolver() {
       const regex = new RegExp(`^${clean.replace(/_/g, ".")}$`);
       const matched = dictionary.wordList
         .filter((w) => regex.test(w))
-        .slice(0, 300);
+        .slice(0, 301);
 
       setResults(matched.map(makeWordEntry));
     },
@@ -52,16 +52,16 @@ export function CrosswordSolver() {
 
   const copyAll = useCallback(() => {
     if (results.length === 0) return;
-    const text = results.map((w) => w.word.toUpperCase()).join("\n");
+    const text = results.slice(0, 300).map((w) => w.word.toUpperCase()).join("\n");
     navigator.clipboard.writeText(text).then(() => {
-      toast.success(`Copied ${results.length} words`);
+      toast.success(`Copied ${Math.min(300, results.length)} words`);
     });
   }, [results]);
 
   if (error) return <div className="text-destructive text-sm">Failed to load dictionary.</div>;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 [&_button]:min-h-11 [&_button]:min-w-11">
       <div className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">
         Enter your crossword pattern using <strong className="text-foreground">letters</strong> for
         known positions and <strong className="text-foreground">underscores (_)</strong> for unknown
@@ -96,7 +96,7 @@ export function CrosswordSolver() {
               inputRef.current?.focus();
             }}
             aria-label="Clear pattern"
-            className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9"
+            className="absolute right-2 top-1/2 -translate-y-1/2 h-11 w-11"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -118,7 +118,7 @@ export function CrosswordSolver() {
                 setPattern(ex);
                 inputRef.current?.focus();
               }}
-              className="rounded-md border border-border bg-card px-2 py-1 text-xs font-mono font-medium text-foreground hover:border-primary hover:bg-accent transition-colors"
+              className="min-h-11 min-w-11 rounded-md border border-border bg-card px-2 py-1 text-xs font-mono font-medium text-foreground hover:border-primary hover:bg-accent transition-colors"
             >
               {ex}
             </button>
@@ -129,7 +129,7 @@ export function CrosswordSolver() {
       {!loading && hasPattern && (
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border">
           <Badge variant="default" className="bg-primary/15 text-primary hover:bg-primary/20">
-            {results.length} word{results.length !== 1 ? "s" : ""} match
+            {results.length > 300 ? "First 300 matches" : results.length === 1 ? "1 match" : results.length + " matches"}
           </Badge>
           {results.length > 0 && (
             <Button variant="outline" size="sm" onClick={copyAll}>Copy all</Button>
@@ -155,7 +155,7 @@ export function CrosswordSolver() {
 
       {!loading && results.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {results.map((w, i) => (
+          {results.slice(0, 300).map((w, i) => (
             <WordTile key={w.word} word={w.word} score={w.score} index={i} size="sm" />
           ))}
         </div>

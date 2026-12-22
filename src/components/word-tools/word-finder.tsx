@@ -75,7 +75,19 @@ export function WordFinder() {
   if (error) return <div className="text-destructive text-sm">Failed to load dictionary.</div>;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 [&_button]:min-h-11">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <span className="font-semibold">Try a search</span>
+        {[
+          { label: "Starts with UN", start: "un", end: "", length: 6 },
+          { label: "Ends in NESS", start: "", end: "ness", length: 8 },
+          { label: "RE…ING", start: "re", end: "ing", length: 7 },
+        ].map(({label, start, end, length}) =>
+          <button key={label} className="rounded-xl border px-3 font-semibold hover:bg-muted"
+            onClick={() => {
+              setPrefix(start); setContains(""); setSuffix(end); setMinLength(length); setMaxLength(length);
+            }}>{label} · {length}</button>)}
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Starts with</Label>
@@ -84,7 +96,7 @@ export function WordFinder() {
             onChange={(e) => setPrefix(e.target.value)}
             placeholder="re"
             maxLength={8}
-            className="h-10"
+            className="h-11"
           />
         </div>
         <div className="space-y-1.5">
@@ -94,7 +106,7 @@ export function WordFinder() {
             onChange={(e) => setContains(e.target.value)}
             placeholder="ar"
             maxLength={8}
-            className="h-10"
+            className="h-11"
           />
         </div>
         <div className="space-y-1.5">
@@ -104,7 +116,7 @@ export function WordFinder() {
             onChange={(e) => setSuffix(e.target.value)}
             placeholder="ing"
             maxLength={8}
-            className="h-10"
+            className="h-11"
           />
         </div>
       </div>
@@ -119,7 +131,7 @@ export function WordFinder() {
               max={15}
               aria-label="Minimum length" value={minLength}
               onChange={(e) => setMinLength(Number(e.target.value) || 2)}
-              className="h-10 w-16"
+              className="h-11 w-16"
             />
             <span className="text-muted-foreground">to</span>
             <Input
@@ -128,14 +140,14 @@ export function WordFinder() {
               max={15}
               aria-label="Maximum length" value={maxLength}
               onChange={(e) => setMaxLength(Number(e.target.value) || 15)}
-              className="h-10 w-16"
+              className="h-11 w-16"
             />
           </div>
         </div>
         <div className="space-y-1.5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Results</Label>
           <Select value={String(limit)} onValueChange={(v) => setLimit(Number(v))}>
-            <SelectTrigger aria-label="Result limit" className="h-10 w-32">
+            <SelectTrigger aria-label="Result limit" className="h-11 w-32">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

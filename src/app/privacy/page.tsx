@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="text-muted-foreground mb-8">
-          Last updated 21 December 2026
+          Last updated 22 December 2026
         </p>
 
         <div className="prose prose-slate dark:prose-invert max-w-none">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           <p>
             <strong>Page requests.</strong> Hosting and advertising providers may receive your IP address, requested URL, referring page, browser and device information. Opening a dictionary page reveals the word in its URL.
           </p>
-          <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use order references to match a payment and deliver the PDF or ZIP. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
+          <p><strong>Email orders and support.</strong> If you email us, we receive your address and message. We use custom puzzle enquiries to discuss your requested format, price and timing. Please omit personal details about participants. We use order references to match a payment and deliver the PDF or ZIP. Your bank and UPI provider process the payment. Do not send passwords or PINs.</p>
 
           <h2 className="text-xl font-semibold mt-8 mb-3">
             Cookies and Local Storage
@@ -58,8 +58,13 @@ export default function PrivacyPage() {
               <strong>Daily word scramble</strong> — This browser saves puzzle dates, progress, solved or revealed results and daily completion credit in localStorage (wf-daily:v1). We calculate scores and streaks from those records. We don’t store your typed guesses or send results to a WordForge server. Other tabs and people using this browser profile can see saved progress. It stays here until cleared or removed by the browser. To erase it, open <a className="underline" href="/practice/">Practice</a>, expand “Score history &amp; saved data” and confirm “Clear game history”. If storage is blocked or full, new progress may disappear on refresh.
             </li>
             <li>
-              <strong>Dictionary cache</strong> — The 172,823-word dictionary is cached
-              in memory and may remain in browser Cache Storage alongside pages, styles and scripts for offline use. Clear site data to remove these files.
+              <strong>Daily word ladder</strong> — We keep one daily ladder in localStorage (wf-ladder:v1) with the date, accepted words in your path and whether you used a hint. The next daily game you play replaces it. Use “Clear saved ladder” on the <a href="/word-ladder/" className="underline">ladder page</a> to erase it. Past ladders, quiz answers and sprint entries stay in memory only.
+            </li>
+            <li>
+              <strong>Sharing</strong> — Copying a challenge or saving a scorecard happens on your device. Opening WhatsApp sends the prepared message and link to WhatsApp. System sharing passes them to your device’s share menu. Messages can include a score, a puzzle date or sorted rack letters. Avoid using private information in custom racks.
+            </li>
+            <li>
+              <strong>Offline files</strong> — Your browser can keep the homepage, Word Unscrambler and Practice page in Cache Storage, along with scripts, styles, fonts and dictionary files. Availability depends on browser settings and free space. Clear site data to remove these files and local game history.
             </li>
           </ul>
           <p>

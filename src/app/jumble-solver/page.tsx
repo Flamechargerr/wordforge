@@ -5,7 +5,7 @@ import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-p
 export const metadata: Metadata = toolPageMetadata({
   title: "Jumble Solver — Unjumble Letters for Newspaper Puzzles",
   description:
-    "Free jumble solver for newspaper and online jumble puzzles. Type the scrambled letters and instantly find every valid word. Includes daily jumble examples and strategy tips. No signup.",
+    "Unjumble 2–12 letters, compare full words and shorter matches, and learn how to use circled letters to solve a final phrase.",
   canonical: "/jumble-solver",
 });
 
@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     q: "How is the Jumble Solver different from the Word Unscrambler?",
-    a: "Functionally, they're the same tool. The Jumble Solver is pre-configured for typical jumble puzzle inputs (4-7 letters, uppercase display, sorted by length). Both use the same sorted-key algorithm against the same 172,823 word dictionary. Use whichever you prefer.",
+    a: "Both start with the ENABLE list. Jumble opens with examples and length sorting. Use the Word Unscrambler for filters, a second word list or Words With Friends scoring.",
   },
   {
     q: "How do I solve the final jumble phrase?",
-    a: "After unscrambling the 4-5 base words, look at the circled letters (usually 1-2 per word). Combine those circled letters and try to form the final phrase — typically 6-10 letters. Use the Word Finder tool: set the length to the target phrase length and Contains to the circled letters.",
+    a: "Collect the letters from the circled squares of each solved word. Use the answer spaces to choose a word length. Try one word, cross off its letters and rearrange the remaining tiles for the next word.",
   },
   {
     q: "Why are my jumbled letters returning so many results?",
@@ -37,28 +37,14 @@ export default function JumbleSolverPage() {
     <ToolPageLayout
       title="Jumble Solver"
       eyebrow="Newspaper Puzzle Solver"
-      description="Type the scrambled letters from your daily jumble puzzle and instantly find every valid word. Solves newspaper jumbles, online jumble games, and jumble crosswords."
+      description="Enter 2–12 scrambled letters. Check the longest matches first, then use the clue to choose your answer."
       canonical="/jumble-solver"
       faqs={FAQS}
       seoContent={
         <>
-          <h2>Free Jumble Solver — Unjumble Letters for Daily Puzzles</h2>
-          <p>
-            WordForge&apos;s Jumble Solver is a free online tool for solving newspaper
-            jumble puzzles and other word jumble games. Type the scrambled letters from
-            today&apos;s puzzle into the search bar above, and the solver instantly
-            returns every valid English word that can be formed from those letters —
-            sorted by length so the intended answer is usually at the top.
-          </p>
-          <p>
-            The Jumble has been a daily newspaper staple since 1954, syndicated in over
-            600 newspapers worldwide. Each puzzle contains 4-5 scrambled words plus a
-            final cartoon caption that uses circled letters from those words. This
-            solver handles the first part — unscrambling the individual words. For the
-            final phrase, combine the circled letters and use our{" "}
-            <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
-            to brainstorm possible answers.
-          </p>
+          <h2>Unjumble a phrase one word at a time</h2>
+          <p>Try the clue “a frozen dessert” with the letters <strong>ECRIAMCE</strong> and spaces for a three-letter word followed by five letters. There are two Cs and two Es, so keep both pairs in the rack.</p>
+          <p>One three-letter option is ICE. Cross off I, C and E and you have A, E, M, C and R left for CREAM. The phrase ICE CREAM fits the clue. For a single word that must use every letter, try the <a href="/anagram-solver/">anagram solver</a>.</p>
 
           <h3>How to Solve a Jumble Puzzle</h3>
           <ol>
@@ -77,11 +63,7 @@ export default function JumbleSolverPage() {
               caption.
             </li>
             <li>
-              <strong>Use the Word Finder if stuck.</strong> If you can&apos;t spot the
-              final phrase, use the{" "}
-              <a href="/word-finder" className="text-primary hover:underline">Word Finder</a>{" "}
-              with Contains set to your circled letters and length matching the
-              expected phrase length.
+              <strong>Check the caption.</strong> Read the whole phrase aloud. A pun may sound like a familiar expression even when a word is spelled differently.
             </li>
           </ol>
 

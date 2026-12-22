@@ -27,16 +27,17 @@ export function ProductCard({
           <img src={image} alt={name} className="max-h-full max-w-full object-contain" loading="lazy" />
         </div>
       )}
-      <h3 className="font-bold text-base mb-1.5">{name}</h3>
+      <h2 className="font-bold text-base mb-1.5">{name}</h2>
       <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1">{description}</p>
       <div className="flex items-center justify-between gap-3 mt-auto">
         <a
           href={affiliateUrl}
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          aria-label={`Search Amazon India for ${name}`}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
         >
-          View on Amazon <ExternalLink className="h-3.5 w-3.5" />
+          Search Amazon India <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
     </div>
@@ -54,7 +55,7 @@ export function AffiliateDisclosure() {
       and make a purchase, we may receive a small commission at no extra cost to you. This
       helps keep WordForge free. We only recommend products we genuinely believe are useful.
       {" "}
-      <a href="/affiliate-disclosure" className="text-primary hover:underline">
+      <a href="/affiliate-disclosure/" className="text-primary hover:underline">
         Learn more →
       </a>
     </div>

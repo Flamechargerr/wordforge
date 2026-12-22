@@ -39,6 +39,7 @@ export default function ContactPage() {
             </a>. For a missing download or duplicate payment, reply to your original order email so we can match the payment reference.
           </p>
 
+          <p>Planning a classroom activity or event? <a href="/store/#custom">Ask about custom printable puzzles</a> with a theme and deadline.</p>
           <h2 className="text-xl font-semibold mt-8 mb-3">Common Questions</h2>
           <p>
             Before reaching out, please check our{" "}

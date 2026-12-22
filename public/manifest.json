@@ -1,7 +1,7 @@
 {
   "name": "WordForge — Word Unscrambler & Anagram Solver",
   "short_name": "WordForge",
-  "description": "Free word unscrambler, anagram solver, Wordle helper, and Scrabble score checker. 359,000+ words, instant results, no signup.",
+  "description": "Free word unscrambler, anagram solver, Wordle helper, and Scrabble score checker. 172,823 ENABLE entries, instant results, no signup.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

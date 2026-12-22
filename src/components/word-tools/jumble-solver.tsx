@@ -13,7 +13,7 @@ import type { SolverResult } from "@/lib/wordforge/types";
 import { solve } from "@/lib/wordforge/solver";
 import type { SortMode } from "@/lib/wordforge/types";
 
-const EXAMPLES = ["trubcle", "lepmna", "rathc", "kocen", "swaer", "phrogrma"];
+const EXAMPLES = ["ecriamce", "lempa", "rathc", "kcloc", "swaer", "progrma"];
 
 export function JumbleSolver() {
   const { dictionary, loading, error } = useDictionary();
@@ -62,7 +62,7 @@ export function JumbleSolver() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 [&_button]:min-h-11 [&_button]:min-w-11">
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -70,14 +70,14 @@ export function JumbleSolver() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type the jumbled letters from your newspaper puzzle..."
+          placeholder="Enter letters"
           aria-label="Jumbled letters to solve"
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          maxLength={15}
-          className="h-14 pl-12 pr-32 text-base sm:text-lg font-medium rounded-xl border-2 bg-background focus-visible:ring-primary uppercase tracking-wider"
+          maxLength={12}
+          className="h-14 pl-12 pr-24 text-base sm:text-lg font-medium rounded-xl border-2 bg-background focus-visible:ring-primary uppercase tracking-wider"
         />
         <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {input && (
@@ -91,7 +91,7 @@ export function JumbleSolver() {
                 inputRef.current?.focus();
               }}
               aria-label="Clear input"
-              className="h-9 w-9"
+              className="h-11 w-11"
             >
               <X className="h-4 w-4" />
             </Button>

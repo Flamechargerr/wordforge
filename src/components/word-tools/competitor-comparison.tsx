@@ -66,7 +66,7 @@ const ROWS: CompetitorRow[] = [
     wordhippo: false,
   },
   {
-    feature: "Works offline (after first load)",
+    feature: "Cached homepage available offline",
     wordforge: true,
     wordunscrambler: false,
     wordtips: false,

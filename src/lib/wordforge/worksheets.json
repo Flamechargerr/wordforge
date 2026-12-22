@@ -1,0 +1,254 @@
+[
+  {
+    "id": "habitats",
+    "title": "Animal homes",
+    "level": "Starter",
+    "task": "Match each home to its resident. Write one word from the bank beside each clue.",
+    "extend": "Draw a cross section of a burrow and a nest. Label one way each home protects its young.",
+    "items": [
+      [
+        "burrow",
+        "A rabbit digs this tunnel in the soil."
+      ],
+      [
+        "nest",
+        "A robin weaves this cup to hold its eggs."
+      ],
+      [
+        "hive",
+        "A beekeeper opens this home to inspect the honeycomb."
+      ],
+      [
+        "web",
+        "A spider spins this silk trap between branches."
+      ],
+      [
+        "den",
+        "A fox shelters its cubs in this hidden retreat."
+      ],
+      [
+        "pond",
+        "Frogs lay eggs in this small body of still water."
+      ],
+      [
+        "reef",
+        "Corals build this underwater shelter for many fish."
+      ],
+      [
+        "stable",
+        "A horse can spend the night in this farm building."
+      ]
+    ],
+    "notes": "Look for shelter below ground in the burrow and raised sides to hold eggs in the nest. Discuss which homes animals build and which they find."
+  },
+  {
+    "id": "opposites",
+    "title": "Opposites in action",
+    "level": "Starter",
+    "task": "Finish each contrast with a word from the bank. Underline the word that gives you the opposite meaning.",
+    "extend": "Choose a pair and write two stage directions that would make an actor move in opposite ways.",
+    "items": [
+      [
+        "shallow",
+        "The swimming pool is deep at one end and ___ at the other."
+      ],
+      [
+        "rough",
+        "The marble felt smooth but the bark felt ___."
+      ],
+      [
+        "narrow",
+        "The road was wide until it became a ___ path."
+      ],
+      [
+        "empty",
+        "The jug was full before lunch and ___ afterwards."
+      ],
+      [
+        "quiet",
+        "The crowd was loud until the conductor asked them to be ___."
+      ],
+      [
+        "heavy",
+        "One book is light but the whole box is ___."
+      ],
+      [
+        "dull",
+        "After many cuts the once sharp blade was ___."
+      ],
+      [
+        "loose",
+        "My shoelace was tight this morning but now it is ___."
+      ]
+    ],
+    "notes": "Pairs in order are deep/shallow, smooth/rough, wide/narrow, full/empty, loud/quiet, light/heavy, sharp/dull and tight/loose."
+  },
+  {
+    "id": "weather",
+    "title": "Water on the move",
+    "level": "Developing",
+    "task": "Use the word bank to label each observation. Circle the clues that describe a change of state.",
+    "extend": "Trace a drop from a puddle to a cloud and back. Use at least three words from the bank.",
+    "items": [
+      [
+        "evaporation",
+        "Liquid water becomes a gas as a wet shirt dries."
+      ],
+      [
+        "condensation",
+        "Water vapour becomes tiny drops on a cool mirror."
+      ],
+      [
+        "runoff",
+        "Rainwater flows over a hillside into a river."
+      ],
+      [
+        "frost",
+        "Ice crystals form directly from water vapour on cold grass."
+      ],
+      [
+        "hail",
+        "Balls of ice fall from a thundercloud."
+      ],
+      [
+        "mist",
+        "Tiny floating water drops make distant hills look hazy."
+      ],
+      [
+        "thaw",
+        "Frozen soil begins to soften as the ice in it melts."
+      ],
+      [
+        "drought",
+        "A long dry period leaves local water supplies low."
+      ]
+    ],
+    "notes": "Circle 1, 2, 4 and 7. A puddle shrinks by evaporation, condensation forms cloud droplets and rain returns as runoff."
+  },
+  {
+    "id": "verbs",
+    "title": "Stronger verbs for stories",
+    "level": "Developing",
+    "task": "Replace a general action with a precise verb. Write the base form from the bank that fits each scene.",
+    "extend": "Rewrite “They went across the room” twice. Make the reader feel a different mood each time.",
+    "items": [
+      [
+        "creep",
+        "Move slowly and quietly to avoid waking the baby."
+      ],
+      [
+        "dash",
+        "Run suddenly to catch a closing lift."
+      ],
+      [
+        "trudge",
+        "Walk with heavy steps through deep mud."
+      ],
+      [
+        "glide",
+        "Move smoothly across the ice without taking a step."
+      ],
+      [
+        "mutter",
+        "Speak in a low, unclear voice under your breath."
+      ],
+      [
+        "peer",
+        "Look closely through a tiny gap in the fence."
+      ],
+      [
+        "snatch",
+        "Grab a falling ticket quickly before the wind takes it."
+      ],
+      [
+        "scatter",
+        "Move apart in many directions like startled birds."
+      ]
+    ],
+    "notes": "Possible responses include 'They crept across the room' for suspense and 'They dashed across the room' for urgency."
+  },
+  {
+    "id": "affixes",
+    "title": "Build words with affixes",
+    "level": "Challenge",
+    "task": "Choose a word from the bank for each meaning. Draw a line between its base and the added beginning or ending.",
+    "extend": "Add both a prefix and a suffix to help. Explain how unhelpful differs from helpless.",
+    "items": [
+      [
+        "replay",
+        "Play a recording again."
+      ],
+      [
+        "misread",
+        "Read a word incorrectly."
+      ],
+      [
+        "unwrap",
+        "Remove the paper from a gift."
+      ],
+      [
+        "preview",
+        "See a film before its general release."
+      ],
+      [
+        "careless",
+        "Acting without enough care."
+      ],
+      [
+        "hopeful",
+        "Full of hope about what comes next."
+      ],
+      [
+        "kindness",
+        "The quality of being kind."
+      ],
+      [
+        "washable",
+        "Able to be washed without damage."
+      ]
+    ],
+    "notes": "Split as re/play, mis/read, un/wrap, pre/view, care/less, hope/ful, kind/ness and wash/able. Unhelpful offers little assistance. Helpless needs assistance."
+  },
+  {
+    "id": "festivals",
+    "title": "A festival after sunset",
+    "level": "Challenge",
+    "task": "Complete the scene using each word once. Mark the clues that you could illustrate using only light and shadow.",
+    "extend": "Describe a celebration in your area to a visitor. Include one sound, one scent and a detail about light.",
+    "items": [
+      [
+        "garland",
+        "A chain of flowers hangs around the doorway."
+      ],
+      [
+        "lantern",
+        "A portable lamp has a protective case around its light."
+      ],
+      [
+        "procession",
+        "A group walks together along a planned route in celebration."
+      ],
+      [
+        "rhythm",
+        "A repeated pattern of beats guides the dancers."
+      ],
+      [
+        "aroma",
+        "A pleasant smell rises from the spice stall."
+      ],
+      [
+        "silhouette",
+        "A dark outline of a person stands out against the lit stage."
+      ],
+      [
+        "reflection",
+        "A second image of the lights appears on the lake surface."
+      ],
+      [
+        "encore",
+        "The audience calls for one more performance at the end."
+      ]
+    ],
+    "notes": "Look for 2, 6 and 7. Accept other well-explained choices. A silhouette shows an outline while a reflection can show colour and detail."
+  }
+]

@@ -94,6 +94,7 @@ export default function UnscramblePage() {
     >
       <Solver />
       <a href="/practice/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">Try the daily word scramble →</a>
+      <a href="/word-games/" className="ml-3 inline-flex min-h-11 items-center font-semibold text-primary underline">Race a friend in a 60-second word sprint →</a>
       <details className="mt-6 rounded-xl border p-4">
         <summary className="font-semibold cursor-pointer">Browse practice racks by spelling</summary>
         <div className="word-directory">

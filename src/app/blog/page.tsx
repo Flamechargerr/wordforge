@@ -32,7 +32,7 @@ const POSTS = [
   },
   {
     slug: "highest-scoring-scrabble-words",
-    title: "Ten high-scoring Scrabble words explained",
+    title: "Highest-scoring Scrabble letters and ten word examples",
     excerpt:
       "Check ten face values and see how a blank, a premium square or a hook changes the score.",
     tag: "Scrabble",

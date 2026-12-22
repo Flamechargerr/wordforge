@@ -1,55 +1,33 @@
-// WordForge Service Worker — enables offline use after first visit.
-// The dictionary (2.3MB gzipped) is cached on first load, so the solver
-// works even without an internet connection.
+// Only these public pages are available offline. Never cache visited dictionary
+// URLs, search parameters, advertising scripts or external requests.
+const CACHE_NAME = "wordforge-v5";
+const pages = new Set(["/", "/unscramble/", "/practice/"]);
+const dictionaries = new Set([
+  "/data/enable.json?v=1",
+  "/data/word-index.json?v=2",
+  "/data/word-definitions.json?v=2",
+]);
 
-const CACHE_NAME = "wordforge-v4";
-const CORE_ASSETS = [
-  "/",
-  "/favicon.svg",
-  "/manifest.json",
-];
-
-// Install: cache core assets (but NOT the dictionary — it's 8.6MB,
-// cache it on first fetch instead to avoid slowing down install)
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
-  self.skipWaiting();
+self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys().catch(() => []);
+    await Promise.all(keys.filter(key => /^wordforge-v[1-4]$/.test(key)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// Activate: clean up old caches
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key.startsWith("wordforge-") && key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-// Fetch: cache-first for static assets, network-first for pages
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const { request } = event;
   const url = new URL(request.url);
-
-  // Only handle GET requests
-  if (request.method !== "GET") return;
-
-  // Skip cross-origin requests (analytics, ads, fonts)
-  if (url.origin !== self.location.origin) return;
-
-  const hashed = url.pathname.startsWith("/_next/static/");
-  const page = request.mode === "navigate";
-  const dictionary = ["/data/enable.json", "/data/word-index.json", "/data/word-definitions.json"].includes(url.pathname);
-  if (!page && !hashed && !dictionary) return;
-  if (request.headers.has("range") || (page && url.search)) return;
+  if (request.method !== "GET" || url.origin !== self.location.origin || request.headers.has("range")) return;
+  const asset = url.pathname.startsWith("/_next/static/") && !url.search;
+  const page = request.mode === "navigate" && pages.has(url.pathname) && !url.search;
+  if (!asset && !page && !dictionaries.has(url.pathname + url.search)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME).catch(() => null);
-    if (hashed) {
+    if (asset) {
       const hit = await cache?.match(request);
       if (hit) return hit;
     }
@@ -57,12 +35,9 @@ self.addEventListener("fetch", (event) => {
     try {
       response = await fetch(request);
     } catch {
-      return (await cache?.match(request)) ??
-        (page ? await cache?.match("/") : undefined) ?? Response.error();
+      return (await cache?.match(request)) ?? Response.error();
     }
-    // Never persist arbitrary browsing history or redirect responses.
-    if (cache && response.status === 200 && !response.redirected &&
-        (hashed || dictionary || url.pathname === "/")) {
+    if (cache && response.status === 200 && !response.redirected) {
       await cache.put(request, response.clone()).catch(() => {});
     }
     return response;
