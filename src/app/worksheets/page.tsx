@@ -23,6 +23,9 @@ export default function Worksheets() {
           Choose a level and print page one for each learner. Keep page two for answers and teaching notes.
           Free for home and classroom use, with no sign-up.
         </p>
+        <a className="mb-4 inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4" href="/classroom/">
+          Teach a four-session vocabulary sequence
+        </a>
         <nav className="mb-6 flex flex-wrap gap-2" aria-label="Jump to a level">
           {sheets
             .filter((_, i) => i % 2 === 0)

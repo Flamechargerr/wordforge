@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Tool pages
   const toolPages = [
     "/tools", ...tools.map(([slug]) => "/tools/" + slug),
-    "/word-ladder", "/word-games", "/worksheets",
+    "/word-ladder", "/word-games", "/worksheets", "/classroom",
     "/adventures", "/store", "/word-search-generator", "/crossword-generator",
     ...catalog.map(p => `/store/${p.slug}`),
     "/unscramble", "/word-finder", "/anagram-solver", "/wordle-helper",
