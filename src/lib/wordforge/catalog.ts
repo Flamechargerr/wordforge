@@ -42,7 +42,7 @@ export function orderSubject(product: Product, kind: "request" | "reference" = "
 export function orderLink(product: Product, kind: "request" | "reference" = "request") {
   const subject = orderSubject(product, kind);
   const body = kind === "reference"
-    ? `I have a confirmed order for ${product.title} [${product.slug}], ₹${product.amount}.\nConfirmation date or order reference: \nUPI transaction reference: \nPlease deliver to the email address I used to place the order.`
+    ? `I have a confirmed order for ${product.title} [${product.slug}], ₹${product.amount}.\r\nConfirmation date or order reference: \r\nUPI transaction reference: \r\nPlease deliver to the email address I used to place the order.`
     : `I'd like to request ${product.title} [${product.slug}], listed at ₹${product.amount}. Please confirm availability, the amount due, UPI instructions and the expected delivery time before I pay.`;
   return `mailto:${orderAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

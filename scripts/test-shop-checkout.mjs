@@ -19,9 +19,13 @@ test("standalone payment reference includes the order confirmation and transacti
   const link = new URL(orderLink(pack, "reference"));
   assert.notEqual(link.searchParams.get("subject"), new URL(orderLink(pack)).searchParams.get("subject"));
   assert.match(link.searchParams.get("subject"), /\[vocabulary\] · ₹99/);
-  assert.match(link.searchParams.get("body"), /Confirmation date or order reference:/);
-  assert.match(link.searchParams.get("body"), /UPI transaction reference:/);
-  assert.match(link.searchParams.get("body"), /email address I used to place the order/);
+  assert.equal(link.searchParams.get("body"), [
+    "I have a confirmed order for Vocabulary lab [vocabulary], ₹99.",
+    "Confirmation date or order reference: ",
+    "UPI transaction reference: ",
+    "Please deliver to the email address I used to place the order.",
+  ].join("\r\n"));
+  assert.equal((link.search.match(/%0D%0A/g) ?? []).length, 3);
 });
 
 test("store does not accept unconfirmed payments or promise unverified shared contents", () => {
