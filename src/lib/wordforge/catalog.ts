@@ -24,19 +24,25 @@ export const catalog = [
     contents: "Ten puzzles per round, increasing in length from everyday objects to longer answers. Includes scoring space, a separate key and a tie-breaker.",
   },
   {
-    slug: "collection", title: "The full collection", amount: 599, count: "All 4 packs",
-    format: "444 pages · ZIP", color: "bg-[#ffe690]", mark: "PLAY",
-    description: "Get all four printable packs together. Save ₹147 compared with ordering them separately.",
-    contents: "One ZIP containing the four PDFs shown in the shop. The search, crossword and vocabulary books revisit the same 160 words in different activities. The anagrams use a separate set.",
+    slug: "collection", title: "The full collection", amount: 599, count: "Enquire first",
+    format: "Availability by email", color: "bg-[#ffe690]", mark: "PLAY",
+    description: "Ask which packs are available together before placing a collection order.",
+    contents: "The collection is enquiry only. Ask us to confirm the included PDFs and delivery time before you pay. You can try each free sample below.",
   },
 ];
 
 export const orderAddress = "tripathy.anamay23@gmail.com";
-export function orderLink(product: typeof catalog[number], paid = false) {
-  const item = `WordForge · ${product.title} (₹${product.amount})`;
-  const subject = paid ? `Payment reference · ${item}` : `Availability · ${item}`;
-  const body = paid
-    ? `I ordered ${item}. Please deliver to this email address. My UPI transaction reference is: `
-    : `I would like to order ${item}. Please confirm availability, delivery time and payment details before I pay.`;
+type Product = typeof catalog[number];
+
+export function orderSubject(product: Product, kind: "request" | "reference" = "request") {
+  const label = kind === "reference" ? "Payment reference" : "Pack request";
+  return `WordForge ${label} · ${product.title} [${product.slug}] · ₹${product.amount}`;
+}
+
+export function orderLink(product: Product, kind: "request" | "reference" = "request") {
+  const subject = orderSubject(product, kind);
+  const body = kind === "reference"
+    ? `I have a confirmed order for ${product.title} [${product.slug}], ₹${product.amount}.\nConfirmation date or order reference: \nUPI transaction reference: \nPlease deliver to the email address I used to place the order.`
+    : `I'd like to request ${product.title} [${product.slug}], listed at ₹${product.amount}. Please confirm availability, the amount due, UPI instructions and the expected delivery time before I pay.`;
   return `mailto:${orderAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

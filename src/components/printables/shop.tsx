@@ -28,7 +28,7 @@ export function Sample({slug}:{slug:string}) {
   </div>;
 }
 
-export function ProductCard({product:p}:{product:typeof catalog[number]}) {
+export function ProductCard({product:p, featured=false}:{product:typeof catalog[number]; featured?:boolean}) {
   return <article className="flex flex-col overflow-hidden rounded-3xl border bg-card">
     <a href={`/store/${p.slug}/`} className="group flex grow flex-col">
       <div className={`relative isolate flex h-48 items-center justify-center overflow-hidden text-[#113e36] ${p.color}`} aria-hidden>
@@ -40,10 +40,11 @@ export function ProductCard({product:p}:{product:typeof catalog[number]}) {
         <span className="absolute bottom-3 right-5 text-xs font-semibold">{p.format}</span>
       </div>
       <div className="p-6 pb-3">
+        {featured && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-primary">Start here</p>}
         <div className="flex flex-wrap items-start justify-between gap-2 text-xl font-bold"><h3>{p.title}</h3><span>₹{p.amount}</span></div>
         <p className="mt-2 leading-relaxed text-muted-foreground">{p.description}</p>
       </div>
-      <span className="mx-6 mb-5 mt-auto flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground">View pack <ArrowUpRight className="size-5" aria-hidden /></span>
+      <span className="mx-6 mb-5 mt-auto flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground">{p.slug === "collection" ? "Check availability" : "View pack"} <ArrowUpRight className="size-5" aria-hidden /></span>
     </a>
     {p.slug!=="collection" && <div className="mx-6 mb-4 text-sm"><Sample slug={p.slug}/></div>}
   </article>;
