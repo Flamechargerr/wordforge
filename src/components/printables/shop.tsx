@@ -19,12 +19,12 @@ export function MakerLinks() {
 
 export function Sample({slug}:{slug:string}) {
   const product = catalog.find(p=>p.slug===slug)!;
-  return <div className="flex flex-wrap items-center gap-x-3 text-sm">
+  return <div className="flex flex-wrap items-center gap-x-3 text-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
     <a download href={`/samples/${slug}.pdf`} className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-primary underline underline-offset-4">
       <Download className="size-4 shrink-0" aria-hidden />{product.title} sample (A4 PDF)
     </a>
     <a download href={`/samples/${slug}-letter.pdf`} aria-label={`US Letter PDF · ${product.title} sample`}
-      className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">US Letter PDF</a>
+      className="inline-flex min-h-11 items-center rounded-lg font-semibold text-primary underline underline-offset-4">US Letter PDF</a>
   </div>;
 }
 

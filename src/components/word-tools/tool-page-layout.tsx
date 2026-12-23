@@ -19,6 +19,8 @@ interface ToolPageLayoutProps {
   faqs: { q: string; a: string }[];
   /** Canonical path, e.g. "/unscramble" */
   canonical: string;
+  /** Place the existing recommendation after the tool instead of after FAQs. */
+  sampleAfterTool?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export function ToolPageLayout({
   seoContent,
   faqs,
   canonical,
+  sampleAfterTool = false,
 }: ToolPageLayoutProps) {
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -97,6 +100,8 @@ export function ToolPageLayout({
           </div>
         </section>
 
+        {sampleAfterTool && <ToolRecommendation canonical={canonical} sampleFirst />}
+
         <AdSlot slot={`${canonical.slice(1)}-after-tool`} format="horizontal" />
 
         {/* SEO Content */}
@@ -137,7 +142,7 @@ export function ToolPageLayout({
           </section>
         )}
 
-        <ToolRecommendation canonical={canonical} />
+        {!sampleAfterTool && <ToolRecommendation canonical={canonical} />}
 
         {/* Cross-links to other tools */}
         <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 pb-16">

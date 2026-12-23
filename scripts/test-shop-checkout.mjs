@@ -34,3 +34,12 @@ test("store does not accept unconfirmed payments or promise unverified shared co
   assert.match(checkout, /Reply in your confirmation thread/);
   assert.match(checkout, /Delivery is not automatic/);
 });
+
+test("the featured mobile sample paths point to A4 and US Letter PDFs", () => {
+  for (const slug of ["anagrams", "vocabulary"]) {
+    for (const format of ["", "-letter"]) {
+      const sample = readFileSync(`public/samples/${slug}${format}.pdf`);
+      assert.equal(sample.subarray(0, 5).toString(), "%PDF-");
+    }
+  }
+});

@@ -28,7 +28,7 @@ const recommendations = new Map([
   }],
 ]);
 
-export function ToolRecommendation({ canonical }: { canonical: string }) {
+export function ToolRecommendation({ canonical, sampleFirst = false }: { canonical: string; sampleFirst?: boolean }) {
   const match = recommendations.get(canonical.replace(/\/+$/, ""));
   if (!match) return null;
 
@@ -43,17 +43,18 @@ export function ToolRecommendation({ canonical }: { canonical: string }) {
             {product.mark}
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Optional paid printable</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{sampleFirst ? "Free sample · optional paid pack" : "Optional paid printable"}</p>
             <h2 id="printable-title" className="text-lg font-bold tracking-tight">{product.title}</h2>
             <p className="text-sm">{product.count} · {product.format}</p>
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed">{match.copy}</p>
         <div className="my-3 flex flex-col items-stretch gap-1 text-sm sm:flex-row sm:items-center sm:gap-5 [&_a]:justify-center [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-primary">
-          <a href={`/store/${product.slug}/`} className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:underline">
+          {sampleFirst && <Sample slug={product.slug} />}
+          <a href={`/store/${product.slug}/`} className={`inline-flex min-h-11 items-center rounded-lg px-4 font-semibold hover:underline ${sampleFirst ? "border border-border" : "bg-primary text-primary-foreground"}`}>
             View pack · ₹{product.amount}
           </a>
-          <Sample slug={product.slug} />
+          {!sampleFirst && <Sample slug={product.slug} />}
         </div>
         <p className="text-sm text-muted-foreground">Online tools and samples are free. Purchases are optional. We verify UPI payments manually before emailing the PDF.</p>
       </div>

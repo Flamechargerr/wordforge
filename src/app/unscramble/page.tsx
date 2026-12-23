@@ -40,6 +40,7 @@ export default function UnscramblePage() {
       eyebrow="Free Online Tool"
       description="Enter 2–12 letters. Use ? or * for a blank tile. Filter by length or sort by score."
       canonical="/unscramble"
+      sampleAfterTool
       faqs={FAQS}
       seoContent={
         <>

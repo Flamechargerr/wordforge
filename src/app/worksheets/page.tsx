@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
-import { MakerLinks } from "@/components/printables/shop";
+import { MakerLinks, Sample } from "@/components/printables/shop";
+import { catalog } from "@/lib/wordforge/catalog";
 import sheets from "@/lib/wordforge/worksheets.json";
 
 export const metadata = {
@@ -11,6 +12,7 @@ export const metadata = {
 };
 
 export default function Worksheets() {
+  const vocabulary = catalog.find(pack => pack.slug === "vocabulary")!;
   return (
     <>
       <SiteHeader />
@@ -74,6 +76,12 @@ export default function Worksheets() {
             </article>
           ))}
         </div>
+        <aside aria-labelledby="worksheet-printable-sample" className="mt-6 rounded-2xl border bg-card p-4 print:hidden sm:p-5">
+          <h2 id="worksheet-printable-sample" className="text-lg font-bold">Try a coastal vocabulary worksheet</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Match eight words to their meanings, then write a sentence. The sample is free.</p>
+          <Sample slug={vocabulary.slug} />
+          <a href={`/store/${vocabulary.slug}/`} className="inline-flex min-h-11 items-center rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View the optional pack · ₹{vocabulary.amount}</a>
+        </aside>
         <h2 className="mb-3 mt-9 text-2xl font-bold">Plan a ten-minute vocabulary lesson</h2>
         <p className="mb-3 max-w-3xl">
           Give pairs two minutes to predict meanings from the word bank. Allow five minutes to solve the
