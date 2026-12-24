@@ -91,6 +91,7 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold mb-3">Make a puzzle to print</h2>
           <MakerLinks />
           <a className="mr-5 mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/worksheets/">Free vocabulary worksheets with answers →</a>
+          <a className="mr-5 mt-3 inline-flex min-h-11 items-center font-semibold text-primary underline" href="/word-ladder/#printable-ladders">Print six free word ladders</a>
           <a href="/store/" className="mt-4 inline-block font-semibold text-primary underline">Browse printable packs and free samples →</a>
         </section>
         <ToolRecommendation canonical="/" />

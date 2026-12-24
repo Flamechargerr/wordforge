@@ -18,11 +18,63 @@ import type { SortMode } from "@/lib/wordforge/types";
 interface SolverProps {
   initialInput?: string;
   autoFocus?: boolean;
+  enableRackShare?: boolean;
 }
 
 const EXAMPLES = ["listen", "triangle", "cinema", "aster"];
 
-export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
+function RackShare({ rack }: { rack: string }) {
+  const url = `https://wordforge.in/unscramble/#letters=${rack}`;
+  const [notice, setNotice] = useState<"copied" | "manual" | null>(null);
+  const [sharing, setSharing] = useState(false);
+
+  async function share() {
+    setNotice(null);
+    setSharing(true);
+    try {
+      try {
+        const data = { url };
+        if (typeof navigator.share === "function" && (!navigator.canShare || navigator.canShare(data))) {
+          await navigator.share(data);
+          return;
+        }
+      } catch (error) {
+        if ((error as Error | null)?.name === "AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        setNotice("copied");
+      } catch {
+        setNotice("manual");
+      }
+    } finally {
+      setSharing(false);
+    }
+  }
+
+  return (
+    <div className="min-w-0 max-w-full">
+      <Button type="button" variant="outline" size="sm" onClick={share} disabled={sharing}>
+        Share these letters
+      </Button>
+      <p role="status" className="mt-1.5 text-xs text-muted-foreground empty:sr-only">
+        {notice === "copied" ? "Link copied." : notice === "manual" ? "Copy this link manually." : ""}
+      </p>
+      {notice === "manual" && (
+        <Input
+          aria-label="Share link"
+          value={url}
+          readOnly
+          className="mt-1.5 h-11 w-full max-w-full text-base"
+          onFocus={(e) => e.currentTarget.select()}
+          onClick={(e) => e.currentTarget.select()}
+        />
+      )}
+    </div>
+  );
+}
+
+export function Solver({ initialInput = "", autoFocus = true, enableRackShare = false }: SolverProps) {
   const [extended, setExtended] = useState(false);
   const { dictionary, loading, error } = useDictionary(extended);
   const [input, setInput] = useState(initialInput);
@@ -36,6 +88,8 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
   const [minLength, setMinLength] = useState(2);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const trimmedRack = input.trim();
+  const shareRack = /^[a-zA-Z]{2,12}$/.test(trimmedRack) ? trimmedRack.toLowerCase() : null;
 
   const validLetters = useMemo(
     () => (input.match(/[a-z?*]/gi) ?? []).length,
@@ -368,9 +422,15 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
               </Badge>
             )}
           </div>
-          <Button variant="outline" size="sm" onClick={handleCopyAll}>
-            Copy all
-          </Button>
+          <div className="flex min-w-0 flex-wrap items-start gap-2">
+            <Button variant="outline" size="sm" onClick={handleCopyAll}>
+              Copy all
+            </Button>
+            {enableRackShare && shareRack && result.input === shareRack && <RackShare key={shareRack} rack={shareRack} />}
+          </div>
+          {enableRackShare && !shareRack && (
+            <p className="w-full text-xs text-muted-foreground">Share links require 2–12 letters A–Z, with no blanks or other characters.</p>
+          )}
         </div>
       )}
 

@@ -76,6 +76,9 @@ export default function Worksheets() {
             </article>
           ))}
         </div>
+        <a href="/word-ladder/#printable-ladders" className="mt-5 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+          Print six word ladders with an answer key
+        </a>
         <aside aria-labelledby="worksheet-printable-sample" className="mt-6 rounded-2xl border bg-card p-4 print:hidden sm:p-5">
           <h2 id="worksheet-printable-sample" className="text-lg font-bold">Try a coastal vocabulary worksheet</h2>
           <p className="mt-1 text-sm text-muted-foreground">Match eight words to their meanings, then write a sentence. The sample is free.</p>

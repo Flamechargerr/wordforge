@@ -1,0 +1,8 @@
+[
+  {"name":"Cooling off","route":["FIRE","FINE","LINE","LIME"],"hints":["A penalty you might pay","A row of people waiting"]},
+  {"name":"Down to the lawn","route":["TOWN","DOWN","DAWN","LAWN"],"hints":["The opposite of up","First light of the day"]},
+  {"name":"A short walk","route":["MILE","MICE","RICE","RIDE","SIDE"],"hints":["More than one mouse","A grain often served with curry","Travel on a bicycle"]},
+  {"name":"At the dock","route":["BOAT","BOOT","BOOK","LOOK","LOCK"],"hints":["Footwear that covers the ankle","Something with pages to read","Direct your eyes toward something"]},
+  {"name":"In the barnyard","route":["BARK","BARN","BORN","WORN","WORD"],"hints":["A farm building for animals or hay","Brought into the world","Made thin or shabby by use"]},
+  {"name":"Making a bracelet","route":["HARD","HAND","BAND","BEND","BEAD"],"hints":["The part of your body with fingers","A group of musicians","Curve instead of staying straight"]}
+]
