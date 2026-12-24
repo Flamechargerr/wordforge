@@ -35,7 +35,7 @@ export default async function Pack(props:Props) {
           <p className="text-sm text-muted-foreground">For personal or classroom use. Digital delivery by email. You may print copies for your own class.</p>
           <section aria-labelledby="email-checkout" className="rounded-2xl border bg-card p-5">
             <h2 id="email-checkout" className="text-xl font-bold">How to order</h2>
-            <p className="mt-2 text-3xl font-bold">₹{p.amount} <span className="text-sm font-medium text-muted-foreground">{collection ? "listed price · confirm availability" : "one-time payment"}</span></p>
+            <p className="mt-2 text-3xl font-bold">₹{p.amount} <span className="text-sm font-medium text-muted-foreground">listed price · confirm availability</span></p>
             <p className="my-3 text-sm font-semibold">Don’t pay until we confirm your order by email.</p>
             <a href={orderLink(p)} className="flex min-h-11 items-center justify-center rounded-xl bg-primary p-3 text-center font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{collection ? "Ask about the collection by email" : `Request ${p.title} by email · ₹${p.amount}`}</a>
             <details className="mt-2 text-sm leading-relaxed">

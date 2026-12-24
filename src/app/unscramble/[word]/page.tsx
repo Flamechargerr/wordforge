@@ -26,12 +26,12 @@ export function generateMetadata({ params }: { params: Promise<{ word: string }>
     return {
       title: `Unscramble ${decoded.toUpperCase()} — ${count} Words from ${decoded.toUpperCase()}`,
       description: `Unscramble ${decoded.toUpperCase()} into ${count} ENABLE entries. Find anagrams, Scrabble score (${scrabbleScore} pts), and the longest words from the letters ${decoded.toUpperCase()}. Free, instant, no signup.`,
-      alternates: { canonical: `/unscramble/${decoded}` },
+      alternates: { canonical: `/unscramble/${decoded}/` },
       robots: { index: true, follow: true },
       openGraph: {
         title: `Unscramble ${decoded.toUpperCase()} — ${count} Words Found`,
         description: `Find every word you can make from ${decoded.toUpperCase()}. ${count} words found, Scrabble score ${scrabbleScore} points.`,
-        url: `https://wordforge.in/unscramble/${decoded}`,
+        url: `https://wordforge.in/unscramble/${decoded}/`,
         type: "website",
       },
     };
@@ -83,8 +83,8 @@ export default async function UnscrambleWordPage({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://wordforge.in/" },
-      { "@type": "ListItem", position: 2, name: "Word Unscrambler", item: "https://wordforge.in/unscramble" },
-      { "@type": "ListItem", position: 3, name: `Unscramble ${word.toUpperCase()}`, item: `https://wordforge.in/unscramble/${word}` },
+      { "@type": "ListItem", position: 2, name: "Word Unscrambler", item: "https://wordforge.in/unscramble/" },
+      { "@type": "ListItem", position: 3, name: `Unscramble ${word.toUpperCase()}`, item: `https://wordforge.in/unscramble/${word}/` },
     ],
   };
 
@@ -107,7 +107,7 @@ export default async function UnscrambleWordPage({
           <nav className="text-xs text-muted-foreground mb-4" aria-label="Breadcrumb">
             <a href="/" className="hover:text-foreground">Home</a>
             <span className="mx-1.5">/</span>
-            <a href="/unscramble" className="hover:text-foreground">Unscramble</a>
+            <a href="/unscramble/" className="hover:text-foreground">Unscramble</a>
             <span className="mx-1.5">/</span>
             <span className="text-foreground uppercase">{word}</span>
           </nav>
@@ -177,8 +177,8 @@ export default async function UnscrambleWordPage({
             <h3>How to Use These Results</h3>
             <ul>
               <li><strong>Scrabble &amp; WWF:</strong> Click any word to copy it to your clipboard for pasting into your game.</li>
-              <li><strong>Crossword clues:</strong> Use the <a href="/word-finder" className="text-primary hover:underline">Word Finder</a> to filter by position.</li>
-              <li><strong>Wordle:</strong> Use our <a href="/wordle-helper" className="text-primary hover:underline">Wordle Helper</a> with your color feedback.</li>
+              <li><strong>Crossword clues:</strong> Use the <a href="/word-finder/" className="text-primary hover:underline">Word Finder</a> to filter by position.</li>
+              <li><strong>Wordle:</strong> Use our <a href="/wordle-helper/" className="text-primary hover:underline">Wordle Helper</a> with your color feedback.</li>
               <li><strong>Anagram puzzles:</strong> The anagrams above are perfect for newspaper jumble puzzles.</li>
             </ul>
           </article>
@@ -189,7 +189,7 @@ export default async function UnscrambleWordPage({
             <h2 className="text-xl font-bold tracking-tight mb-4">Related Unscramble Searches</h2>
             <div className="flex flex-wrap gap-2">
               {relatedWords.map((w) => (
-                <a key={w} href={`/unscramble/${w}`} className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium hover:border-primary hover:bg-accent transition-colors">Unscramble {w}</a>
+                <a key={w} href={`/unscramble/${w}/`} className="px-3 py-1.5 rounded-md border border-border bg-card text-sm font-medium hover:border-primary hover:bg-accent transition-colors">Unscramble {w}</a>
               ))}
             </div>
           </section>

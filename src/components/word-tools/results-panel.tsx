@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { WordEntry, WordGroup, SortMode } from "@/lib/wordforge/types";
 import { groupResultsByLength } from "@/lib/wordforge/solver";
 import { WordTile } from "./word-tile";
@@ -18,6 +18,7 @@ interface ResultsPanelProps {
  * Sorts and groups results, renders them with length filter tabs.
  */
 export function ResultsPanel({ words, sortMode, gameMode, loading }: ResultsPanelProps) {
+  const [selectedLength, setSelectedLength] = useState<string>();
   // Sort words according to sortMode
   const sorted = useMemo(() => {
     const copy = [...words];
@@ -89,8 +90,13 @@ export function ResultsPanel({ words, sortMode, gameMode, loading }: ResultsPane
     );
   }
 
+  // A new rack can remove the selected length; keep valid choices, otherwise show the longest group.
+  const activeLength = selectedLength === "all" || groups.some((group) => String(group.length) === selectedLength)
+    ? selectedLength
+    : String(groups[0].length);
+
   return (
-    <Tabs defaultValue={String(groups[0].length)} className="w-full">
+    <Tabs value={activeLength} onValueChange={setSelectedLength} className="w-full">
       <TabsList className="flex w-full flex-wrap justify-start gap-1 h-auto p-1 bg-muted/50">
         <TabsTrigger value="all" className="text-xs">
           All <Badge variant="secondary" className="ml-1.5 text-[10px] h-4 px-1">{sorted.length}</Badge>

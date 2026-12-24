@@ -47,13 +47,21 @@ for (const file of readdirSync("out", { recursive: true })) {
   check(ads.length === 1 && ads[0].includes("async") && ads[0].includes("client=" + client) &&
     ads[0].includes('crossorigin="anonymous"'), "AdSense loader");
   }
+  const rackPage = /^\/unscramble\/[a-z]+\/$/.test(path);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    JSON.parse(json);
+    const schema = JSON.parse(json);
+    if (rackPage && schema["@type"] === "BreadcrumbList") {
+      check(schema.itemListElement.map(item => item.item).join("|") ===
+        [origin + "/", origin + "/unscramble/", origin + path].join("|"), "unscrambler breadcrumb URLs");
+    }
   }
   for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) anchors.add(path + "#" + id);
   for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
     const url = new URL(href, origin + path);
     if (url.origin !== origin) continue;
+    if (rackPage && /^\/(?:unscramble(?:\/[a-z]+)?|word-finder|wordle-helper)$/.test(url.pathname)) {
+      check(false, "unscrambler link requires a redirect " + href);
+    }
     if (url.pathname.includes(".")) {
       check(existsSync("out" + url.pathname), "missing file " + href);
       continue;

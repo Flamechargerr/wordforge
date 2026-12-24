@@ -24,7 +24,7 @@ Keep the paid files outside GitHub and the public site. Only the sample PDFs and
 | Game night anagrams | ₹299 | anagrams.pdf | Three rounds of ten and one answer page |
 | The full collection | ₹599 | collection.zip | Four PDFs, 444 pages total |
 
-Do not claim the same word list across packs. Confirm availability only after opening the exact file; for the collection, verify all four contents. Give the customer the confirmed pack, total, UPI details and delivery estimate by reply. The QR on the practice page is specific to the ₹299 pack and must not be reused.
+Do not claim the same word list across packs. Confirm availability only after opening the exact file; for the collection, verify all four contents. Give the customer the confirmed pack, total, UPI details and delivery estimate by reply. The Practice page links to the same email-first anagram checkout as the shop. No public page provides a payment QR or asks for payment before confirmation.
 
 1. Ask customers to reply in their confirmation thread. For a separate payment-reference email, match the original order address, SKU, and confirmation date or order reference before treating it as an order. Verify a settled credit for the confirmed amount in the receiving bank account using the transaction reference. Screenshots alone are insufficient. Check for previous fulfilment of the same reference. Never request a PIN, OTP or statement.
 2. Attach the matching PDF or collection ZIP to a reply to the confirmed order address. Check that the attachment opens and matches the expected page count before sending. Keep customer data out of GitHub.

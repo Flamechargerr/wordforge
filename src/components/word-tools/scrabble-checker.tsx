@@ -101,6 +101,8 @@ export function ScrabbleChecker() {
               <div className="text-xs uppercase tracking-wider text-muted-foreground">Dictionary</div>
               {loading ? (
                 <div className="text-sm text-muted-foreground mt-2">Loading…</div>
+              ) : !dictionary ? (
+                <div role="status" className="mt-2 text-sm text-muted-foreground">Word list unavailable. Tile scores still work.</div>
               ) : valid ? (
                 <Badge variant="default" className="mt-2 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
                   In WordForge list

@@ -57,3 +57,13 @@ test("Practice has one paid entry, through the shop's email-first anagram produc
   assert.match(practice, /<Sample slug=\{pack.slug\} \/>/);
   assert.doesNotMatch(practice, /wordforge-upi|upiLink|upiId|mailto:|WORDFORGE_PACK_CHECKOUT_URL/);
 });
+
+
+test("shop price is presented as conditional and the operator guide no longer references a Practice QR", () => {
+  const productPage = readFileSync("src/app/store/[slug]/page.tsx", "utf8");
+  const guide = readFileSync("MONETIZATION.md", "utf8");
+  assert.match(productPage, /listed price · confirm availability/);
+  assert.doesNotMatch(productPage, /one-time payment/);
+  assert.doesNotMatch(guide, /QR on the practice page/i);
+  assert.match(guide, /No public page provides a payment QR/);
+});

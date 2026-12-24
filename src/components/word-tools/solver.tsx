@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Toggle } from "@/components/ui/toggle";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 import { useDictionary } from "./use-dictionary";
 import { ResultsPanel } from "./results-panel";
 import type { SolverResult } from "@/lib/wordforge/types";
@@ -126,12 +126,15 @@ export function Solver({ initialInput = "", autoFocus = true }: SolverProps) {
     setInput(letters.join(""));
   }, [input]);
 
-  const handleCopyAll = useCallback(() => {
+  const handleCopyAll = useCallback(async () => {
     if (!result || result.words.length === 0) return;
     const text = result.words.map((w) => w.word.toUpperCase()).join("\n");
-    navigator.clipboard.writeText(text).then(() => {
-      toast.success(`Copied ${result.words.length} words to clipboard`);
-    });
+    try {
+      await navigator.clipboard.writeText(text);
+      toast({ title: `Copied ${result.words.length} words to clipboard` });
+    } catch {
+      toast({ title: "Couldn’t copy", description: "Check your browser’s clipboard permission and try again.", variant: "destructive" });
+    }
   }, [result]);
 
   if (error) {
