@@ -30,3 +30,18 @@ test("both free downloads have an activity page and separate key in the advertis
     assert.ok(pdf.includes("/MediaBox [ 0 0 " + dimensions + " ]"));
   }
 });
+
+test("the scoring challenge links once to the free anagram sample after the score checker", () => {
+  const guide = readFileSync("src/app/blog/highest-scoring-scrabble-words/page.tsx", "utf8");
+  const product = readFileSync("src/app/store/[slug]/page.tsx", "utf8");
+  const challenge = guide.match(/<section id="printable-challenge"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(challenge);
+  const answersEnd = challenge.indexOf("</details>");
+  const scoreChecker = challenge.indexOf('href="/scrabble-score/"');
+  const sampleHref = 'href="/store/anagrams/#free-samples"';
+  const sampleLink = challenge.indexOf(sampleHref);
+  assert.ok(answersEnd >= 0 && scoreChecker > answersEnd && sampleLink > scoreChecker);
+  assert.equal(guide.split(sampleHref).length - 1, 1);
+  assert.match(challenge, /href="\/store\/anagrams\/#free-samples">Try a free printable anagram puzzle<\/a>/);
+  assert.match(product, /<h2 id="free-samples"[^>]*>Try a free sample<\/h2>/);
+});

@@ -62,6 +62,9 @@ export default function Scores() {
           <p>
             Use the <a className="underline" href="/scrabble-score/">Scrabble Score Checker</a> to check the face value of letters. Then apply blanks, board bonuses and crossing-word scores yourself.
           </p>
+          <p className="text-sm text-muted-foreground">
+            Want a word puzzle for game night? <a className="inline-flex min-h-11 items-center rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="/store/anagrams/#free-samples">Try a free printable anagram puzzle</a>.
+          </p>
         </section>
         <h2 className="text-xl font-bold">Ten examples from AX to OXYPHENBUTAZONE</h2>
         <p>
