@@ -1,0 +1,27 @@
+[
+  {
+    "question": "One of the Zs in JAZZ is a blank. What does the word score on plain squares?",
+    "answer": "19 points",
+    "working": "J (8) + A (1) + Z (10) + blank (0) = 19."
+  },
+  {
+    "question": "QUIZ crosses no other words. Q lands on a double-letter square, Z on a double-word square, and the other letters on plain squares. What is the score?",
+    "answer": "64 points",
+    "working": "(Q (10) × 2 + U (1) + I (1) + Z (10)) × 2 = 64. Apply the letter bonus first."
+  },
+  {
+    "question": "Which scores more: QI on plain squares or AX on a double-word square? By how much? Neither creates a crossing word.",
+    "answer": "AX by 7 points",
+    "working": "QI scores 10 + 1 = 11. AX scores (1 + 8) × 2 = 18. The difference is 18 − 11 = 7."
+  },
+  {
+    "question": "A and O are already on the board. A new blank, played as X on a fresh triple-word square, forms AX and OX. What is the turn total?",
+    "answer": "6 points",
+    "working": "Each word scores (1 + 0) × 3 = 3. The fresh word bonus applies to both words, for 6 in all."
+  },
+  {
+    "question": "S is already on the board. You add all seven rack tiles to make STRAINER. The new squares are plain, and there are no crossing words. What is your turn total?",
+    "answer": "58 points",
+    "working": "The eight letters are worth 1 each. Add the 50-point bonus for playing all seven rack tiles: 8 + 50 = 58."
+  }
+]

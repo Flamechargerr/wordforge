@@ -188,6 +188,10 @@ function Play({
         url={url}
         message={text}
         copyLabel={results.length === 3 ? "Copy score and challenge link" : "Copy link to challenge a friend"}
+        whatsApp={{
+          label: "Challenge on WhatsApp",
+          message: `Can you solve the three WordForge scrambles for ${dateLabel(day)} (UTC)? Try the same round:`,
+        }}
         card={
           results.length === 3
             ? {

@@ -1,3 +1,4 @@
+import challenge from "@/lib/wordforge/scrabble-challenge.json";
 import { ScoreBoard } from "./board";
 import { SiteHeader } from "@/components/word-tools/site-header";
 import { getContentFooter } from "@/components/word-tools/content-footer";
@@ -6,7 +7,7 @@ import { calculateScrabbleScore as score } from "@/lib/wordforge/scrabble";
 export const metadata = {
   title: "Highest-Scoring Scrabble Letters & 10 Word Examples",
   description:
-    "Compare Q, Z, J and X, try a two-way play with adjustable premium squares and see why OXYPHENBUTAZONE needs more than a seven-tile rack.",
+    "Compare high-value Scrabble tiles, try a two-way play with bonus squares, and download a free five-question scoring challenge with worked answers.",
   alternates: { canonical: "/blog/highest-scoring-scrabble-words/" },
 };
 
@@ -41,6 +42,27 @@ export default function Scores() {
           lower-value tile can win the turn if it makes two words. Try changing the square under X below.
         </p>
         <ScoreBoard />
+        <section id="printable-challenge" aria-labelledby="challenge-heading" className="space-y-3 rounded-2xl border bg-card p-4 sm:p-6">
+          <h2 id="challenge-heading" className="text-xl font-bold">Free printable Scrabble scoring challenge</h2>
+          <p>Try five plays with blanks, bonus squares, crossing words and a seven-tile bonus. Each question starts with a fresh board situation.</p>
+          <div className="flex flex-wrap gap-2">
+            <a download className="inline-flex min-h-11 items-center rounded-lg border px-3 underline underline-offset-4" href="/worksheets/scrabble-scoring-a4.pdf">Download A4 PDF</a>
+            <a download className="inline-flex min-h-11 items-center rounded-lg border px-3 underline underline-offset-4" href="/worksheets/scrabble-scoring-letter.pdf">Download US Letter PDF</a>
+          </div>
+          <p className="text-sm text-muted-foreground">Two pages: print page 1 to play and keep page 2 for the worked answers. No sign-up needed.</p>
+          <ol className="list-decimal space-y-2 pl-5">
+            {challenge.map(({ question }, index) => <li key={index}>{question}</li>)}
+          </ol>
+          <details className="rounded-lg border px-3">
+            <summary className="cursor-pointer py-2 font-semibold">Show worked answers</summary>
+            <ol className="list-decimal space-y-2 pb-3 pl-5">
+              {challenge.map(({ answer, working }, index) => <li key={index}><strong>{answer}.</strong> {working}</li>)}
+            </ol>
+          </details>
+          <p>
+            Use the <a className="underline" href="/scrabble-score/">Scrabble Score Checker</a> to check the face value of letters. Then apply blanks, board bonuses and crossing-word scores yourself.
+          </p>
+        </section>
         <h2 className="text-xl font-bold">Ten examples from AX to OXYPHENBUTAZONE</h2>
         <p>
           Start by adding the printed numbers. These examples count every letter at face value, even when the

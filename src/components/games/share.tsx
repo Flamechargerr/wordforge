@@ -41,14 +41,17 @@ export function Share({
   message,
   copyLabel = "Copy challenge link",
   card,
+  whatsApp,
 }: {
   url: string;
   message: string;
   copyLabel?: string;
   card?: Card;
+  whatsApp?: { label: string; message: string };
 }) {
   const [notice, setNotice] = useState("");
   const text = message + " " + url;
+  const whatsAppText = whatsApp ? whatsApp.message + " " + url : text;
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
@@ -82,10 +85,10 @@ export function Share({
           className={style}
           target="_blank"
           rel="noopener noreferrer"
-          href={"https://wa.me/?text=" + encodeURIComponent(text)}
+          href={"https://wa.me/?text=" + encodeURIComponent(whatsAppText)}
         >
           <MessageCircle size={16} aria-hidden />
-          WhatsApp
+          {whatsApp?.label ?? "WhatsApp"}
         </a>
         {card && (
           <button

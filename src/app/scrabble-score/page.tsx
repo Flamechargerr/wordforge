@@ -96,7 +96,7 @@ export default function ScrabbleScorePage() {
             (vs 4), M is 4 (vs 3), P is 4 (vs 3), and WWF only has 104 tiles total.
           </p>
 
-          <p><a href="/blog/highest-scoring-scrabble-words/">Work through ten tile sums and a two-way X play</a>.</p>
+          <p><a href="/blog/highest-scoring-scrabble-words/">Work through ten tile sums and a two-way X play</a>, or try the <a href="/blog/highest-scoring-scrabble-words/#printable-challenge">free printable scoring challenge</a>.</p>
 
           <h3>Strategy: Maximizing Your Scrabble Score</h3>
           <ul>
