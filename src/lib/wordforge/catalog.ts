@@ -24,10 +24,10 @@ export const catalog = [
     contents: "Ten puzzles per round, increasing in length from everyday objects to longer answers. Includes scoring space, a separate key and a tie-breaker.",
   },
   {
-    slug: "collection", title: "The full collection", amount: 599, count: "Enquire first",
-    format: "Availability by email", color: "bg-[#ffe690]", mark: "PLAY",
-    description: "Ask which packs are available together before placing a collection order.",
-    contents: "The collection is enquiry only. Ask us to confirm the included PDFs and delivery time before you pay. You can try each free sample below.",
+    slug: "collection", title: "The full collection", amount: 599, count: "444 pages",
+    format: "4 PDFs in one ZIP", color: "bg-[#ffe690]", mark: "PLAY",
+    description: "All four A4 puzzle packs in one ZIP: word searches, mini crosswords, vocabulary worksheets and game night anagrams.",
+    contents: "Includes 100 word searches, 100 mini crosswords, 20 vocabulary worksheets and 30 game night anagrams with solutions, across four A4 PDFs. Request the ZIP by email and wait for order confirmation before paying. Try the free samples below.",
   },
 ];
 

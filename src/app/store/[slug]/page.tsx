@@ -28,7 +28,7 @@ export default async function Pack(props:Props) {
       <a className="inline-flex min-h-11 items-center rounded font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="/store/">← All printables</a>
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="space-y-4">
-          <p className="text-sm font-semibold text-primary">{collection ? "Availability enquiry" : `${p.count} · ${p.format} · A4`}</p>
+          <p className="text-sm font-semibold text-primary">{p.count} · {p.format} · A4</p>
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{p.title}</h1>
           <p className="leading-relaxed">{p.contents}</p>
           <a href="#free-samples" className="inline-flex min-h-11 items-center rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden">Jump to the free {collection ? "samples" : "sample"}</a>
@@ -37,7 +37,7 @@ export default async function Pack(props:Props) {
             <h2 id="email-checkout" className="text-xl font-bold">How to order</h2>
             <p className="mt-2 text-3xl font-bold">₹{p.amount} <span className="text-sm font-medium text-muted-foreground">listed price · confirm availability</span></p>
             <p className="my-3 text-sm font-semibold">Don’t pay until we confirm your order by email.</p>
-            <a href={orderLink(p)} className="flex min-h-11 items-center justify-center rounded-xl bg-primary p-3 text-center font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{collection ? "Ask about the collection by email" : `Request ${p.title} by email · ₹${p.amount}`}</a>
+            <a href={orderLink(p)} className="flex min-h-11 items-center justify-center rounded-xl bg-primary p-3 text-center font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{collection ? `Request the full collection by email · ₹${p.amount}` : `Request ${p.title} by email · ₹${p.amount}`}</a>
             <details className="mt-2 text-sm leading-relaxed">
               <summary className="min-h-11 cursor-pointer rounded py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Using webmail or no email app?</summary>
               <OrderEmailDetails address={orderAddress} subject={orderSubject(p)}/>

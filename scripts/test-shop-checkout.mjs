@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { catalog, orderAddress, orderLink, orderSubject } from "../src/lib/wordforge/catalog.ts";
 
@@ -66,4 +66,19 @@ test("shop price is presented as conditional and the operator guide no longer re
   assert.doesNotMatch(productPage, /one-time payment/);
   assert.doesNotMatch(guide, /QR on the practice page/i);
   assert.match(guide, /No public page provides a payment QR/);
+});
+
+test("the four-pack collection has a verified description and stays email-first", () => {
+  const collection = catalog.find(pack => pack.slug === "collection");
+  assert.equal(collection.amount, 599);
+  assert.equal(collection.count, "444 pages");
+  assert.equal(collection.format, "4 PDFs in one ZIP");
+  assert.match(collection.contents, /100 word searches, 100 mini crosswords, 20 vocabulary worksheets and 30 game night anagrams/);
+  assert.match(collection.contents, /wait for order confirmation before paying/);
+  assert.doesNotMatch(collection.contents, /enquiry only/i);
+  const checkout = readFileSync("src/app/store/[slug]/page.tsx", "utf8");
+  assert.match(checkout, /Request the full collection by email/);
+  for (const file of ["search.pdf", "cross.pdf", "vocabulary.pdf", "anagrams.pdf", "collection.zip", "WordForge-Full-Collection-A4.zip"]) {
+    assert.ok(!existsSync("public/" + file), "Paid master must not be exposed: " + file);
+  }
 });

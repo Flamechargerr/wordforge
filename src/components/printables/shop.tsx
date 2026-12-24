@@ -42,10 +42,10 @@ export function ProductCard({product:p, featured=false}:{product:typeof catalog[
       <div className="p-6 pb-3">
         {featured && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-primary">Start here</p>}
         <div className="flex flex-wrap items-start justify-between gap-2 text-xl font-bold"><h3>{p.title}</h3><span>₹{p.amount}</span></div>
-        <p className="sr-only">{p.count} · {p.format}{p.slug !== "collection" ? " · A4" : ""}</p>
+        <p className="sr-only">{p.count} · {p.format} · A4</p>
         <p className="mt-2 leading-relaxed text-muted-foreground">{p.description}</p>
       </div>
-      <span className="mx-6 mb-5 mt-auto flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground">{p.slug === "collection" ? "Check availability" : "View pack"} <ArrowUpRight className="size-5" aria-hidden /></span>
+      <span className="mx-6 mb-5 mt-auto flex items-center justify-between rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground">{p.slug === "collection" ? "View collection" : "View pack"} <ArrowUpRight className="size-5" aria-hidden /></span>
     </a>
     {p.slug!=="collection" && <div className="mx-6 mb-4 text-sm"><Sample slug={p.slug}/></div>}
   </article>;
