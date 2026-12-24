@@ -61,7 +61,7 @@ test("Practice has one paid entry, through the shop's email-first anagram produc
 
 test("shop price is presented as conditional and the operator guide no longer references a Practice QR", () => {
   const productPage = readFileSync("src/app/store/[slug]/page.tsx", "utf8");
-  const guide = readFileSync("MONETIZATION.md", "utf8");
+  const guide = readFileSync("docs/MONETIZATION.md", "utf8");
   assert.match(productPage, /listed price · confirm availability/);
   assert.doesNotMatch(productPage, /one-time payment/);
   assert.doesNotMatch(guide, /QR on the practice page/i);
