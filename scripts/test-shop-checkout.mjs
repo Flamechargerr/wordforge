@@ -47,3 +47,13 @@ test("the featured mobile sample paths point to A4 and US Letter PDFs", () => {
     }
   }
 });
+
+test("Practice has one paid entry, through the shop's email-first anagram product", () => {
+  const practice = readFileSync("src/app/practice/page.tsx", "utf8");
+  assert.ok(catalog.some(p => p.slug === "anagrams"));
+  assert.match(practice, /href=\{`\/store\/\$\{pack\.slug\}\/\`\}/);
+  assert.match(practice, /<Daily \/>/);
+  assert.match(practice, /Five free printable anagrams/);
+  assert.match(practice, /<Sample slug=\{pack.slug\} \/>/);
+  assert.doesNotMatch(practice, /wordforge-upi|upiLink|upiId|mailto:|WORDFORGE_PACK_CHECKOUT_URL/);
+});
