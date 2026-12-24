@@ -1,4 +1,4 @@
-// Run with "node scripts/check-export.mjs" after npm run build.
+// Run with "npm run check:export" after npm run build.
 // This checks Next's emitted static markup without sending network requests.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { strict as assert } from "node:assert";

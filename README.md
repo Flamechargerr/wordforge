@@ -14,23 +14,22 @@ npm run dev
 Open [localhost:3000](http://localhost:3000). To run checks and create the same kind of static export used by Cloudflare Pages:
 
 ```sh
-node --test scripts/test-*.mjs
+npm test
 CIRCLE_NODE_TOTAL=3 npm run build
-node scripts/check-export.mjs
+npm run check:export
 ```
 
 A full export can take several minutes. See [the deployment guide](docs/DEPLOYMENT.md) for release and rollback steps.
 
 ## Repository map
 
-| Location | What belongs there |
+| Folder | What belongs there |
 | --- | --- |
-| [src/app/](src/app/) | Pages, static routes and page metadata |
-| [src/components/](src/components/) | Word-tool, game, printable and shared UI components |
-| [src/lib/wordforge/](src/lib/wordforge/) | Word lists, puzzle logic, catalogue and printable source data |
-| [public/](public/) | Deployable assets, free downloads, and crawl configuration |
-| [scripts/](scripts/) | Generators, build checks, and browser tests |
-| [docs/](docs/) | Current operating docs and [archived plans and screenshots](docs/archive/) |
+| [web/](web/) | Next.js [pages](web/src/app/), [components](web/src/components/), [word and puzzle logic](web/src/lib/wordforge/), [public assets and free downloads](web/public/), [tests and scripts](web/scripts/) |
+| [docs/](docs/) | Maintenance guides and [archived plans, screenshots and old scaffolding](docs/archive/) |
+| [functions/](functions/) | Cloudflare Pages middleware for the counter and crossword subdomains. Pages discovers this folder at the repository root. |
+
+The only other root entries are this README, npm's manifest and lockfile, Cloudflare and Vercel hosting settings, and Git housekeeping files. Run npm commands from the root. The build runs in `web/` and prepares the same root `out/` directory used by Cloudflare Pages.
 
 Keep built output, dependency folders, customer records and paid printable masters out of the repository. Only publish the intended free PDFs and public assets.
 

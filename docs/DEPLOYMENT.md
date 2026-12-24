@@ -1,6 +1,6 @@
 # Build and deploy WordForge
 
-WordForge is exported by Next.js into `out/` and hosted at [wordforge.in](https://wordforge.in/) through the existing Cloudflare Pages Git integration. Normal pushes to the production branch trigger a Pages deployment. Do not create a new repository or configure a second provider for this project.
+WordForge is exported by Next.js into `out/` and hosted at [wordforge.in](https://wordforge.in/) through the existing Cloudflare Pages Git integration. Normal pushes to the production branch trigger a Pages deployment. The Pages project root stays at the repository root, with the build command `npm run build` and the output directory `out`. Do not point Pages at `web/`, because Pages discovers production middleware in the root `functions/` folder. Do not create a new repository or configure a second provider for this project.
 
 ## Check before releasing
 
@@ -8,17 +8,17 @@ Run these from the repository root with Node.js 24:
 
 ```sh
 npm ci --legacy-peer-deps --no-audit --no-fund
-node --test scripts/test-*.mjs
+npm test
 CIRCLE_NODE_TOTAL=3 npm run build
-node scripts/check-export.mjs
+npm run check:export
 ```
 
-The export checker validates sitemap coverage, headings, canonical URLs, destinations and fragments, and required AdSense markup. For a UI change, also test the affected flow against a static export with an installed Chromium and Playwright. The browser scripts in `scripts/browser-*.mjs` accept a `SITE` base URL; set `CHROMIUM` or `PLAYWRIGHT_MODULE` when using a separate installation. For example:
+The export checker validates sitemap coverage, headings, canonical URLs, destinations and fragments, and required AdSense markup. For a UI change, also test the affected flow against a static export with an installed Chromium and Playwright. The browser scripts in `web/scripts/browser-*.mjs` accept a `SITE` base URL; set `CHROMIUM` or `PLAYWRIGHT_MODULE` when using a separate installation. For example:
 
 ```sh
 python3 -m http.server 8080 --directory out
 # In a second shell:
-SITE=http://127.0.0.1:8080 node --test scripts/browser-unscramble-share.mjs
+SITE=http://127.0.0.1:8080 node --test web/scripts/browser-unscramble-share.mjs
 ```
 
 ## Publish and verify

@@ -3,18 +3,20 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000 2>&1 | tee dev.log",
-    "build": "next build && npm run clean-artifacts",
-    "build:cf": "next build && npm run clean-artifacts && echo '✅ Static export ready in ./out — deploy to Cloudflare Pages'",
-    "clean-artifacts": "find out/ -name '__next.*' -type f -delete && find out/ -name 'index.txt' -type f -delete && find out/ -name '_not-found.txt' -type f -delete && find out/ -name '404.txt' -type f -delete && echo '🧹 Cleaned Turbopack prefetch artifacts' && node scripts/social.mjs",
+    "dev": "cd web && next dev -p 3000",
+    "build": "cd web && next build && cd .. && node web/scripts/stage-export.mjs && npm run clean-artifacts",
+    "build:cf": "npm run build && echo 'Static export ready in ./out for Cloudflare Pages'",
+    "clean-artifacts": "find out/ -name '__next.*' -type f -delete && find out/ -name 'index.txt' -type f -delete && find out/ -name '_not-found.txt' -type f -delete && find out/ -name '404.txt' -type f -delete && echo '\ud83e\uddf9 Cleaned Turbopack prefetch artifacts' && node web/scripts/social.mjs",
     "deploy": "npm run build && npx wrangler pages deploy out --project-name wordforge",
     "deploy:preview": "npm run build && npx wrangler pages deploy out --project-name wordforge --branch preview",
-    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
-    "lint": "eslint .",
-    "db:push": "prisma db push",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:reset": "prisma migrate reset"
+    "start": "NODE_ENV=production bun web/.next/standalone/server.js 2>&1 | tee server.log",
+    "lint": "cd web && eslint .",
+    "db:push": "prisma db push --schema docs/archive/scaffold/prisma/schema.prisma",
+    "db:generate": "prisma generate --schema docs/archive/scaffold/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema docs/archive/scaffold/prisma/schema.prisma",
+    "db:reset": "prisma migrate reset --schema docs/archive/scaffold/prisma/schema.prisma",
+    "test": "cd web && node --test scripts/test-*.mjs",
+    "check:export": "node web/scripts/check-export.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -93,5 +95,8 @@
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"
+  },
+  "prisma": {
+    "schema": "docs/archive/scaffold/prisma/schema.prisma"
   }
 }

@@ -4,6 +4,7 @@
 # Run this before your first deploy to catch any issues.
 #
 set -e
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 echo "🔍 WordForge Pre-Deploy Checklist"
 echo "================================"
@@ -82,7 +83,7 @@ done
 # Check 5: Domain configuration
 echo ""
 echo "4. Checking domain configuration..."
-if grep -q "wordforge.in" src/app/layout.tsx; then
+if grep -q "wordforge.in" web/src/app/layout.tsx; then
   echo "   ✅ Domain set to wordforge.in"
 else
   echo "   ⚠️  Domain not found in layout.tsx"
@@ -91,9 +92,9 @@ fi
 # Check 6: AdSense placeholder
 echo ""
 echo "5. Checking AdSense configuration..."
-if grep -q "ca-pub-0000000000000000" src/app/layout.tsx; then
+if grep -q "ca-pub-0000000000000000" web/src/app/layout.tsx; then
   echo "   ℹ️  AdSense is using placeholder ID (activate after approval)"
-elif grep -q "ca-pub-" src/app/layout.tsx; then
+elif grep -q "ca-pub-" web/src/app/layout.tsx; then
   echo "   ✅ AdSense publisher ID configured"
 else
   echo "   ⚠️  AdSense configuration not found"

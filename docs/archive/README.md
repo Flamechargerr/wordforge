@@ -8,3 +8,5 @@ These files preserve earlier project decisions and QA captures. They are not the
 - [Historical UI screenshots](ui/)
 
 For current commands, use [the project README](../../README.md) and [the deployment guide](../DEPLOYMENT.md). For order handling, use [the fulfilment checklist](../MONETIZATION.md).
+
+- [Original project scaffolding](scaffold/) (reference, not the current deployment workflow).

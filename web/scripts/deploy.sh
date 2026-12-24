@@ -15,6 +15,7 @@
 # After that, just run this script every time you want to deploy updates.
 #
 set -e
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
 echo "🚀 WordForge Deploy Script"
 echo "=========================="
