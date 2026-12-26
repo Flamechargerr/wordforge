@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "cd web && next dev -p 3000",
-    "build": "cd web && next build && cd .. && node web/scripts/stage-export.mjs && npm run clean-artifacts",
+    "build": "bash web/scripts/check.sh",
+    "build:export": "cd web && next build && cd .. && node web/scripts/stage-export.mjs && npm run clean-artifacts",
     "build:cf": "npm run build && echo 'Static export ready in ./out for Cloudflare Pages'",
     "clean-artifacts": "find out/ -name '__next.*' -type f -delete && find out/ -name 'index.txt' -type f -delete && find out/ -name '_not-found.txt' -type f -delete && find out/ -name '404.txt' -type f -delete && echo '\ud83e\uddf9 Cleaned Turbopack prefetch artifacts' && node web/scripts/social.mjs",
     "deploy": "npm run build && npx wrangler pages deploy out --project-name wordforge",

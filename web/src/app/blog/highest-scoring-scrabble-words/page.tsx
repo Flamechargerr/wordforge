@@ -42,6 +42,7 @@ export default function Scores() {
           lower-value tile can win the turn if it makes two words. Try changing the square under X below.
         </p>
         <ScoreBoard />
+        <p>Want to score a different play? Use the <a className="underline" href="/scrabble-score/#turn-score">Scrabble turn calculator</a> and choose “Try the AX / OX example” to start with this setup.</p>
         <section id="printable-challenge" aria-labelledby="challenge-heading" className="space-y-3 rounded-2xl border bg-card p-4 sm:p-6">
           <h2 id="challenge-heading" className="text-xl font-bold">Free printable Scrabble scoring challenge</h2>
           <p>Try five plays with blanks, bonus squares, crossing words and a seven-tile bonus. Each question starts with a fresh board situation.</p>
@@ -60,7 +61,7 @@ export default function Scores() {
             </ol>
           </details>
           <p>
-            Use the <a className="underline" href="/scrabble-score/">Scrabble Score Checker</a> to check the face value of letters. Then apply blanks, board bonuses and crossing-word scores yourself.
+            Use the <a className="underline" href="/scrabble-score/">Scrabble Score Checker</a> to check the face value of letters. The <a className="underline" href="/scrabble-score/#turn-score">turn calculator</a> also handles blanks, board bonuses and crossing words.
           </p>
           <p className="text-sm text-muted-foreground">
             Want a word puzzle for game night? <a className="inline-flex min-h-11 items-center rounded font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="/store/anagrams/#free-samples">Try a free printable anagram puzzle</a>.

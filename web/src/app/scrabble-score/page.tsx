@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ScrabbleChecker } from "@/components/word-tools/scrabble-checker";
+import { ScrabbleTurnChecker } from "@/components/word-tools/scrabble-turn-checker";
 import { ToolPageLayout, toolPageMetadata } from "@/components/word-tools/tool-page-layout";
 
 export const metadata: Metadata = toolPageMetadata({
-  title: "Scrabble Score Checker — Calculate Tile Values Free",
+  title: "Scrabble Score Calculator — Tiles & Turn Bonuses",
   description:
-    "Free Scrabble score calculator. Type any word to see its Scrabble and Words With Friends tile value, with visual breakdown of each letter's score. Check word validity instantly. No signup.",
+    "Calculate Scrabble tile values or score a full turn with blanks, bonus squares, crossing words and a seven-tile bingo. Includes Words With Friends base scores.",
   canonical: "/scrabble-score",
 });
 
@@ -20,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Does the Scrabble score include bonus squares?",
-    a: "No — this calculator shows the base tile value only. In actual Scrabble, bonus squares (Double Letter, Triple Letter, Double Word, Triple Word) multiply the score. For a real game, you'd need to add those bonuses manually based on where you placed the word on the board.",
+    a: "The base calculator shows face values only. Use Scrabble turn score to apply double or triple letter and word bonuses, blanks, and crossing words. A bonus square counts only when you place a tile on it.",
   },
   {
     q: "What's the highest-scoring Scrabble word?",
@@ -28,7 +29,7 @@ const FAQS = [
   },
   {
     q: "How does the bingo bonus work?",
-    a: "In Scrabble, if you use all 7 tiles from your rack in one turn, you earn a 50-point bonus on top of the word's regular score. In Words With Friends, the bonus is 35 points. This is why finding 7-letter words (bingos) is so valuable — they can double or triple your score for that turn.",
+    a: "In Scrabble, place exactly 7 tiles in one turn to earn 50 extra points after scoring the words. An existing tile does not count toward the seven. The turn calculator is Scrabble-only; Words With Friends uses a different bonus.",
   },
 ];
 
@@ -37,12 +38,12 @@ export default function ScrabbleScorePage() {
     <ToolPageLayout
       title="Scrabble Score Checker"
       eyebrow="Tile Value Calculator"
-      description="Type any word to instantly see its Scrabble and Words With Friends tile value, with a visual breakdown of each letter's score and word validity check."
+      description="Check base tile values for Scrabble or Words With Friends, or score a full Scrabble turn with blanks, bonus squares and crossing words."
       canonical="/scrabble-score"
       faqs={FAQS}
       seoContent={
         <>
-          <h2>Free Scrabble Score Calculator — Check Tile Values Instantly</h2>
+          <h2>Free Scrabble Score Calculator — Tile Values and Turn Scores</h2>
           <p>
             WordForge&apos;s Scrabble Score Checker is a free online tool that
             calculates the tile value of any word for both standard Scrabble and
@@ -59,6 +60,8 @@ export default function ScrabbleScorePage() {
             points), orange for J/X (8 points), amber for K (5 points), and so on —
             making it easy to spot high-value letters at a glance.
           </p>
+
+          <p>For board bonuses, use <a href="#turn-score">Scrabble turn score</a>. Mark newly placed tiles and the squares they land on, then enter any crossing words. The shared tile carries its bonus into both words, and existing tiles never earn the square again. See the <a href="https://instructions.hasbro.com/en-us/instruction/Scrabble-Game">official Scrabble instructions</a>.</p>
 
           <h3>Scrabble Tile Values</h3>
           <p>The standard Scrabble tile values used in North American tournaments:</p>
@@ -114,7 +117,7 @@ export default function ScrabbleScorePage() {
               (AA, AE, AI, OE, QI, ZA, etc.) are essential for parallel plays.
             </li>
             <li>
-              <strong>Go for bingos.</strong> 7-letter words earn +50 points. Practice
+              <strong>Go for bingos.</strong> Placing all seven rack tiles earns +50 points. Practice
               spotting them with common stems like SATINE, RETAIN, TISANE.
             </li>
             <li>
@@ -126,6 +129,7 @@ export default function ScrabbleScorePage() {
       }
     >
       <ScrabbleChecker />
+      <ScrabbleTurnChecker />
     </ToolPageLayout>
   );
 }

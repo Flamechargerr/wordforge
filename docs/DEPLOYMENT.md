@@ -10,8 +10,9 @@ Run these from the repository root with Node.js 24:
 npm ci --legacy-peer-deps --no-audit --no-fund
 npm test
 CIRCLE_NODE_TOTAL=3 npm run build
-npm run check:export
 ```
+
+The existing Cloudflare build command and local `npm run build` both use the release gate in `web/scripts/check.sh`. It rejects lint or export failures, missing or empty required files, and more than 20,000 files in `out/`. The root `.node-version` pins the tested runtime; any Pages `NODE_VERSION` override must also use Node.js 24. Use `npm run build:export` only when debugging the static export locally; it bypasses the release gate.
 
 The export checker validates sitemap coverage, headings, canonical URLs, destinations and fragments, and required AdSense markup. For a UI change, also test the affected flow against a static export with an installed Chromium and Playwright. The browser scripts in `web/scripts/browser-*.mjs` accept a `SITE` base URL; set `CHROMIUM` or `PLAYWRIGHT_MODULE` when using a separate installation. For example:
 
